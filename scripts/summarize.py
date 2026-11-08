@@ -295,3 +295,51 @@ if __name__ == "__main__":
     fig_shift()
     fig_training()
     print("tables written to", TABLES, "and figures to", FIG)
+
+
+def fig_horizon():
+    """Normalised CRPS (quantile approximation) as a function of the forecast horizon h."""
+    from t6.metrics import pinball
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.6))
+    for ax, name in zip(axes, DATASETS):
+        ds = data.load(name)
+        Y = truth(ds, ds.origins("test"))
+        for c, base in enumerate(["seasonal_naive", "linear_qr", "lightgbm_qr", "deepar_main", "deepar_student_t"]):
+            tags = sorted((FORECASTS / name).glob(f"{base}_s*.npz"))
+            if not tags:
+                continue
+            curves = []
+            for t in tags:
+                F = load_forecasts(name, t.stem)["F_test"]
+                crps = []
+                for h in range(Y.shape[-1]):
+                    y, q = Y[..., h], F[..., h, :]
+                    m = ~np.isnan(y)
+                    pl = np.mean([pinball(y[m], q[m][:, k], tau).sum() for k, tau in enumerate(LEVELS)])
+                    crps.append(2 * pl / np.abs(y[m]).sum())
+                curves.append(crps)
+            ax.plot(np.arange(1, 25), np.mean(curves, 0), marker="o", ms=3, color=PAL[c], label=LABEL[base])
+        ax.set_title(f"{name.capitalize()}: CRPS by horizon", loc="left")
+        ax.set_xlabel("forecast horizon h (hours ahead)")
+        ax.set_ylabel("normalised CRPS")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, fontsize=8, frameon=False, loc="lower center", ncol=5)
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    fig.savefig(FIG / "crps_by_horizon.png", dpi=160)
+    plt.close(fig)
+
+
+def dataset_stats():
+    rows = []
+    for name in DATASETS:
+        ds = data.load(name)
+        rows.append(f"{name}: N={ds.N}, T={ds.T}, scale min={ds.scale.min():.4g} median={np.median(ds.scale):.4g} "
+                    f"max={ds.scale.max():.4g}, missing={np.isnan(ds.values).mean():.4f}, "
+                    + ", ".join(f"{k}={e - s}h" for k, (s, e) in ds.splits.items()))
+    (TABLES / "datasets.txt").write_text("\n".join(rows), encoding="utf-8")
+    print("\n".join(rows))
+
+
+if __name__ == "__main__":
+    fig_horizon()
+    dataset_stats()
