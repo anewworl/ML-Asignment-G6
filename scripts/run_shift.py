@@ -111,17 +111,25 @@ def run(name, seeds):
                 methods["enbpi_w7"] = (0.0, WINDOW)
                 methods.update({f"enbpi_w7+aci_g{g}": (g, WINDOW) for g in GAMMAS})
                 for mname, spec in methods.items():
+                    degenerate = 0.0
                     if spec is None:
                         lo, hi = cp.base_interval(Fs, ALPHA)
                     elif mname == "cqr":
                         q = cp.calibrate(Fc, Yc, ds.scale, ALPHA, "cqr")
                         lo, hi = cp.apply(Fs, ds.scale, q, ALPHA, "cqr")
                     else:
-                        lo, hi, _ = cp.aci(Fs, Ys, ds.scale, cal_scores, ALPHA, gamma=spec[0],
-                                           method="cqr", window=spec[1])
+                        lo, hi, traj = cp.aci(Fs, Ys, ds.scale, cal_scores, ALPHA, gamma=spec[0],
+                                              method="cqr", window=spec[1])
+                        # alpha_t <= 0 means ACI asks for an infinite interval; we use the largest score
+                        degenerate = float((traj <= 0).mean())
                     cover = (Ys >= lo) & (Ys <= hi)
                     valid = ~np.isnan(Ys)
-                    width = (hi - lo) / ds.scale[None, :, None]
+                    wd = np.where(valid, hi - lo, 0.0)
+                    ay = np.where(valid, np.abs(Ys), 0.0)
+
+                    def nwidth(days=slice(None), series=slice(None)):
+                        # normalised width: sum of widths / sum |y| (same definition as metrics.py)
+                        return float(wd[days][:, series].sum() / max(ay[days][:, series].sum(), 1e-12))
                     post = np.arange(len(stream_o)) >= SHIFT_DAY
 
                     def cov(mask_series, mask_days=slice(None)):
@@ -133,22 +141,23 @@ def run(name, seeds):
                                  "coverage_post": cov(slice(None), post),
                                  "coverage_affected_post": cov(affected, post) if affected.any() else np.nan,
                                  "coverage_unaffected_post": cov(~affected, post),
-                                 "width": float(np.nanmean(np.where(valid, width, np.nan))),
-                                 "width_affected_post": float(np.nanmean(width[post][:, affected]))
+                                 "width": nwidth(),
+                                 "degenerate_frac": degenerate,
+                                 "width_affected_post": nwidth(post, affected)
                                  if affected.any() else np.nan})
                     for d in range(len(stream_o)):
                         for grp, msk in (("affected", affected), ("unaffected", ~affected)):
                             if msk.any():
                                 daily.append({"scenario": scen, "base": kind, "seed": seed, "method": mname,
                                               "day": d, "group": grp, "coverage": cov(msk, slice(d, d + 1)),
-                                              "width": float(np.nanmean(width[d][msk]))})
+                                              "width": nwidth(slice(d, d + 1), msk)})
                 print(f"[{name}] seed={seed} {scen} {kind} done", flush=True)
     out = METRICS / name
     out.mkdir(parents=True, exist_ok=True)
     df = pd.DataFrame(rows)
     df.to_csv(out / "shift.csv", index=False)
     pd.DataFrame(daily).to_csv(out / "shift_daily.csv", index=False)
-    cols = ["coverage", "coverage_post", "coverage_affected_post", "coverage_unaffected_post", "width"]
+    cols = ["coverage", "coverage_post", "coverage_affected_post", "coverage_unaffected_post", "width", "degenerate_frac"]
     print(df.groupby(["scenario", "base", "method"])[cols].mean().round(3).to_string())
 
 

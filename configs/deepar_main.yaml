@@ -11,9 +11,9 @@ defaults:
   dropout: 0.1
   lr: 0.001
   batch_size: 128
-  epochs: 60                 # upper bound; early stopping on the tune-split NLL (patience 8)
+  epochs: 200                # upper bound; early stopping on the tune-split NLL
   batches_per_epoch: 100
-  patience: 8
+  patience: 15
   weighted_sampling: true    # windows sampled proportionally to the series scale (paper Sec. 3.4)
   num_samples: 200           # Monte Carlo sample paths per forecast
 experiments:

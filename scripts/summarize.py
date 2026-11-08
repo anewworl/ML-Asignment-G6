@@ -118,10 +118,11 @@ def shift_tables():
         if not f.exists():
             continue
         df = pd.read_csv(f)
-        cols = ["coverage", "coverage_post", "coverage_affected_post", "coverage_unaffected_post", "width"]
+        cols = ["coverage", "coverage_post", "coverage_affected_post", "coverage_unaffected_post", "width",
+                "degenerate_frac"]
         lines.append(f"\n### {name.capitalize()}: online stream of 21 days, nominal 90% (mean over seeds)\n")
-        lines.append("| Scenario | Base | Method | coverage | cov. after day 7 | affected | unaffected | width (÷ s_i) |")
-        lines.append("|---" * 8 + "|")
+        lines.append("| Scenario | Base | Method | coverage | cov. after day 7 | affected | unaffected | width (sum width / sum abs y) | share alpha_t <= 0 |")
+        lines.append("|---" * 9 + "|")
         g = df.groupby(["scenario", "base", "method"], sort=False)[cols].mean()
         for (sc, b, m), r in g.iterrows():
             vals = " | ".join("–" if np.isnan(r[c]) else f"{r[c]:.3f}" for c in cols)
@@ -293,4 +294,4 @@ if __name__ == "__main__":
     fig_calib_size()
     fig_shift()
     fig_training()
-    print((TABLES / "main_results.md").read_text(encoding="utf-8"))
+    print("tables written to", TABLES, "and figures to", FIG)

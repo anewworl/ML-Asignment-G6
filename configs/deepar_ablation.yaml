@@ -11,9 +11,9 @@ defaults:
   dropout: 0.1
   lr: 0.001
   batch_size: 128
-  epochs: 60
+  epochs: 200                # upper bound; early stopping on the tune-split NLL
   batches_per_epoch: 100
-  patience: 8
+  patience: 15
   weighted_sampling: true
   num_samples: 200
 experiments:
