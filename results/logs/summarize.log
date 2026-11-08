@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "D:\HOC_TAP_IMP\Machine Learning and Applications\scripts\summarize.py", line 296, in <module>
+    print((TABLES / "main_results.md").read_text(encoding="utf-8"))
+  File "C:\Users\phann\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u03c1' in position 91: character maps to <undefined>

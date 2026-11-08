@@ -1,0 +1,2 @@
+electricity: N=370, T=6001, scale min=1e-08 median=125.1 max=4.59e+04, missing=0.0072, train=5329h, tune=168h, calib=336h, test=168h
+traffic: N=963, T=4169, scale min=0.02917 median=0.05201 max=0.1028, missing=0.0000, train=3497h, tune=168h, calib=336h, test=168h
