@@ -1,0 +1,27 @@
+# Step 5 ablations: output likelihood, context length, weighted sampling. 3 seeds each.
+# Defaults are identical to configs/deepar_main.yaml; each experiment changes one factor.
+datasets: [electricity, traffic]
+seeds: [0, 1, 2]
+defaults:
+  likelihood: gaussian
+  context_length: 168
+  hidden: 40
+  layers: 3
+  emb_dim: 20
+  dropout: 0.1
+  lr: 0.001
+  batch_size: 128
+  epochs: 60
+  batches_per_epoch: 100
+  patience: 8
+  weighted_sampling: true
+  num_samples: 200
+experiments:
+  - name: student_t
+    params: {likelihood: student_t}
+  - name: negbin             # electricity only (count-like data); skipped automatically for traffic
+    params: {likelihood: negbin}
+  - name: ctx24              # one day of history instead of seven
+    params: {context_length: 24}
+  - name: uniform_sampling
+    params: {weighted_sampling: false}

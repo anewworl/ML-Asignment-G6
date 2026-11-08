@@ -1,0 +1,20 @@
+# Step 5: DeepAR reproduction (main configuration), 3 seeds.
+# Architecture follows the DeepAR paper / GluonTS defaults: LSTM, 40 cells, 3 layers, embedding 20.
+datasets: [electricity, traffic]
+seeds: [0, 1, 2]
+defaults:
+  likelihood: gaussian
+  context_length: 168        # 7 days of history
+  hidden: 40
+  layers: 3
+  emb_dim: 20
+  dropout: 0.1
+  lr: 0.001
+  batch_size: 128
+  epochs: 60                 # upper bound; early stopping on the tune-split NLL (patience 8)
+  batches_per_epoch: 100
+  patience: 8
+  weighted_sampling: true    # windows sampled proportionally to the series scale (paper Sec. 3.4)
+  num_samples: 200           # Monte Carlo sample paths per forecast
+experiments:
+  - name: main

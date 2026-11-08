@@ -1,0 +1,22 @@
+# Step 4 baselines. Search space actually explored on the tune split is listed in docs/EXPERIMENTS.md.
+datasets: [electricity, traffic]
+seeds: [0, 1, 2]
+models: [seasonal_naive, linear_qr, lightgbm_qr]
+
+seasonal_naive:
+  seasons: [24, 168]          # daily vs weekly season, chosen on the tune split
+
+linear_qr:
+  max_rows: 1000000
+  epochs: 15
+  lr: 0.01
+  batch: 8192
+  l2: 0.0
+
+lightgbm_qr:
+  max_rows: 400000
+  n_estimators: 400           # upper bound, early stopping on the tune split
+  learning_rate: 0.05
+  num_leaves: 63
+  min_child_samples: 100
+  early_stopping: 30
