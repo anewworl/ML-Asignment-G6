@@ -1,0 +1,28 @@
+{
+ "dataset": "electricity_w2",
+ "model": "chronos2",
+ "seed": 0,
+ "test": {
+  "rho50": 0.04928728700794392,
+  "rho90": 0.024784178667000376,
+  "crps": 0.03747959410409717,
+  "nd": 0.04928728938102722,
+  "nrmse": 0.4539493918418884,
+  "mae": 35.96733856201172,
+  "picp80": 0.7971525096525096,
+  "width80": 0.17188653349876404,
+  "picp90": 0.8991795366795367,
+  "width90": 0.23173120617866516
+ },
+ "train_seconds": 21.46359990000201,
+ "n_params": 119477664,
+ "hardware": {
+  "cpu": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
+  "python": "3.12.13",
+  "torch": "2.6.0+cu124",
+  "gpu": "NVIDIA GeForce RTX 3080 Ti"
+ },
+ "context_hours": 1024,
+ "model_id": "amazon/chronos-2",
+ "note": "pretrained, no fitting; seconds = inference"
+}

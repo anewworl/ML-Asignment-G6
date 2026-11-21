@@ -65,6 +65,28 @@ def apply(F, scale, qhat, alpha, method):
     return lo - s, hi + s
 
 
+def calibrate_groups(F_cal, Y_cal, scale, alpha, groups, method="cqr"):
+    """Mondrian (group-conditional) conformal, Vovk et al. (2005, ch. 4): one qhat per group of series,
+    pooling the scores of all origins and hours of its members. groups: (N,) int labels.
+    groups = arange(N) is per-series calibration. Returns qhat per series, shape (N,)."""
+    S = scores_split(F_cal, Y_cal, scale) if method == "split" else scores_cqr(F_cal, Y_cal, scale, alpha)
+    q = np.empty(len(groups))
+    for g in np.unique(groups):
+        m = groups == g
+        q[m] = conformal_quantile(S[:, m].ravel(), alpha)
+    return q
+
+
+def apply_groups(F, scale, qhat, alpha, method="cqr"):
+    """Interval with a per-series qhat (N,), same convention as ``apply``."""
+    s = (scale * qhat)[None, :, None]
+    if method == "split":
+        med = F[..., _idx(0.5)]
+        return med - s, med + s
+    lo, hi = base_interval(F, alpha)
+    return lo - s, hi + s
+
+
 def aci(F, Y, scale, cal_scores, alpha, gamma=0.05, method="cqr", window=None):
     """Online conformal over a stream of daily origins (axis 0).
 

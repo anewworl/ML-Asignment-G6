@@ -11,13 +11,19 @@
 \usepackage{subcaption}
 \usepackage{enumitem}
 \usepackage{xcolor}
-\usepackage[hidelinks]{hyperref}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
 \usepackage{url}
 \usepackage{tikz}
+\usepackage[section]{placeins}   % floats never drift into the next section
 \usetikzlibrary{arrows.meta,positioning,fit}
 \graphicspath{{../figures/}}
 \setlist{itemsep=2pt,topsep=3pt}
-\captionsetup{font=small}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+\newcommand{\frontsection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
 \newcommand{\nd}{\mathrm{ND}}
 
 \begin{document}
@@ -25,34 +31,51 @@
 %-------------------------------------------------------------------- cover
 \begin{titlepage}
 \centering
-\fbox{\begin{minipage}{0.9\textwidth}\centering
-\vspace{1.2cm}
-{\bfseries VIET NAM NATIONAL UNIVERSITY HO CHI MINH CITY\\[4pt]
-HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY\\[4pt]
-FACULTY OF COMPUTER SCIENCE AND ENGINEERING\par}
-\vspace{4.5cm}
-{\itshape Machine Learning and Applications -- Final report, Topic 6\par}
+\setlength{\parskip}{0pt}
+\vspace*{0.45cm}
+\begin{tikzpicture}[remember picture,overlay]
+\draw[line width=2.2pt] ([xshift=1.2cm,yshift=-1.2cm]current page.north west) rectangle ([xshift=-1.2cm,yshift=1.2cm]current page.south east);
+\draw[line width=0.5pt] ([xshift=1.55cm,yshift=-1.55cm]current page.north west) rectangle ([xshift=-1.55cm,yshift=1.55cm]current page.south east);
+\end{tikzpicture}%
+{\large\bfseries VIET NAM NATIONAL UNIVERSITY HO CHI MINH CITY\par}
 \vspace{0.4cm}
-{\LARGE\bfseries PROBABILISTIC FORECASTING AND\\[4pt] UNCERTAINTY QUANTIFICATION\par}
+{\large\bfseries HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY\par}
 \vspace{0.4cm}
-{\large Reproducing DeepAR with conformal prediction under distribution shift\par}
-\vspace{4cm}
-{\bfseries Lecturer:\quad Assoc. Prof. Dr. Le Hong Trang\par}
-\vspace{0.6cm}
-\begin{tabular}{|l|c|}\hline
-\textbf{Member} & \textbf{Student's ID}\\\hline
-Phan Văn Nguyên Khánh (leader) & 2470883\\\hline
-Nguyễn Nhật Tân & 2470892\\\hline
-\end{tabular}
-\vspace{4cm}
-
-{\bfseries HO CHI MINH CITY, NOVEMBER 2026\par}
+{\large\bfseries FACULTY OF COMPUTER SCIENCE AND ENGINEERING\par}
+\vspace{0.5cm}
+\includegraphics[width=6.3cm]{01_logobachkhoasang.png}\par
+\vspace{1.0cm}
+{\itshape Report of\par}
+\vspace{0.3cm}
+{\Large\bfseries MACHINE LEARNING AND APPLICATIONS\par}
+\vspace{1.3cm}
+{\itshape Topic 6:\par}
+\vspace{0.3cm}
+{\LARGE\bfseries PROBABILISTIC FORECASTING AND\\[3pt] UNCERTAINTY QUANTIFICATION\par}
+\vspace{0.3cm}
+{\Large\bfseries Reproducing DeepAR with conformal\\[2pt] prediction under distribution shift\par}
+\vspace{1.1cm}
+{\large\bfseries Lecturer:\quad Assoc. Prof. Dr. Le Hong Trang\par}
 \vspace{1.2cm}
-\end{minipage}}
+{\renewcommand{\arraystretch}{1.6}\small
+\begin{tabular}{|>{\centering\arraybackslash}p{5.6cm}|>{\centering\arraybackslash}p{4.2cm}|}
+\hline
+\textbf{Member} & \textbf{Student's ID} \\
+\hline
+Phan Văn Nguyên Khánh (leader) & 2470883 \\
+\hline
+Nguyễn Nhật Tân & 2470892 \\
+\hline
+\end{tabular}\par}
+\vfill
+{\large\bfseries HO CHI MINH CITY, NOVEMBER 2026\par}
+\vspace{1.3cm}
 \end{titlepage}
 
-%-------------------------------------------------------------------- abstract
-\begin{abstract}
+%-------------------------------------------------------------------- front matter
+\pagenumbering{roman}
+
+\frontsection{Abstract}
 Operational decisions such as energy planning need the uncertainty of a forecast, not only its
 value. We reproduce DeepAR~\cite{salinas2020}, a global autoregressive recurrent network that outputs a
 predictive distribution, on the Electricity (370 series) and Traffic (963 series) benchmarks with the
@@ -64,8 +87,52 @@ confirm the paper's scale-weighted sampling and show that the likelihood is the 
 Split conformal prediction and CQR bring every model to 89--91\% coverage at the 90\% level and shrink
 over-wide intervals by up to 40\%. As an extension we show that static conformal calibration breaks under
 a regime change (67\% coverage on the affected series), while a sliding residual window combined with
-Adaptive Conformal Inference restores 89\%. Code: \url{https://github.com/anewworl/ML-Asignment-G6}.
-\end{abstract}
+Adaptive Conformal Inference restores 89\%. Additional experiments with PatchTST, AutoETS, the pretrained
+Chronos-2 model and quantile-averaged ensembles show that DeepAR's results are robust to training budget,
+width and training data, that among models trained on our data PatchTST is best on Traffic
+($0.109$, $0.085$), and that marginal coverage near 90\% still leaves 6--13\% of series below 80\%.
+Per-series (Mondrian) conformal calibration roughly halves that share. A rolling evaluation over four
+test weeks confirms the ranking, and a real-shift study with frozen models shows that online
+recalibration fixes model ageing but not public holidays. Code: \url{https://github.com/anewworl/ML-Asignment-G6}.
+
+\textbf{Keywords:} probabilistic forecasting; DeepAR; quantile regression; conformal prediction;
+distribution shift; calibration; Electricity; Traffic.
+
+\clearpage
+\tableofcontents
+\clearpage
+\addcontentsline{toc}{section}{List of Figures}
+\listoffigures
+\bigskip
+\addcontentsline{toc}{section}{List of Tables}
+\listoftables
+
+\clearpage
+\frontsection{List of Abbreviations}
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Abbreviation & Meaning\\
+\midrule
+ACI & Adaptive conformal inference\\
+CQR & Conformalized quantile regression\\
+CRPS & Continuous ranked probability score\\
+EnbPI & Ensemble batch prediction intervals\\
+ETS & Error, trend, seasonal (exponential smoothing state-space model)\\
+IS & Interval (Winkler) score\\
+LSTM & Long short-term memory network\\
+ND & Normalised deviation\\
+NLL & Negative log-likelihood\\
+PICP & Prediction interval coverage probability (empirical coverage)\\
+QCE & Quantile calibration error\\
+QR & Quantile regression\\
+$\rho_\tau$ & $\rho$-risk (normalised pinball loss) at level $\tau$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\pagenumbering{arabic}
 
 %-------------------------------------------------------------------- 1
 \section{Introduction}
@@ -78,7 +145,7 @@ hours, $p(z_{i,T+1:T+H}\mid z_{i,1:T}, x_{i,1:T+H})$. A good probabilistic forec
 include day-ahead energy procurement, where the upper quantile sets reserves, inventory control and
 traffic management.
 
-\paragraph{Existing approaches.} Table~\ref{tab:families} summarises the four families we compare.
+\paragraph{Existing approaches.} \textbf{Table~\ref{tab:families}} summarises the four families we compare.
 Classical models such as seasonal naive or ARIMA are fitted per series and rely on i.i.d.\ Gaussian
 residuals~\cite{fpp3}. Quantile regression~\cite{koenker1978} targets each quantile directly with the
 pinball loss and is distribution-free; gradient-boosted trees~\cite{ke2017} make it non-linear. Deep
@@ -110,7 +177,11 @@ however, come from an assumed likelihood, which motivates adding a conformal lay
 \paragraph{Contributions.} (i) A from-scratch PyTorch implementation of DeepAR reproduced over three
 seeds with ablations on likelihood, context length and window sampling; (ii) a common evaluation of
 DeepAR against three baselines; (iii) split conformal and CQR on top of every model with a
-calibration-window ablation; (iv) an online study of conformal methods under distribution shift.
+calibration-window ablation; (iv) an online study of conformal methods under distribution shift;
+(v) additional experiments: robustness checks of DeepAR, three further models (PatchTST, AutoETS,
+Chronos-2), quantile-averaged ensembles, and calibration and per-series coverage diagnostics;
+(vi) a rolling-origin evaluation over four test weeks, per-series (Mondrian) conformal calibration, and
+a study of real distribution shift (public holidays, six weeks with frozen models).
 
 %-------------------------------------------------------------------- 2
 \section{Methods}
@@ -193,11 +264,9 @@ give the quantiles and the sample CRPS.
   \node[draw, dashed, gray, fit=(h1)(x1)(o3), inner sep=4pt, label={[font=\small]below:conditioning range (observed, length $C$)}] {};
   \node[draw, dashed, gray, fit=(h4)(x4)(o6), inner sep=4pt, label={[font=\small]below:prediction range (sampled, $H=24$)}] {};
 \end{tikzpicture}
-\caption{DeepAR. During training both ranges use observed values and the log-likelihood of every
-step is maximised. At prediction time the network is run over the observed context, then a value is
-sampled from $\ell(\cdot\mid\theta_t)$ at each step and fed back as the next input (dashed); repeating
-this 200 times gives sample paths. Inputs are divided by the window scale $\nu_i$ and $\theta_t$ is
-rescaled by $\nu_i$.}\label{fig:deepar}
+\par\smallskip{\footnotesize Training: both ranges use observed values and maximise the log-likelihood. Prediction: each sample
+$\tilde z\sim\ell(\cdot\mid\theta_t)$ is fed back as the next input (dashed), 200 paths. Inputs are divided by the window scale $\nu_i$, and $\theta_t$ is rescaled by it.\par}
+\caption{DeepAR training and sampling.}\label{fig:deepar}
 \end{figure}
 
 \noindent\fbox{\begin{minipage}{0.97\textwidth}\small
@@ -251,12 +320,11 @@ GluonTS~\cite{gluonts} (\texttt{electricity\_nips}, \texttt{traffic\_nips}), whi
 DeepAR. The test week is the paper's: 7 rolling 24-hour forecasts from 2014-09-01 (Electricity) and
 2008-06-15 (Traffic). The tune week is used for early stopping and model selection, the 14 calib days for
 conformal calibration; models are never re-fitted at test time. Every stochastic model is run with seeds
-0, 1, 2 and we report mean $\pm$ standard deviation. Table~\ref{tab:data} summarises the data.
+0, 1, 2 and we report mean $\pm$ standard deviation. \textbf{Table~\ref{tab:data}} summarises the data.
 
 \begin{table}[!htb]
 \centering\small
-\caption{Datasets and chronological splits (hours). The scale $s_i$ is the mean $|z|$ of series $i$ on
-the training split.}\label{tab:data}
+\caption{Datasets and chronological splits (hours).}\label{tab:data}
 \begin{tabular}{lccccccc}
 \toprule
 Dataset & series & hours & train & tune & calib & test & scale $s_i$: median [max]\\
@@ -280,13 +348,15 @@ on plateau, batch 128, 100 batches per epoch, at most 200 epochs with patience 1
 A first run capped at 60 epochs was still improving and was discarded (logged in the repository).
 
 \textbf{Hardware.} Laptop, NVIDIA GeForce RTX 3050 Ti Laptop GPU (4\,GB), Windows 11, Python 3.12,
-PyTorch 2.6 with CUDA 12.4. A DeepAR run takes 1--5 minutes; LightGBM 3--4 minutes on CPU.
+PyTorch 2.6 with CUDA 12.4. A DeepAR run takes 1--5 minutes; LightGBM 3--4 minutes on CPU. The
+additional experiments of Section~\ref{sec:extra} ran on a desktop with an NVIDIA GeForce RTX 3080 Ti
+(12\,GB); re-running seasonal naive, linear and LightGBM QR there reproduced the laptop numbers to the
+third decimal.
 
 \subsection{Main results}
 \begin{table}[t]
 \centering\small
-\caption{Test-week results, mean $\pm$ std over 3 seeds (seasonal naive is deterministic). Lower is
-better except coverage (target 0.80 / 0.90). Width is normalised by $\sum|z|$.}\label{tab:main}
+\caption{Test-week accuracy and calibration (mean $\pm$ std, 3 seeds).}\label{tab:main}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{llccccccr}
 \toprule
@@ -308,11 +378,12 @@ better except coverage (target 0.80 / 0.90). Width is normalised by $\sum|z|$.}\
 & DeepAR Student-$t$ & \textbf{0.115}$\pm$.002 & \textbf{0.088}$\pm$.000 & \textbf{0.093}$\pm$.001 & 0.853 & 0.930 & \textbf{0.489} & 56.5k\\
 & \emph{DeepAR, paper}~\cite{salinas2020} & \emph{0.17} & \emph{0.07} & -- & -- & -- & -- & --\\
 \bottomrule
+\multicolumn{9}{l}{\footnotesize Lower is better except PICP (target 0.80 / 0.90); width90 is normalised by $\sum|z|$; seasonal naive is deterministic.}\\
 \multicolumn{9}{l}{\footnotesize $^\dagger$ total tree nodes over the 19 quantile models, as a size proxy.}
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:main} gives the main results; Figure~\ref{fig:fan} shows example forecasts.
+\textbf{Table~\ref{tab:main}} gives the main results; \textbf{Figure~\ref{fig:fan}} shows example forecasts.
 \textbf{Electricity is reproduced}: DeepAR's $\rho_{0.5}=0.062\pm0.002$ is slightly better than the
 published 0.07 and $\rho_{0.9}=0.032\pm0.001$ matches 0.03. Its 90\% interval is the narrowest of all
 models at nominal coverage. LightGBM QR is nevertheless the best model on every quantile metric, a
@@ -321,9 +392,9 @@ lag features. DeepAR's exact sample CRPS is $0.046\pm0.001$.
 
 \textbf{Traffic is only partly reproduced.} The Gaussian DeepAR matches the median ($0.152$ vs.\ $0.17$)
 but its upper quantile is far off ($0.128$ vs.\ $0.07$): its intervals cover 96.8\% instead of 90\%
-(Figure~\ref{fig:fan}, bottom). Occupancy is bounded in $[0,1]$ with sharp rush-hour peaks; a Gaussian
+(\textbf{Figure~\ref{fig:fan}}, bottom). Occupancy is bounded in $[0,1]$ with sharp rush-hour peaks; a Gaussian
 trained by maximum likelihood explains the peaks by inflating $\sigma$ everywhere. The reliability diagram
-(Figure~\ref{fig:rel}) shows the resulting S-shape: the lower quantiles are too low and the upper ones too
+(\textbf{Figure~\ref{fig:rel}}) shows the resulting S-shape: the lower quantiles are too low and the upper ones too
 high. A heavy-tailed Student-$t$ likelihood fixes most of this ($\rho_{0.9}=0.088$, width $-57\%$) and
 gives the best Traffic model. We attribute the remaining gap to (i) our 21 held-out tune/calib days,
 which the paper used for training; (ii) training details (likelihood, epochs, learning-rate schedule)
@@ -334,23 +405,21 @@ $1+\bar z$, which would barely rescale occupancies in $[0,1]$.
 \centering
 \includegraphics[width=0.85\textwidth]{fan_electricity.png}\\[2pt]
 \includegraphics[width=0.85\textwidth]{fan_traffic.png}
-\caption{Test-week forecasts (seed 0) for a median-scale series and the largest series: LightGBM QR
-(left) and DeepAR Gaussian (right). Top: Electricity; bottom: Traffic, where DeepAR's Gaussian
-intervals are visibly too wide.}\label{fig:fan}
+\par\smallskip{\footnotesize Median-scale and largest series. Left: LightGBM QR; right: DeepAR Gaussian. Top: Electricity; bottom: Traffic.\par}
+\caption{Example test-week forecasts (seed 0).}\label{fig:fan}
 \end{figure}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.8\textwidth]{reliability.png}
-\caption{Reliability diagram on the test week: observed frequency of $y\le\hat q_\tau$ against $\tau$
-(seed 0). The diagonal is perfect calibration.}\label{fig:rel}
+\par\smallskip{\footnotesize Observed frequency of $y\le\hat q_\tau$ against $\tau$; the diagonal is perfect calibration.\par}
+\caption{Reliability diagram on the test week (seed 0).}\label{fig:rel}
 \end{figure}
 
 \subsection{Ablation study}
 \begin{table}[t]
 \centering\small
-\caption{DeepAR ablations ($\rho_{0.5}$ / $\rho_{0.9}$ / PICP90, mean over 3 seeds). One factor changes
-at a time.}\label{tab:abl}
+\caption{DeepAR ablations, one factor at a time: $\rho_{0.5}$ / $\rho_{0.9}$ / PICP90 (3-seed mean).}\label{tab:abl}
 \begin{tabular}{lcc}
 \toprule
 Configuration & Electricity & Traffic\\
@@ -365,7 +434,7 @@ Uniform window sampling & 0.068 / 0.035 / 0.904 & 0.152 / 0.129 / 0.965\\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:abl} varies one component at a time. \textbf{Scale-weighted sampling}, a key component of
+\textbf{Table~\ref{tab:abl}} varies one component at a time. \textbf{Scale-weighted sampling}, a key component of
 the paper, matters on Electricity, whose customer scales span orders of magnitude ($\rho_{0.5}$
 0.062$\to$0.068 without it), and not at all on Traffic, where every series lives in $[0,1]$, exactly the
 paper's motivation. \textbf{Context length} matters on Traffic (one day of history is clearly worse) but
@@ -374,27 +443,27 @@ is the most consequential choice: Student-$t$ for heavy-tailed data, while the n
 for counts, is unstable on real-valued loads and over-covers.
 
 \subsection{Error by horizon and training behaviour}
-Figure~\ref{fig:hor} breaks the CRPS down by forecast horizon. Because all forecasts start at the same
+\textbf{Figure~\ref{fig:hor}} breaks the CRPS down by forecast horizon. Because all forecasts start at the same
 hour of the day (01:00 for Electricity, 17:00 for Traffic), the horizon is also the hour of the day,
 and the error follows the daily cycle more than the distance into the future: on Traffic the hardest
 hours are the night (small denominators, $h\approx10$) and the morning rush ($h\approx16$), on
 Electricity the midnight hours ($h=23,24$). The Student-$t$ DeepAR has the lowest Traffic CRPS at almost
 every hour, and its advantage is largest at the rush hours, where the heavy tail absorbs the peaks
-instead of widening every interval. Figure~\ref{fig:train} shows the tune-split NLL: training is stable
+instead of widening every interval. \textbf{Figure~\ref{fig:train}} shows the tune-split NLL: training is stable
 across seeds and converges after 60--150 epochs (2--5 minutes on the laptop GPU), which is why our
 first 60-epoch runs were discarded.
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.9\textwidth]{crps_by_horizon.png}
-\caption{Normalised CRPS on the test week as a function of the forecast horizon (mean over seeds).}\label{fig:hor}
+\caption{Normalised CRPS by forecast horizon (3-seed mean).}\label{fig:hor}
 \end{figure}
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.85\textwidth]{deepar_training.png}
-\caption{DeepAR (main configuration): negative log-likelihood on the tune week after each epoch of
-100 batches, for the three seeds.}\label{fig:train}
+\par\smallskip{\footnotesize Main configuration; one epoch is 100 batches.\par}
+\caption{DeepAR tune-week NLL per epoch (3 seeds).}\label{fig:train}
 \end{figure}
 
 \subsection{Discussion: deep vs.\ non-deep models}
@@ -413,11 +482,10 @@ its intervals are sharper at the same coverage.
 963 Traffic series takes about 2\,s per origin. LightGBM needs 3--4 minutes on CPU for its 19 models;
 linear QR 5 seconds.
 
-\subsection{Conformal calibration}
+\subsection{Conformal calibration}\label{sec:conf}
 \begin{table}[t]
 \centering\small
-\caption{90\% intervals on the test week, calibrated on the 14-day calib split: coverage / normalised
-width (mean over seeds).}\label{tab:conf}
+\caption{Conformal calibration of 90\% intervals: coverage / normalised width (3-seed mean).}\label{tab:conf}
 \begin{tabular}{llccc}
 \toprule
 Dataset & Base model & raw & split conformal & CQR\\
@@ -435,25 +503,265 @@ Dataset & Base model & raw & split conformal & CQR\\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:conf} and Figure~\ref{fig:conf} show that conformal calibration brings every model to
+\textbf{Table~\ref{tab:conf}} and \textbf{Figure~\ref{fig:conf}} show that conformal calibration brings every model to
 89--91\% coverage. Where the base model over-covers (Traffic) the gain is in sharpness: split conformal
 cuts DeepAR's width by 40\% and LightGBM's by 25\%. Split conformal is narrower than CQR on Traffic
 because the base models' quantile spreads are miscalibrated in shape, not just in level. Coverage ends
 slightly \emph{below} 90\% (0.885--0.898) although the guarantee is $\ge90\%$: the test week comes after
 the calibration weeks, so the data are not exchangeable. \textbf{Calibration window}
-(Figure~\ref{fig:conf}, bottom): on Traffic, 1 or 3 days under-cover badly (0.79--0.83) because they
+(\textbf{Figure~\ref{fig:conf}}, bottom): on Traffic, 1 or 3 days under-cover badly (0.79--0.83) because they
 miss the weekend; 7 days, one full weekly cycle, is the minimum, and 14 days changes little.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.85\textwidth]{conformal_coverage_width.png}\\[2pt]
 \includegraphics[width=0.85\textwidth]{conformal_calib_size.png}
-\caption{Top: coverage vs.\ width of 90\% intervals before and after calibration (marker = base model,
-colour = method). Bottom: CQR coverage against the length of the calibration window
-(mean $\pm$ std over seeds).}\label{fig:conf}
+\par\smallskip{\footnotesize Top: coverage vs.\ width before and after calibration (marker = base model, colour = method). Bottom: CQR coverage vs.\ calibration window length (mean $\pm$ std over seeds).\par}
+\caption{Conformal calibration of 90\% intervals.}\label{fig:conf}
 \end{figure}
 
 %-------------------------------------------------------------------- 4
+\section{Additional experiments}\label{sec:extra}
+This section answers three questions the main study leaves open: is the remaining gap to the paper a
+matter of training budget or data, how does DeepAR compare with more recent models, and how well are the
+intervals calibrated beyond marginal coverage? All runs use the protocol of Section~3 (same splits, 19
+quantiles, 3 seeds unless stated). Full tables: \texttt{results/tables/extra.md}.
+
+\paragraph{Further models.}
+\begin{itemize}
+\item \textbf{PatchTST}~\cite{nie2023} with a quantile head (our implementation): channel-independent
+transformer over 13 patches of 24\,h (stride 12) from a 168\,h context, instance normalisation, 3 encoder
+layers ($d=128$), trained with the pinball loss on all 19 levels and scale-weighted window sampling.
+\item \textbf{AutoETS}~\cite{hyndman2002}, a local exponential-smoothing state-space model with automatic
+model selection, via StatsForecast~\cite{statsforecast}; refitted per series at every origin on the last 28
+days with a daily season $m=24$; quantiles from its analytic prediction intervals (deterministic, 1 run).
+\item \textbf{Chronos-2}~\cite{ansari2025}, a pretrained time-series foundation model used zero-shot with
+1024\,h of context (1 run). Its training corpora include versions of Electricity and Traffic~\cite{ansari2024},
+so it is an in-domain reference rather than a fair competitor.
+\item \textbf{Ensembles}: equal-weight averages of the quantiles of several models (seeds averaged first),
+re-sorted to remove crossing; quantile averaging is the standard way to combine quantile
+forecasts~\cite{lichtendahl2013}.
+\end{itemize}
+
+\paragraph{Diagnostics.} Besides Section~2.5 we report the interval (Winkler) score of the 90\% interval
+$\mathrm{IS}=\sum[(u-l)+\tfrac{2}{\alpha}(l-y)_++\tfrac{2}{\alpha}(y-u)_+]/\sum|y|$~\cite{gneiting2007},
+which rewards narrow intervals and penalises misses; the quantile calibration error
+$\mathrm{QCE}=\frac{1}{19}\sum_\tau|\hat P(y\le\hat q_\tau)-\tau|$~\cite{gneiting2007sharp}; and the share
+of series whose own 90\% coverage is below 80\%, a simple measure of conditional (per-series) coverage.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Extended model comparison on the test week (3-seed mean).}\label{tab:extra}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccccccc}
+\toprule
+& Model & $\rho_{0.5}$ & $\rho_{0.9}$ & CRPS & PICP90 & IS90 & QCE & $<$80\%\\
+\midrule
+\multirow{11}{*}{\rotatebox{90}{Electricity}}
+& Seasonal naive & 0.069 & 0.038 & 0.056 & 0.890 & 0.533 & 0.014 & 0.103\\
+& AutoETS ($m=24$) & 0.070 & 0.042 & 0.058 & 0.820 & 0.646 & 0.016 & 0.324\\
+& Linear QR & 0.064 & 0.038 & 0.052 & 0.908 & 0.504 & 0.019 & 0.127\\
+& LightGBM QR & 0.058 & 0.030 & 0.046 & 0.888 & 0.423 & 0.013 & 0.095\\
+& DeepAR Gaussian & 0.062 & 0.032 & 0.048 & 0.909 & 0.389 & 0.031 & 0.095\\
+& DeepAR Student-$t$ & 0.061 & 0.031 & 0.047 & 0.892 & 0.393 & 0.022 & 0.133\\
+& PatchTST & 0.059 & 0.031 & 0.046 & 0.875 & 0.386 & \textbf{0.010} & 0.133\\
+& Ens.\ DeepAR-$t$ + LightGBM & 0.056 & 0.029 & 0.044 & 0.913 & 0.389 & 0.020 & 0.062\\
+& Ens.\ of 4 (DeepAR-$t$, LightGBM, PatchTST, Chronos-2) & 0.054 & 0.028 & 0.042 & 0.918 & 0.357 & 0.017 & \textbf{0.038}\\
+& \emph{Chronos-2 (pretrained, in-domain)} & \emph{0.052} & \emph{0.027} & \emph{0.040} & \emph{0.887} & \emph{0.331} & \emph{0.015} & \emph{0.057}\\
+& \emph{DeepAR, paper}~\cite{salinas2020} & \emph{0.07} & \emph{0.03} & -- & -- & -- & -- & --\\
+\midrule
+\multirow{11}{*}{\rotatebox{90}{Traffic}}
+& Seasonal naive & 0.221 & 0.174 & 0.197 & 0.918 & 2.653 & \textbf{0.012} & 0.045\\
+& AutoETS ($m=24$) & 0.286 & 0.309 & 0.354 & 0.941 & 3.937 & 0.108 & 0.012\\
+& Linear QR & 0.147 & 0.115 & 0.126 & 0.937 & 1.367 & 0.042 & 0.055\\
+& LightGBM QR & 0.138 & 0.100 & 0.109 & 0.951 & 1.207 & 0.014 & 0.011\\
+& DeepAR Gaussian & 0.153 & 0.127 & 0.131 & 0.966 & 1.380 & 0.081 & \textbf{0.002}\\
+& DeepAR Student-$t$ & 0.114 & 0.087 & 0.093 & 0.931 & 0.992 & 0.024 & 0.018\\
+& PatchTST & 0.109 & 0.085 & 0.089 & 0.942 & 0.952 & 0.036 & 0.019\\
+& Ens.\ DeepAR-$t$ + LightGBM & 0.120 & 0.090 & 0.096 & 0.961 & 1.061 & 0.023 & 0.006\\
+& Ens.\ of 4 (DeepAR-$t$, LightGBM, PatchTST, Chronos-2) & 0.104 & 0.081 & 0.084 & 0.968 & 0.924 & 0.044 & \textbf{0.002}\\
+& \emph{Chronos-2 (pretrained, in-domain)} & \emph{0.096} & \emph{0.074} & \emph{0.078} & \emph{0.920} & \emph{0.822} & \emph{0.034} & \emph{0.008}\\
+& \emph{DeepAR, paper}~\cite{salinas2020} & \emph{0.17} & \emph{0.07} & -- & -- & -- & -- & --\\
+\bottomrule
+\multicolumn{9}{l}{\footnotesize Single runs: Chronos-2, AutoETS, seasonal naive, ensembles. $<$80\%: share of series with 90\% coverage below 0.80.}\\
+\multicolumn{9}{l}{\footnotesize Lower is better except PICP90.}
+\end{tabular}
+\end{table}
+
+\paragraph{Rolling-origin evaluation over four test weeks.}\label{sec:rolling} All results so far use one
+test week per dataset, the paper's. To check that the ranking is not an accident of that week we repeat
+the main models on the three preceding weeks as well (rolling-origin evaluation~\cite{tashman2000}): for
+fold $k=1,2,3$ the last $k$ weeks of data are dropped and the whole train/tune/calib/test split moves
+back by $k$ weeks, so every model is retrained without seeing its test week. We use one seed per extra
+week, since the seed spread on the paper's week is at most 0.005. The Traffic folds include the Memorial
+Day week (2008-05-25), the Electricity folds the week of Assumption Day (2014-08-11).
+Table~\ref{tab:rolling} and Figure~\ref{fig:rolling} give the results. The ranking is stable:
+PatchTST and DeepAR Student-$t$ are the best trained models on Traffic in every week, and on
+Electricity PatchTST, LightGBM QR and DeepAR are within 0.003 CRPS of each other. Chronos-2 ranks first
+on average but has the largest spread: in the Memorial Day week its Traffic CRPS (0.144) is worse than
+DeepAR-$t$ (0.134) and PatchTST (0.108), and its 90\% coverage drops to 0.78. CQR keeps the average
+coverage of every model between 0.895 and 0.924 across the weeks, so the conformal results of
+Section~\ref{sec:conf} generalise beyond a single week.
+
+\begin{table}[!htb]
+\centering\small
+\caption[Rolling-origin evaluation over four test weeks]{Rolling-origin evaluation over four test weeks
+(seed 0): CRPS mean $\pm$ std, mean CRPS rank (1 = best) and CQR 90\% coverage.}\label{tab:rolling}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{Electricity} & \multicolumn{3}{c}{Traffic}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & CRPS & rank & CQR cov. & CRPS & rank & CQR cov.\\
+\midrule
+Seasonal naive & 0.059 $\pm$ 0.005 & 7.0 & 0.903 & 0.183 $\pm$ 0.037 & 6.5 & 0.924\\
+Linear QR & 0.052 $\pm$ 0.002 & 4.8 & 0.895 & 0.138 $\pm$ 0.023 & 5.5 & 0.917\\
+LightGBM QR & 0.050 $\pm$ 0.004 & 4.0 & 0.895 & 0.121 $\pm$ 0.023 & 4.0 & 0.905\\
+DeepAR Gaussian & 0.051 $\pm$ 0.002 & 4.5 & 0.902 & 0.144 $\pm$ 0.013 & 6.0 & 0.909\\
+DeepAR Student-$t$ & 0.051 $\pm$ 0.004 & 4.2 & 0.902 & 0.106 $\pm$ 0.019 & 2.8 & 0.914\\
+PatchTST & 0.048 $\pm$ 0.004 & 2.5 & 0.895 & \textbf{0.094} $\pm$ 0.009 & 1.8 & 0.910\\
+\emph{Chronos-2 (in-domain)} & \emph{0.043} $\pm$ 0.005 & \emph{1.0} & \emph{0.896} & \emph{0.098} $\pm$ 0.031 & \emph{1.5} & \emph{0.905}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{rolling.png}
+\caption[Test CRPS per week]{Test CRPS per week (the paper's week is the last one).}\label{fig:rolling}
+\end{figure}
+
+\paragraph{Is the Traffic gap a matter of budget or data?} \textbf{Table~\ref{tab:robust}} re-trains DeepAR
+with a 600-epoch cap (the laptop Student-$t$ runs had reached the 200-epoch cap), with 80 instead of 40
+LSTM cells, and on \emph{all} pre-test data (train + tune + calib, for a fixed number of epochs, as in the
+paper). None of these changes moves $\rho_{0.9}$ by more than 0.002, and training on the 21 extra days does
+not help. The remaining gap to the paper's 0.07 on Traffic is therefore not explained by our training
+budget, model size or shorter training period; the likelihood (Gaussian 0.127 vs.\ Student-$t$ 0.087) is
+the only factor with a large effect.
+
+\begin{table}[!htb]
+\centering\small
+\caption{DeepAR robustness checks: $\rho_{0.5}$ / $\rho_{0.9}$ (3-seed mean).}\label{tab:robust}
+\begin{tabular}{lcc}
+\toprule
+Configuration & Electricity & Traffic\\
+\midrule
+Student-$t$, re-run on desktop & 0.061 / 0.031 & 0.114 / 0.087\\
+Student-$t$, 600-epoch cap & -- & 0.114 / 0.087\\
+Student-$t$, 80 LSTM cells & -- & \textbf{0.112} / 0.087\\
+Student-$t$, trained on all pre-test data & 0.062 / 0.032 & 0.117 / 0.089\\
+Gaussian, re-run on desktop & 0.062 / 0.032 & 0.153 / 0.127\\
+Gaussian, trained on all pre-test data & 0.062 / 0.031 & 0.144 / 0.121\\
+Student-$t$, 3-seed quantile average & 0.059 / 0.031 & 0.113 / 0.087\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{How does DeepAR compare with newer models?} (\textbf{Table~\ref{tab:extra}}.) Among models trained only
+on our data, PatchTST is the best on Traffic ($0.109$ / $0.085$) and ties LightGBM QR on Electricity; DeepAR
+Student-$t$ is within 0.005 of both, so the three global models are close and none is a clear winner.
+Chronos-2 is better than every trained model on both datasets, but because its pretraining data include
+these benchmarks we report it only as a reference. \textbf{Local AutoETS is weak}, and on Traffic it is
+even worse than seasonal naive. The error is spread over all sensors (the 10 worst account for only 8\% of
+it), so it is not caused by a few diverging fits: with a daily season and a 28-day window ETS cannot
+represent the weekday/weekend pattern that dominates Traffic, while seasonal naive (lag 168 via the weekly
+residuals) and the global models (lag-168 inputs) can. This supports the global, lag-based design of
+DeepAR. \textbf{Ensembles} improve sharpness and per-series coverage more than accuracy: the four-model
+average is second only to Chronos-2 on every accuracy metric and has the fewest under-covered series, but
+on Traffic it over-covers (96.8\%) because averaging wide and narrow models widens the interval.
+Averaging seeds of one model gives almost nothing (DeepAR-$t$ $0.114\to0.113$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{extra_calibration.png}
+\par\smallskip{\footnotesize Observed $P(y\le\hat q_\tau)-\tau$ against $\tau$. Zero is perfect; an S-shape (negative below 0.5, positive above) means intervals are too wide.\par}
+\caption{Quantile calibration on the test week (seed 0).}\label{fig:extracal}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{extra_series_coverage.png}
+\par\smallskip{\footnotesize Box = quartiles, whiskers = 1.5 IQR; dashed line = nominal 0.9.\par}
+\caption{Per-series coverage of the 90\% interval.}\label{fig:extraseries}
+\end{figure}
+
+\paragraph{Calibration beyond marginal coverage.} \textbf{Figure~\ref{fig:extracal}} shows that the shape of the
+miscalibration follows the model type. DeepAR Gaussian is S-shaped on both datasets (quantiles too
+spread), and AutoETS on Traffic strongly so. Models that fit each quantile directly are closest to the
+diagonal: PatchTST (QCE 0.010) and LightGBM QR (0.013) on Electricity, seasonal naive (0.012) and
+LightGBM QR (0.014) on Traffic. \textbf{Figure~\ref{fig:extraseries}} shows the limit of marginal coverage: every
+Electricity model with roughly 90\% marginal coverage still leaves 6--13\% of customers below 80\%
+coverage (AutoETS, at 82\% marginal coverage, leaves 32\%). Marginal guarantees, including those of
+conformal prediction, say nothing about these customers.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Conformal calibration of the further models: 90\% coverage / normalised width (3-seed mean).}\label{tab:extraconf}
+\begin{tabular}{llccc}
+\toprule
+Dataset & Base model & raw & split conformal & CQR\\
+\midrule
+\multirow{4}{*}{Electricity} & AutoETS & 0.820 / 0.217 & 0.892 / 0.424 & 0.881 / 0.271\\
+& PatchTST & 0.875 / 0.270 & 0.886 / 0.300 & 0.890 / 0.282\\
+& DeepAR Student-$t$ & 0.892 / 0.278 & 0.888 / 0.338 & 0.894 / 0.281\\
+& Chronos-2 & 0.887 / 0.229 & 0.891 / 0.236 & 0.892 / 0.230\\
+\midrule
+\multirow{4}{*}{Traffic} & AutoETS & 0.941 / 3.300 & 0.935 / 1.870 & 0.826 / 3.032\\
+& PatchTST & 0.942 / 0.552 & 0.908 / 0.462 & 0.896 / 0.502\\
+& DeepAR Student-$t$ & 0.931 / 0.484 & 0.909 / 0.486 & 0.904 / 0.460\\
+& Chronos-2 & 0.920 / 0.428 & 0.919 / 0.424 & 0.910 / 0.428\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Conformal on the further models.} \textbf{Table~\ref{tab:extraconf}} confirms Section~\ref{sec:conf}: split
+conformal and CQR bring the trained models and Chronos-2 to 89--91\% coverage, CQR keeps the width of
+already well-calibrated models (Chronos-2, PatchTST, DeepAR-$t$) almost unchanged, and it repairs AutoETS's
+under-coverage on Electricity (0.820$\to$0.881). The exception is AutoETS on Traffic, where CQR ends at
+0.826: its errors depend strongly on the weekday, so the 14 calibration days are not exchangeable with the
+test week, the failure mode studied next.
+
+\paragraph{Per-series (Mondrian) conformal calibration.} Exact conditional coverage for every series is
+impossible without assumptions~\cite{barber2021limits}, but Mondrian conformal
+prediction~\cite{vovk2005} guarantees coverage within each group of a fixed partition by calibrating
+each group separately. We compare, for CQR at 90\%, the global calibration used so far (one $\hat q_h$
+per horizon pooled over all series) with three partitions: five groups of series formed on the tune
+split by the base model's own per-series coverage, five groups by scale quintile, and one group per
+series (336 scores each: 14 days $\times$ 24 hours). Table~\ref{tab:mondrian} shows that per-series
+calibration is the only partition that clearly helps: it roughly halves the share of under-covered
+series for every trained model (Traffic DeepAR Gaussian 13.6\%$\to$5.5\%, LightGBM 6.7\%$\to$1.5\%;
+Electricity DeepAR-$t$ 12.8\%$\to$7.2\%) at a similar marginal coverage and a width change of $-3$ to
+$+12\%$. Groups by scale or by tune-split coverage change almost nothing, because the series that
+under-cover in the test week are not the ones a coarse grouping isolates. The price is fewer calibration
+scores per series, so the guarantee holds per series but with more variance; for Chronos-2, which is
+already well calibrated per series, nothing changes.
+
+\begin{table}[!htb]
+\centering\small
+\caption[Global vs.\ per-series CQR]{Global vs.\ per-series CQR at 90\% (3-seed mean): coverage / width
+and share of series below 0.80 coverage.}\label{tab:mondrian}
+\begin{tabular}{llcccc}
+\toprule
+& & \multicolumn{2}{c}{global CQR} & \multicolumn{2}{c}{per-series CQR}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Dataset & Base model & cov.\ / width & $<$80\% & cov.\ / width & $<$80\%\\
+\midrule
+\multirow{5}{*}{Electricity} & LightGBM QR & 0.888 / 0.305 & 0.096 & 0.890 / 0.310 & \textbf{0.076}\\
+& DeepAR Gaussian & 0.896 / 0.271 & 0.116 & 0.894 / 0.303 & \textbf{0.077}\\
+& DeepAR Student-$t$ & 0.894 / 0.281 & 0.128 & 0.893 / 0.290 & \textbf{0.072}\\
+& PatchTST & 0.890 / 0.282 & 0.095 & 0.890 / 0.274 & \textbf{0.080}\\
+& Chronos-2 & 0.892 / 0.230 & \textbf{0.049} & 0.895 / 0.237 & 0.054\\
+\midrule
+\multirow{5}{*}{Traffic} & LightGBM QR & 0.895 / 0.749 & 0.067 & 0.904 / 0.781 & \textbf{0.015}\\
+& DeepAR Gaussian & 0.899 / 0.986 & 0.136 & 0.895 / 0.961 & \textbf{0.055}\\
+& DeepAR Student-$t$ & 0.904 / 0.460 & 0.058 & 0.909 / 0.496 & \textbf{0.019}\\
+& PatchTST & 0.896 / 0.502 & 0.091 & 0.895 / 0.514 & \textbf{0.037}\\
+& Chronos-2 & 0.910 / 0.428 & \textbf{0.012} & 0.911 / 0.433 & 0.020\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+%-------------------------------------------------------------------- 5
 \section{Extension: conformal prediction under distribution shift}
 
 \paragraph{Setting.} Split conformal assumes exchangeability; a change in a customer's consumption
@@ -466,8 +774,7 @@ EnbPI-style 7-day window, and window + ACI.
 
 \begin{table}[t]
 \centering\small
-\caption{Electricity, nominal 90\%: coverage after the shift on affected / unaffected series and
-normalised width (mean over 3 seeds).}\label{tab:shift}
+\caption{90\% coverage and width after the Electricity level shift (3-seed mean).}\label{tab:shift}
 \begin{tabular}{lcccc}
 \toprule
 & \multicolumn{2}{c}{DeepAR} & \multicolumn{2}{c}{Linear QR}\\
@@ -487,11 +794,11 @@ Window + ACI, $\gamma=0.1$ & \textbf{0.894} / 0.893 & 0.390 & \textbf{0.888} / 0
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.9\textwidth]{shift_electricity.png}
-\caption{Daily coverage of the series hit by the shift (Electricity, mean over 3 seeds). The shift
-starts on day 8.}\label{fig:shift}
+\par\smallskip{\footnotesize The shift starts on day 8.\par}
+\caption{Daily coverage of the shifted series (Electricity, 3-seed mean).}\label{fig:shift}
 \end{figure}
 
-\paragraph{Results.} Table~\ref{tab:shift} and Figure~\ref{fig:shift}. Static calibration fails: coverage
+\paragraph{Results.} \textbf{Table~\ref{tab:shift}} and \textbf{Figure~\ref{fig:shift}}. Static calibration fails: coverage
 on the affected customers falls to 67\% and recovers only slowly as the models' contexts fill with shifted
 data. Because the other 70\% stay near nominal, the \emph{average} coverage (0.83) hides how badly the
 affected customers are served. The sliding window recovers within three days, ACI alone needs about a
@@ -501,25 +808,103 @@ avoids this. On Traffic, DeepAR re-scales from the shifted context and its inter
 it is barely affected, while linear QR drops to 0.82 on the affected sensors and recovers to 0.89 with
 window + ACI (full results in the repository).
 
+\paragraph{Real shift: public holidays and an ageing model.} The shift above is synthetic. To test the
+methods on real changes we take the models trained on the earliest rolling fold (Section~\ref{sec:rolling};
+training ends 2014-07-21 for Electricity and 2008-05-04 for Traffic), freeze them, calibrate static CQR
+once on that fold's tune week, and run all methods online over the following six weeks, without any
+simulated change. Each stream contains a public holiday: Memorial Day, Monday 2008-05-26, a US federal
+holiday~\cite{opm_holidays}, for Traffic, and Assumption Day, Friday 2014-08-15, a national holiday in
+Portugal where the Electricity customers are located~\cite{uci_elec}, for Electricity.
+Table~\ref{tab:shiftreal} and Figure~\ref{fig:shiftreal} show three effects.
+(i) \emph{Model ageing}: on Traffic, static CQR calibrated six weeks earlier under-covers over the whole
+stream (0.86--0.88), while the 7-day window and window + ACI stay at 0.90. On Electricity the frozen
+models barely drift and every method stays near 0.90.
+(ii) \emph{Holidays}: every method under-covers on the holiday, to 0.66--0.71 for DeepAR-$t$ on Memorial Day
+and 0.84--0.86 on Assumption Day. Online methods cannot anticipate a one-off event, because they react
+only after the errors are observed; they recover the next day. A holiday calendar as an input
+feature, which neither DeepAR nor our baselines use, is the natural fix.
+(iii) \emph{Weekday-conditional coverage}: Traffic Mondays are under-covered on every Monday of the stream
+(0.73--0.79 for DeepAR-$t$), because the lag-24 input is a Sunday. Memorial Day is a Monday that looks
+like a Sunday, so it is the worst day of the stream. Marginal coverage hides this, in the same way as it
+hides the under-covered series of Section~\ref{sec:extra}.
+
+\begin{table}[!htb]
+\centering\small
+\caption[Real shift: holidays and frozen models]{Real shift, frozen models over six weeks (seed 0): 90\%
+coverage on the whole stream / the holiday / other weekdays.}\label{tab:shiftreal}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{Electricity (holiday 2014-08-15)} & \multicolumn{2}{c}{Traffic (holiday 2008-05-26)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Method & DeepAR-$t$ & Linear QR & DeepAR-$t$ & Linear QR\\
+\midrule
+Model's own interval & 0.896 / 0.842 / 0.896 & 0.911 / 0.788 / 0.913 & 0.886 / 0.690 / 0.895 & 0.911 / 0.865 / 0.913\\
+Static CQR & 0.904 / 0.851 / 0.904 & 0.894 / 0.762 / 0.896 & 0.864 / 0.659 / 0.870 & 0.870 / 0.788 / 0.868\\
+ACI, $\gamma=0.05$ & 0.914 / 0.861 / 0.914$^*$ & 0.910 / 0.796 / 0.911 & 0.889 / 0.696 / 0.898 & 0.902 / 0.840 / 0.901\\
+7-day window & 0.903 / 0.844 / 0.903 & 0.898 / 0.787 / 0.897 & 0.898 / 0.706 / 0.907 & 0.900 / 0.854 / 0.900\\
+Window + ACI, $\gamma=0.1$ & 0.900 / 0.841 / 0.901 & 0.899 / 0.806 / 0.898 & \textbf{0.901} / 0.710 / 0.911 & \textbf{0.901} / 0.850 / 0.902\\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize $^*$ with very wide intervals for a few series where $\alpha_t\le0$ (mean normalised width 48.6 instead of about 0.3).}
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{shift_real.png}
+\par\smallskip{\footnotesize Dotted line: the holiday. The recurring dips on Traffic are Mondays.\par}
+\caption{Daily 90\% coverage of the frozen DeepAR Student-$t$ (real shift).}\label{fig:shiftreal}
+\end{figure}
+
 \paragraph{Implications for energy planning.} A utility that calibrates its intervals once will
 under-reserve exactly for the customers whose consumption changed, when it matters most. Online
 recalibration costs almost nothing, needs no retraining, and keeps per-customer coverage close to the
 target; it should be the default when conformal intervals are deployed on time series.
 
-%-------------------------------------------------------------------- 5
+%-------------------------------------------------------------------- 6
 \section{Conclusion and limitations}
 We reproduced DeepAR's Electricity results and its median accuracy on Traffic; on Traffic the Gaussian
-likelihood gives over-wide intervals, and a Student-$t$ likelihood makes DeepAR the best model. The
-paper's scale-weighted sampling is confirmed to matter when scales vary. A tuned LightGBM quantile
-regression remains a very strong baseline. Conformal prediction reliably fixes miscalibrated intervals
-when the data are stationary but needs online adaptation under shift, where a residual window combined
-with ACI works best.
+likelihood gives over-wide intervals, and a Student-$t$ likelihood brings DeepAR level with the best
+models trained on our data. The remaining gap is not explained by training budget, model width or the
+held-out days. The paper's scale-weighted sampling is confirmed to matter when scales vary. LightGBM
+quantile regression and PatchTST are as strong as DeepAR, a pretrained foundation model is stronger
+still (with a data-overlap caveat), and local ETS is clearly weaker. Conformal prediction reliably fixes
+miscalibrated intervals when the data are stationary but needs online adaptation under shift, where a
+residual window combined with ACI works best, including for real model ageing, although no online
+method can anticipate a public holiday. Per-series (Mondrian) calibration halves the share of
+under-covered series, and the model ranking holds over four test weeks.
 
-\textbf{Limitations.} One test week per dataset; a synthetic shift; EnbPI without its bootstrap
-ensemble; a deliberately small and equal hyperparameter budget; marginal (not per-series) conformal
-guarantees; paper numbers compared on our slightly shorter training period.
+\paragraph{Summary of the work against the proposal.}
+\begin{center}\small
+\begin{tabular}{p{6.2cm}p{1.5cm}p{7.2cm}}
+\toprule
+Proposal item & Status & Where / result\\
+\midrule
+Data pipeline, chronological splits (Electricity, Traffic) & done & Sec.~3.1, \textbf{Table~\ref{tab:data}}\\
+Seasonal naive, linear QR, LightGBM QR & done & \textbf{Table~\ref{tab:main}}; LightGBM best on Electricity\\
+DeepAR reproduction, 3 seeds & done & \textbf{Table~\ref{tab:main}}; Electricity reproduced, Traffic $\rho_{0.5}$ only\\
+Ablation: likelihood, context length & done & \textbf{Table~\ref{tab:abl}} (plus window sampling)\\
+Split conformal and CQR on every model & done & \textbf{Tables~\ref{tab:conf}, \ref{tab:extraconf}}\\
+Ablation: calibration window size & done & \textbf{Figure~\ref{fig:conf}}\\
+Extension: ACI and EnbPI under shift & done & Sec.~5, \textbf{Table~\ref{tab:shift}}\\
+Metrics: PICP, width, CRPS, $\rho_{0.5}$, $\rho_{0.9}$, MAE, ND; time, params, hardware & done & \textbf{Tables~\ref{tab:main}, \ref{tab:extra}}; \texttt{results/metrics/}\\
+\emph{Beyond the proposal}: PatchTST, AutoETS, Chronos-2, ensembles, robustness checks, calibration and per-series diagnostics & done & Sec.~4\\
+\emph{Beyond the proposal}: rolling evaluation over 4 test weeks & done & Table~\ref{tab:rolling}; ranking stable\\
+\emph{Beyond the proposal}: per-series (Mondrian) conformal & done & Table~\ref{tab:mondrian}; under-covered series halved\\
+\emph{Beyond the proposal}: real shift (holidays, frozen models) & done & Table~\ref{tab:shiftreal}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Limitations.} The three extra test weeks use one seed; the real-shift study has one holiday per
+dataset and models without a holiday feature; EnbPI without its bootstrap ensemble; a deliberately small
+and equal hyperparameter budget; per-series conformal guarantees rest on only 336 calibration scores per
+series; paper numbers compared on our slightly shorter training period; Chronos-2 was pretrained on
+versions of both benchmarks; Chronos-2 and AutoETS were run once.
 
 %-------------------------------------------------------------------- refs
+\clearpage
+\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}\small
 \bibitem{salinas2020} D.~Salinas, V.~Flunkert, J.~Gasthaus, T.~Januschowski. DeepAR: Probabilistic forecasting with autoregressive recurrent networks. \emph{International Journal of Forecasting}, 36(3):1181--1191, 2020. \url{https://doi.org/10.1016/j.ijforecast.2019.07.001}, arXiv: \url{https://arxiv.org/abs/1704.04110}
 \bibitem{angelopoulos2021} A.~N.~Angelopoulos, S.~Bates. A gentle introduction to conformal prediction and distribution-free uncertainty quantification. 2021. \url{https://arxiv.org/abs/2107.07511}
@@ -541,6 +926,15 @@ guarantees; paper numbers compared on our slightly shorter training period.
 \bibitem{lim2021} B.~Lim, S.~Ö.~Arık, N.~Loeff, T.~Pfister. Temporal fusion transformers for interpretable multi-horizon time series forecasting. \emph{IJF}, 37(4), 2021. \url{https://arxiv.org/abs/1912.09363}
 \bibitem{chernozhukov2010} V.~Chernozhukov, I.~Fernández-Val, A.~Galichon. Quantile and probability curves without crossing. \emph{Econometrica}, 78(3), 2010. \url{https://doi.org/10.3982/ECTA7880}
 \bibitem{kingma2015} D.~P.~Kingma, J.~Ba. Adam: A method for stochastic optimization. \emph{ICLR}, 2015. \url{https://arxiv.org/abs/1412.6980}
+\bibitem{nie2023} Y.~Nie, N.~H.~Nguyen, P.~Sinthong, J.~Kalagnanam. A time series is worth 64 words: Long-term forecasting with transformers. \emph{ICLR}, 2023. \url{https://arxiv.org/abs/2211.14730}, code: \url{https://github.com/yuqinie98/PatchTST}
+\bibitem{hyndman2002} R.~J.~Hyndman, A.~B.~Koehler, R.~D.~Snyder, S.~Grose. A state space framework for automatic forecasting using exponential smoothing methods. \emph{International Journal of Forecasting}, 18(3), 2002. \url{https://doi.org/10.1016/S0169-2070(01)00110-8}
+\bibitem{statsforecast} F.~Garza, M.~Mergenthaler Canseco, C.~Challú, K.~G.~Olivares. StatsForecast: Lightning fast forecasting with statistical and econometric models. PyCon, 2022. \url{https://github.com/Nixtla/statsforecast}
+\bibitem{ansari2025} A.~F.~Ansari et al. Chronos-2: From univariate to universal forecasting. 2025. \url{https://arxiv.org/abs/2510.15821}, model: \url{https://huggingface.co/amazon/chronos-2}
+\bibitem{ansari2024} A.~F.~Ansari et al. Chronos: Learning the language of time series. \emph{Transactions on Machine Learning Research}, 2024. \url{https://arxiv.org/abs/2403.07815}
+\bibitem{barber2021limits} R.~Foygel Barber, E.~J.~Candès, A.~Ramdas, R.~J.~Tibshirani. The limits of distribution-free conditional predictive inference. \emph{Information and Inference}, 10(2), 2021. \url{https://doi.org/10.1093/imaiai/iaaa017}
+\bibitem{tashman2000} L.~J.~Tashman. Out-of-sample tests of forecasting accuracy: an analysis and review. \emph{International Journal of Forecasting}, 16(4), 2000. \url{https://doi.org/10.1016/S0169-2070(00)00065-0}
+\bibitem{opm_holidays} U.S. Office of Personnel Management. Federal holidays. \url{https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/}
+\bibitem{lichtendahl2013} K.~C.~Lichtendahl, Y.~Grushka-Cockayne, R.~L.~Winkler. Is it better to average probabilities or quantiles? \emph{Management Science}, 59(7), 2013. \url{https://doi.org/10.1287/mnsc.1120.1667}
 \end{thebibliography}
 
 %-------------------------------------------------------------------- appendix
@@ -565,6 +959,11 @@ DeepAR implementation follows the paper and was checked against the design of Gl
 \section{Reproducibility}
 \texttt{README.md} in the repository lists the commands. Each experiment has a YAML config in
 \texttt{configs/}; per-run metrics, training time, parameter counts and hardware are stored in
-\texttt{results/metrics/}, and all tables are regenerated by \texttt{scripts/summarize.py}.
+\texttt{results/metrics/}, and all tables are regenerated by \texttt{scripts/summarize.py}. The
+additional experiments of Section~\ref{sec:extra} are run by \path{scripts/run_extra_models.py} and
+\path{scripts/run_deepar.py} with \path{configs/deepar_extra.yaml}, and summarised by
+\path{scripts/run_extra_analysis.py}. The rolling evaluation is run by \path{scripts/run_rolling.sh} and
+summarised by \path{scripts/run_rolling_analysis.py}; per-series conformal by \path{scripts/run_mondrian.py};
+the real-shift study by \path{scripts/run_shift_real.py}.
 
 \end{document}

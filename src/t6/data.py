@@ -115,14 +115,21 @@ def build(name: str) -> Dataset:
 
 
 def load(name: str) -> Dataset:
+    """``name`` is "electricity" / "traffic", or "<name>_w<k>" for the rolling-origin fold whose test
+    week ends k weeks before the paper's test week (the last k weeks are dropped, all splits move back)."""
+    base, _, w = name.partition("_w")
+    k = int(w) if w else 0
     PROCESSED.mkdir(parents=True, exist_ok=True)
-    cache = PROCESSED / f"{name}.npz"
+    cache = PROCESSED / f"{base}.npz"
     if cache.exists():
         z = np.load(cache, allow_pickle=False)
-        ds = Dataset(name, z["values"], pd.DatetimeIndex(pd.to_datetime(z["index"])))
+        ds = Dataset(base, z["values"], pd.DatetimeIndex(pd.to_datetime(z["index"])))
     else:
-        ds = build(name)
+        ds = build(base)
         np.savez_compressed(cache, values=ds.values, index=ds.index.values.astype("datetime64[ns]"))
+    if k:
+        cut = ds.T - k * TEST_DAYS * DAY
+        ds = Dataset(name, ds.values[:cut], ds.index[:cut])
     T = ds.T
     te = T - TEST_DAYS * DAY
     ca = te - CALIB_DAYS * DAY

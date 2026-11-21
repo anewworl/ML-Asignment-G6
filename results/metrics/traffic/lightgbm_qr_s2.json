@@ -26,13 +26,13 @@
   "picp90": 0.8735968946249321,
   "width90": 0.8263052208380751
  },
- "train_seconds": 189.2045407999999,
+ "train_seconds": 151.6259538999293,
  "n_params": 763250,
  "hardware": {
-  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
-  "python": "3.12.10",
+  "cpu": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
+  "python": "3.12.13",
   "torch": "2.6.0+cu124",
-  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+  "gpu": "NVIDIA GeForce RTX 3080 Ti"
  },
  "best_iterations": [
   92,

@@ -1,0 +1,27 @@
+{
+ "dataset": "electricity",
+ "model": "ets",
+ "seed": 0,
+ "test": {
+  "rho50": 0.07028455811352648,
+  "rho90": 0.041770872296449775,
+  "crps": 0.05829362145248172,
+  "nd": 0.07028456032276154,
+  "nrmse": 0.5003978610038757,
+  "mae": 53.19169235229492,
+  "picp80": 0.7416344916344917,
+  "width80": 0.1688687950372696,
+  "picp90": 0.8197554697554698,
+  "width90": 0.21674075722694397
+ },
+ "train_seconds": 1124.454462399939,
+ "n_params": 0,
+ "hardware": {
+  "cpu": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
+  "python": "3.12.13",
+  "torch": "2.6.0+cu124",
+  "gpu": "NVIDIA GeForce RTX 3080 Ti"
+ },
+ "window_hours": 672,
+ "season": 24
+}
