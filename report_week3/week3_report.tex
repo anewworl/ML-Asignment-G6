@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1,T5]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\usepackage{url}
+\def\UrlBreaks{\do\.\do\-\do\_}\def\UrlBigBreaks{}   % never break right after "https:"
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{tikz}
+\usepackage[section]{placeins}
+\usetikzlibrary{arrows.meta,positioning}
+\graphicspath{{../figures/}}
+\setlist{itemsep=2pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+
+\begin{document}
+
+%-------------------------------------------------------------------- cover (same theme as report/main.tex)
+\begin{titlepage}
+\centering
+\setlength{\parskip}{0pt}
+\vspace*{0.45cm}
+\begin{tikzpicture}[remember picture,overlay]
+\draw[line width=2.2pt] ([xshift=1.2cm,yshift=-1.2cm]current page.north west) rectangle ([xshift=-1.2cm,yshift=1.2cm]current page.south east);
+\draw[line width=0.5pt] ([xshift=1.55cm,yshift=-1.55cm]current page.north west) rectangle ([xshift=-1.55cm,yshift=1.55cm]current page.south east);
+\end{tikzpicture}%
+{\large\bfseries VIET NAM NATIONAL UNIVERSITY HO CHI MINH CITY\par}
+\vspace{0.4cm}
+{\large\bfseries HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY\par}
+\vspace{0.4cm}
+{\large\bfseries FACULTY OF COMPUTER SCIENCE AND ENGINEERING\par}
+\vspace{0.5cm}
+\includegraphics[width=6.3cm]{01_logobachkhoasang.png}\par
+\vspace{1.0cm}
+{\itshape Progress report (end of week 3) of\par}
+\vspace{0.3cm}
+{\Large\bfseries MACHINE LEARNING AND APPLICATIONS\par}
+\vspace{1.3cm}
+{\itshape Topic 6:\par}
+\vspace{0.3cm}
+{\LARGE\bfseries PROBABILISTIC FORECASTING AND\\[3pt] UNCERTAINTY QUANTIFICATION\par}
+\vspace{0.3cm}
+{\Large\bfseries Literature review and baseline results\par}
+\vspace{1.1cm}
+{\large\bfseries Lecturer:\quad Assoc. Prof. Dr. Le Hong Trang\par}
+\vspace{1.2cm}
+{\renewcommand{\arraystretch}{1.6}\small
+\begin{tabular}{|>{\centering\arraybackslash}p{5.6cm}|>{\centering\arraybackslash}p{4.2cm}|}
+\hline
+\textbf{Member} & \textbf{Student's ID} \\
+\hline
+Phan Văn Nguyên Khánh (leader) & 2470883 \\
+\hline
+Nguyễn Nhật Tân & 2470892 \\
+\hline
+\end{tabular}\par}
+\vfill
+{\large\bfseries HO CHI MINH CITY, NOVEMBER 2026\par}
+\vspace{1.3cm}
+\end{titlepage}
+
+%-------------------------------------------------------------------- summary
+\section*{Summary}
+This report covers weeks 2--3 of the project roadmap (\emph{literature and baseline}). The proposal
+was submitted at the end of week 1. Since then we have (i) reviewed the literature on probabilistic
+forecasting and written down the core mathematics of the methods we will use; (ii) built the data
+pipeline for the Electricity and Traffic benchmarks with chronological splits and the test protocol of
+the DeepAR paper~\cite{salinas2020}; (iii) implemented the evaluation metrics; and (iv) trained three
+baselines (seasonal naive, linear and LightGBM quantile regression) over three seeds. The seasonal naive
+baseline is already close to the published DeepAR numbers on Electricity, which confirms that the
+pipeline and the metrics are correct. LightGBM quantile regression is the strongest baseline on both
+datasets and is the bar DeepAR must beat in weeks 4--6.
+Code: \url{https://github.com/anewworl/ML-Asignment-G6}.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[
+  ph/.style={draw, rounded corners=3pt, minimum height=1.25cm, text width=3.3cm, align=center, font=\small},
+  node distance=0.25cm]
+  \node[ph, fill=green!15] (w1) {\textbf{Week 1}\\ Topic \& proposal};
+  \node[ph, fill=green!15, right=of w1] (w23) {\textbf{Weeks 2--3}\\ Literature \& baseline};
+  \node[ph, fill=gray!10, right=of w23] (w46) {\textbf{Weeks 4--6}\\ Reproduce \& ablations};
+  \node[ph, fill=gray!10, right=of w46] (w78) {\textbf{Weeks 7--8}\\ Report, slides, presentation};
+  \draw[-{Latex[length=2.5mm]}, very thick, red!70!black] ([yshift=-0.55cm]w23.south east) -- ++(0,0.45)
+    node[pos=0, below, font=\footnotesize, text=red!70!black] {this report};
+\end{tikzpicture}
+\par\smallskip{\footnotesize Green: completed phases. Roadmap of Section 6.1 of the assignment brief.\par}
+\caption{Project roadmap and current position.}\label{fig:roadmap}
+\end{figure}
+
+%-------------------------------------------------------------------- 1
+\section{Status against the roadmap}
+\textbf{Table~\ref{tab:status}} maps each roadmap item for weeks 1--3 to what we delivered.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Roadmap items for weeks 1--3 and their status.}\label{tab:status}
+\begin{tabular}{p{1.0cm}L{5.4cm}L{1.2cm}L{7.0cm}}
+\toprule
+Week & Roadmap item & Status & Deliverable\\
+\midrule
+1 & Form a team of 2--3 & done & 2 members, leader Phan Văn Nguyên Khánh\\
+1 & 1--2 page proposal & done & DeepAR on Electricity and Traffic, plus conformal prediction\\
+2--3 & Review the papers & done & Section~\ref{sec:lit}, \textbf{Table~\ref{tab:families}}\\
+2--3 & Run a simple baseline & done & Section~\ref{sec:base}, \textbf{Table~\ref{tab:base}}\\
+2--3 & Data pipeline and evaluation code & done & Section~\ref{sec:data}, \textbf{Table~\ref{tab:data}}\\
+3 & Progress report (baseline results) & done & this document\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%-------------------------------------------------------------------- 2
+\section{Literature review}\label{sec:lit}
+
+\subsection{Problem}
+Given $N$ related series $z_{i,1:T}$ (hourly loads of 370 customers, or occupancy rates of 963 freeway
+sensors) we want the conditional distribution of the next $H=24$ hours,
+$p(z_{i,T+1:T+H}\mid z_{i,1:T},x_{i,1:T+H})$, where $x$ are known covariates such as the hour of day.
+A good probabilistic forecast is \emph{calibrated} (a nominal 90\% interval contains about 90\% of the
+outcomes) and \emph{sharp} (its intervals are as narrow as possible subject to
+calibration)~\cite{gneiting2007sharp}. Typical applications are day-ahead energy procurement, where an
+upper quantile sets the reserve, inventory control and traffic management.
+
+\subsection{Families of methods}
+\textbf{Table~\ref{tab:families}} compares the four families we studied.
+Classical models such as seasonal naive, ETS or ARIMA are fitted per series and derive intervals from
+i.i.d.\ Gaussian residuals~\cite{fpp3}. Quantile regression~\cite{koenker1978} estimates each quantile
+directly by minimising the pinball loss and assumes no distribution; gradient-boosted
+trees~\cite{ke2017} make it non-linear. Deep global models such as DeepAR~\cite{salinas2020},
+MQ-RNN~\cite{wen2017} and TFT~\cite{lim2021} learn one network across all series and can sample whole
+future trajectories. Conformal prediction~\cite{vovk2005,angelopoulos2021} wraps any model and
+guarantees coverage in finite samples, but only for exchangeable data, an assumption time series violate;
+Adaptive Conformal Inference (ACI)~\cite{gibbs2021} and EnbPI~\cite{xu2021} were proposed for this case.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Families of probabilistic forecasting methods.}\label{tab:families}
+\begin{tabular}{L{2.4cm}L{3.8cm}L{4.2cm}L{4.2cm}}
+\toprule
+Family & Examples & Strengths & Weaknesses\\
+\midrule
+Classical & seasonal naive, ETS, ARIMA~\cite{fpp3} & simple, fast, strong on seasonal data & one model per series; Gaussian i.i.d.\ residual intervals\\\addlinespace
+Quantile regression & linear QR~\cite{koenker1978}, LightGBM QR~\cite{ke2017} & distribution-free, optimises the needed quantiles directly & one model per quantile, quantile crossing, no coverage guarantee\\\addlinespace
+Deep global & DeepAR~\cite{salinas2020}, MQ-RNN~\cite{wen2017}, TFT~\cite{lim2021} & shares information across series, handles scale, full sample paths & assumed likelihood, compute cost, no coverage guarantee\\\addlinespace
+Conformal & split~\cite{lei2018}, CQR~\cite{romano2019}, ACI~\cite{gibbs2021}, EnbPI~\cite{xu2021} & model-agnostic finite-sample coverage & needs exchangeability (or online adaptation) and held-out data\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Why DeepAR plus conformal prediction.} Our data are exactly DeepAR's setting: many related
+series whose scales differ by orders of magnitude. DeepAR was evaluated on the same two benchmarks, so
+published numbers exist to reproduce, and its sample paths give any quantile and the CRPS. Its
+intervals, however, come from an assumed likelihood and carry no guarantee, which motivates adding a
+conformal layer on top and, as an extension, studying conformal methods under distribution shift.
+
+\subsection{Core mathematics}
+
+\paragraph{Quantile regression.} For level $\tau\in(0,1)$ the pinball loss
+\begin{equation}
+\rho_\tau(u)=\max\big(\tau u,\,(\tau-1)u\big),\qquad u=y-\hat q,
+\end{equation}
+is minimised in expectation by the true conditional $\tau$-quantile~\cite{koenker1978}. Linear QR solves
+the convex problem $\min_{\beta_\tau}\sum_n\rho_\tau(y_n-x_n^\top\beta_\tau)$; LightGBM QR fits boosted
+trees with the same loss as objective~\cite{ke2017}. Quantiles fitted separately may cross; sorting them
+removes the crossing and never increases the loss~\cite{chernozhukov2010}.
+
+\paragraph{DeepAR.} DeepAR~\cite{salinas2020} factorises the joint distribution autoregressively,
+\begin{equation}
+p(z_{i,t_0:T}\mid z_{i,1:t_0-1},x_{i,1:T})=\prod_{t=t_0}^{T}\ell\big(z_{i,t}\mid\theta(h_{i,t})\big),\qquad
+h_{i,t}=\mathrm{LSTM}\big(h_{i,t-1},[z_{i,t-1}/\nu_i,\,x_{i,t}]\big),
+\end{equation}
+with one LSTM~\cite{hochreiter1997} shared by all series and a per-window scale $\nu_i$. The likelihood
+$\ell$ is Gaussian, e.g.\ $\mu=\nu(w_\mu^\top h+b_\mu)$, $\sigma=\nu\,\mathrm{softplus}(w_\sigma^\top h+b_\sigma)$,
+or negative binomial for counts. Training maximises $\sum_{i,t}\log\ell(z_{i,t}\mid\theta(h_{i,t}))$ with
+Adam~\cite{kingma2015} and backpropagation through time; windows are sampled with probability
+proportional to the series scale. At prediction time the network samples
+$\tilde z_{i,t}\sim\ell(\cdot\mid\theta(h_{i,t}))$ and feeds it back as the next input; the empirical
+quantiles of many sample paths give the forecast.
+
+\paragraph{Conformal prediction.} If calibration scores $s_1,\dots,s_n$ are exchangeable with the test
+score, the interval built from the empirical quantile
+\begin{equation}
+\hat q=s_{(\lceil (n+1)(1-\alpha)\rceil)}
+\end{equation}
+satisfies $P\big(y\in C(x)\big)\ge 1-\alpha$~\cite{vovk2005,angelopoulos2021}. Split
+conformal~\cite{lei2018} uses $s=|y-\hat y|$ and $C=\hat y\pm\hat q$; CQR~\cite{romano2019} uses
+$s=\max(\hat q_{\alpha/2}-y,\,y-\hat q_{1-\alpha/2})$ and widens or shrinks a quantile interval by
+$\hat q$. ACI~\cite{gibbs2021} updates the level online, $\alpha_{t+1}=\alpha_t+\gamma(\alpha-\mathrm{err}_t)$,
+so that the long-run miscoverage converges to $\alpha$ for any sequence.
+
+\paragraph{Evaluation.} Over all test series and hours, the $\rho$-risk used by the DeepAR paper is
+$R_\tau=2\sum\rho_\tau(z-\hat q_\tau)/\sum|z|$; the CRPS
+$=\int_0^1 2\rho_\tau\big(y-F^{-1}(\tau)\big)\,d\tau$~\cite{gneiting2007} is approximated on a grid of 19
+quantiles and normalised by $\sum|z|$; PICP is the empirical coverage of the 80\% and 90\% intervals and
+the width is normalised as $\sum(\hat q_{hi}-\hat q_{lo})/\sum|z|$.
+
+%-------------------------------------------------------------------- 3
+\section{Data and protocol}\label{sec:data}
+\textbf{Electricity}: UCI ElectricityLoadDiagrams20112014~\cite{uci_elec}, hourly consumption of 370
+customers. \textbf{Traffic}: UCI PEMS-SF~\cite{uci_pems}, hourly occupancy rates in $[0,1]$ of 963 San
+Francisco Bay Area freeway sensors. We use the versions packaged with GluonTS~\cite{gluonts}
+(\texttt{electricity\_nips}, \texttt{traffic\_nips}), which are the ones used in the DeepAR paper.
+
+Each dataset is split chronologically, without shuffling, into \emph{train}, \emph{tune} (7 days, early
+stopping and model selection), \emph{calib} (14 days, reserved for conformal calibration) and
+\emph{test} (7 days). The test week is the paper's: 7 rolling 24-hour-ahead forecasts from 2014-09-01
+(Electricity) and 2008-06-15 (Traffic). Models are never re-fitted at test time and condition only on
+observed history. \textbf{Table~\ref{tab:data}} summarises the data.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Datasets and chronological splits (hours).}\label{tab:data}
+\begin{tabular}{lccccccc}
+\toprule
+Dataset & series & hours & train & tune & calib & test & scale: median [max]\\
+\midrule
+Electricity (kW) & 370 & 6\,001 & 5\,329 & 168 & 336 & 168 & 125 [45\,900]\\
+Traffic (occupancy) & 963 & 4\,169 & 3\,497 & 168 & 336 & 168 & 0.052 [0.103]\\
+\bottomrule
+\multicolumn{8}{l}{\footnotesize Scale $s_i$ is the mean $|z|$ of series $i$ over its training period.}
+\end{tabular}
+\end{table}
+
+The two datasets differ in a way that matters for uncertainty: Electricity scales span more than four
+orders of magnitude (and 0.7\% of values are missing because some customers join late), while every
+Traffic series lies in $[0,1]$ with a narrow range of scales but sharp, short rush-hour peaks.
+
+%-------------------------------------------------------------------- 4
+\section{Baselines}\label{sec:base}
+
+\subsection{Models}
+All baselines output 19 quantiles ($\tau=0.05,0.10,\dots,0.95$) for the next 24 hours of every series.
+\begin{itemize}
+\item \textbf{Seasonal naive}~\cite{fpp3}: $\hat z_t=z_{t-m}$ plus per-series empirical quantiles of
+the training residuals; $m\in\{24,168\}$ chosen on the tune week ($m=24$ selected).
+\item \textbf{Linear QR}~\cite{koenker1978}: one global direct model for all series and horizons,
+trained on rows (origin, series, horizon) whose target and lags are divided by the series scale $s_i$;
+Adam, learning rate 0.01, 15 epochs, at most 1M rows.
+\item \textbf{LightGBM QR}~\cite{ke2017}: same rows and features, one boosted model per quantile;
+learning rate 0.05, 63 leaves, at most 400 trees with early stopping on the tune week, at most 400k rows.
+\end{itemize}
+The 34 features are the last 24 hours, the value at the target hour 1, 2, 7 and 14 days earlier, the
+weekly mean and standard deviation, hour, day of week, horizon and $\log s_i$. Crossing quantiles are
+sorted~\cite{chernozhukov2010}. Every model gets the same small tuning budget (early stopping plus at
+most one discrete choice). Hardware: laptop with an NVIDIA GeForce RTX 3050 Ti (4\,GB) GPU, Windows 11,
+Python 3.12; the baselines run on CPU.
+
+\subsection{Results}
+\textbf{Table~\ref{tab:base}} reports the test-week results over seeds 0, 1 and 2, with the DeepAR
+paper's numbers as reference.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Baseline results on the test week (mean $\pm$ std, 3 seeds).}\label{tab:base}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{llcccccccr}
+\toprule
+& Model & $\rho_{0.5}$ & $\rho_{0.9}$ & CRPS & PICP80 & PICP90 & width90 & time & \#params\\
+\midrule
+\multirow{4}{*}{\rotatebox{90}{Electricity}}
+& Seasonal naive & 0.069 & 0.038 & 0.056 & 0.787 & 0.890 & 0.298 & $<$1\,s & 7.0k\\
+& Linear QR & 0.064$\pm$.000 & 0.038$\pm$.000 & 0.052$\pm$.000 & 0.815 & 0.908 & 0.397 & 5\,s & 1.7k\\
+& LightGBM QR & \textbf{0.058}$\pm$.001 & \textbf{0.030}$\pm$.001 & \textbf{0.046}$\pm$.001 & 0.789 & 0.888 & 0.305 & 4\,min & 917k$^\dagger$\\
+& \emph{DeepAR, paper}~\cite{salinas2020} & \emph{0.07} & \emph{0.03} & -- & -- & -- & -- & -- & --\\
+\midrule
+\multirow{4}{*}{\rotatebox{90}{Traffic}}
+& Seasonal naive & 0.221 & 0.174 & 0.197 & 0.829 & 0.918 & 1.236 & $<$1\,s & 18.3k\\
+& Linear QR & 0.147$\pm$.000 & 0.115$\pm$.000 & 0.126$\pm$.000 & 0.863 & 0.937 & 0.929 & 4\,s & 1.7k\\
+& LightGBM QR & \textbf{0.138}$\pm$.001 & \textbf{0.100}$\pm$.002 & \textbf{0.109}$\pm$.001 & 0.853 & 0.951 & 0.825 & 3\,min & 756k$^\dagger$\\
+& \emph{DeepAR, paper}~\cite{salinas2020} & \emph{0.17} & \emph{0.07} & -- & -- & -- & -- & -- & --\\
+\bottomrule
+\multicolumn{10}{l}{\footnotesize Lower is better except PICP (target 0.80 / 0.90). Seasonal naive is deterministic. Paper values: Table 2 of~\cite{salinas2020}.}\\
+\multicolumn{10}{l}{\footnotesize $^\dagger$ Total tree nodes over the 19 quantile models, as a size proxy.}
+\end{tabular}
+\end{table}
+
+\subsection{Observations}
+\begin{itemize}
+\item \textbf{The pipeline is sound.} Seasonal naive is already close to the published DeepAR numbers on
+Electricity ($0.069$ / $0.038$ vs.\ $0.07$ / $0.03$), as expected for a strongly daily-periodic series.
+Being able to reproduce this simple reference confirms the data version, the test week and the metric.
+\item \textbf{LightGBM QR is the strongest baseline} on every quantile metric and on both datasets. It
+already beats the paper's DeepAR median on both datasets, so it is the bar our DeepAR reproduction must
+beat. It trains about 45 times slower than linear QR, but still in a few minutes on CPU.
+\item \textbf{Traffic is much harder}: errors are 2--3 times larger than on Electricity, and the
+upper-quantile gap to the paper is large ($0.100$ vs.\ $0.07$). The sharp rush-hour peaks are hard to
+capture with lag features alone, which is where a sequence model should help.
+\item \textbf{Calibration differs by dataset.} The quantile regressions are close to nominal at 90\% on
+Electricity (0.888--0.908) but over-cover on Traffic (0.951 for LightGBM): the intervals are wider than
+they need to be. This is the case conformal calibration (CQR) is designed to correct, using the reserved
+calib split.
+\end{itemize}
+
+%-------------------------------------------------------------------- 5
+\section{Plan for weeks 4--8}
+\begin{itemize}
+\item \textbf{Weeks 4--5, reproduction.} Implement DeepAR in PyTorch following the paper and
+GluonTS~\cite{gluonts}, train it on both datasets over three seeds, and compare it with the baselines of
+\textbf{Table~\ref{tab:base}} and the published numbers; explain any gap.
+\item \textbf{Weeks 5--6, ablations.} Output likelihood (Gaussian, Student-$t$, negative binomial),
+context length (one vs.\ seven days) and window sampling for DeepAR; calibration-window size for the
+conformal methods.
+\item \textbf{Week 6, conformal layer and extension.} Split conformal and CQR on top of every model;
+ACI~\cite{gibbs2021} and an EnbPI-style window~\cite{xu2021} on a test period with a distribution shift.
+\item \textbf{Weeks 7--8.} Final report, slides or video, and presentation.
+\end{itemize}
+
+\textbf{Task allocation so far.} Nguyễn Nhật Tân: data pipeline, baselines, evaluation code, literature
+review. Phan Văn Nguyên Khánh: repository, environment, DeepAR design, conformal methods, report
+integration. Each member reviews the other's code.
+
+\textbf{Use of AI tools.} Claude (Anthropic) was used to help write code and draft this report;
+all results come from our own runs and both members checked the text and the formulas.
+
+%-------------------------------------------------------------------- refs
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{salinas2020} D.~Salinas, V.~Flunkert, J.~Gasthaus, T.~Januschowski. DeepAR: Probabilistic forecasting with autoregressive recurrent networks. \emph{International Journal of Forecasting}, 36(3):1181--1191, 2020. \url{https://doi.org/10.1016/j.ijforecast.2019.07.001}, arXiv: \url{https://arxiv.org/abs/1704.04110}
+\bibitem{angelopoulos2021} A.~N.~Angelopoulos, S.~Bates. A gentle introduction to conformal prediction and distribution-free uncertainty quantification. 2021. \url{https://arxiv.org/abs/2107.07511}
+\bibitem{hochreiter1997} S.~Hochreiter, J.~Schmidhuber. Long short-term memory. \emph{Neural Computation}, 9(8), 1997. \url{https://doi.org/10.1162/neco.1997.9.8.1735}
+\bibitem{uci_elec} A.~Trindade. ElectricityLoadDiagrams20112014. UCI Machine Learning Repository, 2015. \url{https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014}
+\bibitem{uci_pems} M.~Cuturi. PEMS-SF. UCI Machine Learning Repository, 2011. \url{https://archive.ics.uci.edu/dataset/204/pems+sf}
+\bibitem{gluonts} A.~Alexandrov et al. GluonTS: Probabilistic and neural time series modeling in Python. \emph{JMLR}, 21(116), 2020. \url{https://jmlr.org/papers/v21/19-820.html}, code: \url{https://github.com/awslabs/gluonts}
+\bibitem{fpp3} R.~J.~Hyndman, G.~Athanasopoulos. \emph{Forecasting: Principles and Practice}, 3rd ed. OTexts, 2021. \url{https://otexts.com/fpp3/}
+\bibitem{koenker1978} R.~Koenker, G.~Bassett. Regression quantiles. \emph{Econometrica}, 46(1), 1978. \url{https://doi.org/10.2307/1913643}
+\bibitem{ke2017} G.~Ke et al. LightGBM: A highly efficient gradient boosting decision tree. \emph{NeurIPS}, 2017. \url{https://papers.nips.cc/paper/6907}, code: \url{https://github.com/microsoft/LightGBM}
+\bibitem{vovk2005} V.~Vovk, A.~Gammerman, G.~Shafer. \emph{Algorithmic Learning in a Random World}. Springer, 2005. \url{https://doi.org/10.1007/b106715}
+\bibitem{lei2018} J.~Lei, M.~G'Sell, A.~Rinaldo, R.~J.~Tibshirani, L.~Wasserman. Distribution-free predictive inference for regression. \emph{JASA}, 113(523), 2018. \url{https://doi.org/10.1080/01621459.2017.1307116}
+\bibitem{romano2019} Y.~Romano, E.~Patterson, E.~J.~Candès. Conformalized quantile regression. \emph{NeurIPS}, 2019. \url{https://arxiv.org/abs/1905.03222}
+\bibitem{gneiting2007} T.~Gneiting, A.~E.~Raftery. Strictly proper scoring rules, prediction, and estimation. \emph{JASA}, 102(477), 2007. \url{https://doi.org/10.1198/016214506000001437}
+\bibitem{gneiting2007sharp} T.~Gneiting, F.~Balabdaoui, A.~E.~Raftery. Probabilistic forecasts, calibration and sharpness. \emph{JRSS-B}, 69(2), 2007. \url{https://doi.org/10.1111/j.1467-9868.2007.00587.x}
+\bibitem{gibbs2021} I.~Gibbs, E.~J.~Candès. Adaptive conformal inference under distribution shift. \emph{NeurIPS}, 2021. \url{https://arxiv.org/abs/2106.00170}
+\bibitem{xu2021} C.~Xu, Y.~Xie. Conformal prediction interval for dynamic time-series. \emph{ICML}, 2021. \url{https://arxiv.org/abs/2010.09107}
+\bibitem{wen2017} R.~Wen, K.~Torkkola, B.~Narayanaswamy, D.~Madeka. A multi-horizon quantile recurrent forecaster. 2017. \url{https://arxiv.org/abs/1711.11053}
+\bibitem{lim2021} B.~Lim, S.~Ö.~Arık, N.~Loeff, T.~Pfister. Temporal fusion transformers for interpretable multi-horizon time series forecasting. \emph{IJF}, 37(4), 2021. \url{https://arxiv.org/abs/1912.09363}
+\bibitem{chernozhukov2010} V.~Chernozhukov, I.~Fernández-Val, A.~Galichon. Quantile and probability curves without crossing. \emph{Econometrica}, 78(3), 2010. \url{https://doi.org/10.3982/ECTA7880}
+\bibitem{kingma2015} D.~P.~Kingma, J.~Ba. Adam: A method for stochastic optimization. \emph{ICLR}, 2015. \url{https://arxiv.org/abs/1412.6980}
+\end{thebibliography}
+
+\end{document}
