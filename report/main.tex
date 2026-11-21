@@ -261,8 +261,7 @@ conformal calibration; models are never re-fitted at test time. Every stochastic
 
 \begin{table}[!htb]
 \centering\small
-\caption{Datasets and chronological splits (hours). The scale $s_i$ is the mean $|z|$ of series $i$ on
-the training split.}\label{tab:data}
+\caption{Datasets and chronological splits (hours).}\label{tab:data}
 \begin{tabular}{lccccccc}
 \toprule
 Dataset & series & hours & train & tune & calib & test & scale $s_i$: median [max]\\
@@ -294,8 +293,7 @@ third decimal.
 \subsection{Main results}
 \begin{table}[t]
 \centering\small
-\caption{Test-week results, mean $\pm$ std over 3 seeds (seasonal naive is deterministic). Lower is
-better except coverage (target 0.80 / 0.90). Width is normalised by $\sum|z|$.}\label{tab:main}
+\caption{Test-week accuracy and calibration (mean $\pm$ std, 3 seeds).}\label{tab:main}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{llccccccr}
 \toprule
@@ -317,6 +315,7 @@ better except coverage (target 0.80 / 0.90). Width is normalised by $\sum|z|$.}\
 & DeepAR Student-$t$ & \textbf{0.115}$\pm$.002 & \textbf{0.088}$\pm$.000 & \textbf{0.093}$\pm$.001 & 0.853 & 0.930 & \textbf{0.489} & 56.5k\\
 & \emph{DeepAR, paper}~\cite{salinas2020} & \emph{0.17} & \emph{0.07} & -- & -- & -- & -- & --\\
 \bottomrule
+\multicolumn{9}{l}{\footnotesize Lower is better except PICP (target 0.80 / 0.90); width90 is normalised by $\sum|z|$; seasonal naive is deterministic.}\\
 \multicolumn{9}{l}{\footnotesize $^\dagger$ total tree nodes over the 19 quantile models, as a size proxy.}
 \end{tabular}
 \end{table}
@@ -358,8 +357,7 @@ intervals are visibly too wide.}\label{fig:fan}
 \subsection{Ablation study}
 \begin{table}[t]
 \centering\small
-\caption{DeepAR ablations ($\rho_{0.5}$ / $\rho_{0.9}$ / PICP90, mean over 3 seeds). One factor changes
-at a time.}\label{tab:abl}
+\caption{DeepAR ablations, one factor at a time: $\rho_{0.5}$ / $\rho_{0.9}$ / PICP90 (3-seed mean).}\label{tab:abl}
 \begin{tabular}{lcc}
 \toprule
 Configuration & Electricity & Traffic\\
@@ -425,8 +423,7 @@ linear QR 5 seconds.
 \subsection{Conformal calibration}\label{sec:conf}
 \begin{table}[t]
 \centering\small
-\caption{90\% intervals on the test week, calibrated on the 14-day calib split: coverage / normalised
-width (mean over seeds).}\label{tab:conf}
+\caption{Conformal calibration of 90\% intervals: coverage / normalised width (3-seed mean).}\label{tab:conf}
 \begin{tabular}{llccc}
 \toprule
 Dataset & Base model & raw & split conformal & CQR\\
@@ -493,9 +490,7 @@ of series whose own 90\% coverage is below 80\%, a simple measure of conditional
 
 \begin{table}[t]
 \centering\footnotesize
-\caption{Extended comparison on the test week (mean over 3 seeds; Chronos-2, AutoETS, seasonal naive and
-ensembles are single runs). IS90 = normalised interval score, QCE = quantile calibration error,
-$<$80\% = share of series with 90\%-interval coverage below 0.80. Lower is better except PICP90.}\label{tab:extra}
+\caption{Extended model comparison on the test week (3-seed mean).}\label{tab:extra}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{llccccccc}
 \toprule
@@ -527,6 +522,8 @@ $<$80\% = share of series with 90\%-interval coverage below 0.80. Lower is bette
 & \emph{Chronos-2 (pretrained, in-domain)} & \emph{0.096} & \emph{0.074} & \emph{0.078} & \emph{0.920} & \emph{0.822} & \emph{0.034} & \emph{0.008}\\
 & \emph{DeepAR, paper}~\cite{salinas2020} & \emph{0.17} & \emph{0.07} & -- & -- & -- & -- & --\\
 \bottomrule
+\multicolumn{9}{l}{\footnotesize Single runs: Chronos-2, AutoETS, seasonal naive, ensembles. $<$80\%: share of series with 90\% coverage below 0.80.}\\
+\multicolumn{9}{l}{\footnotesize Lower is better except PICP90.}
 \end{tabular}
 \end{table}
 
@@ -540,7 +537,7 @@ the only factor with a large effect.
 
 \begin{table}[!htb]
 \centering\small
-\caption{DeepAR robustness checks on the desktop GPU ($\rho_{0.5}$ / $\rho_{0.9}$, mean $\pm$ std over 3 seeds).}\label{tab:robust}
+\caption{DeepAR robustness checks: $\rho_{0.5}$ / $\rho_{0.9}$ (3-seed mean).}\label{tab:robust}
 \begin{tabular}{lcc}
 \toprule
 Configuration & Electricity & Traffic\\
@@ -596,8 +593,7 @@ conformal prediction, say nothing about these customers.
 
 \begin{table}[!htb]
 \centering\small
-\caption{Conformal calibration of the further models (nominal 90\%, 14-day calib split): coverage /
-normalised width, mean over seeds.}\label{tab:extraconf}
+\caption{Conformal calibration of the further models: 90\% coverage / normalised width (3-seed mean).}\label{tab:extraconf}
 \begin{tabular}{llccc}
 \toprule
 Dataset & Base model & raw & split conformal & CQR\\
@@ -636,8 +632,7 @@ EnbPI-style 7-day window, and window + ACI.
 
 \begin{table}[t]
 \centering\small
-\caption{Electricity, nominal 90\%: coverage after the shift on affected / unaffected series and
-normalised width (mean over 3 seeds).}\label{tab:shift}
+\caption{90\% coverage and width after the Electricity level shift (3-seed mean).}\label{tab:shift}
 \begin{tabular}{lcccc}
 \toprule
 & \multicolumn{2}{c}{DeepAR} & \multicolumn{2}{c}{Linear QR}\\
