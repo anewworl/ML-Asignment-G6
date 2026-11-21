@@ -33,9 +33,13 @@ def run_one(ds, exp, params, seed, skip_existing=True):
     orig = {sp: ds.origins(sp) for sp in SPLITS}
     Y = {sp: truth(ds, orig[sp]) for sp in SPLITS}
     print(f"[{ds.name}] {tag} params={params}", flush=True)
-    model = DeepAR(ds.N, seed=seed, **params)
-    model.fit(ds.values, tf, train_end=ds.splits["train"][1], val_origins=orig["tune"],
-              log=lambda s: print(s, flush=True))
+    kw = dict(params)
+    # full_data: train on train+tune+calib (all pre-test data, as in the paper) for a fixed number
+    # of epochs; no early stopping, so calib/tune forecasts are in-sample and not used for conformal.
+    full = kw.pop("full_data", False)
+    model = DeepAR(ds.N, seed=seed, **kw)
+    model.fit(ds.values, tf, train_end=ds.splits["test"][0] if full else ds.splits["train"][1],
+              val_origins=None if full else orig["tune"], log=lambda s: print(s, flush=True))
     F = {}
     for sp in SPLITS:
         if sp == "test":
@@ -67,6 +71,8 @@ if __name__ == "__main__":
     for name in a.datasets or cfg["datasets"]:
         ds = data.load(name)
         for exp in cfg["experiments"]:
+            if name not in exp.get("datasets", [name]):
+                continue
             params = {**cfg["defaults"], **(exp.get("params") or {})}
             for seed in exp.get("seeds", cfg["seeds"]):
                 run_one(ds, exp["name"], params, seed, skip_existing=not a.force)

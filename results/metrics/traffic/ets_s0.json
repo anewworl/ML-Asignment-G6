@@ -1,0 +1,27 @@
+{
+ "dataset": "traffic",
+ "model": "ets",
+ "seed": 0,
+ "test": {
+  "rho50": 0.28589917217215355,
+  "rho90": 0.3087735640983762,
+  "crps": 0.35386836206347544,
+  "nd": 0.28589919209480286,
+  "nrmse": 0.6880859732627869,
+  "mae": 0.014972745440900326,
+  "picp80": 0.9120617613608267,
+  "width80": 2.571207284927368,
+  "picp90": 0.940624536418929,
+  "width90": 3.3001091480255127
+ },
+ "train_seconds": 554.0812623000238,
+ "n_params": 0,
+ "hardware": {
+  "cpu": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
+  "python": "3.12.13",
+  "torch": "2.6.0+cu124",
+  "gpu": "NVIDIA GeForce RTX 3080 Ti"
+ },
+ "window_hours": 672,
+ "season": 24
+}

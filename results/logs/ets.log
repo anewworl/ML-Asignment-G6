@@ -1,0 +1,148 @@
+[electricity] ets calib origin 5497 done (51s)
+[electricity] ets calib origin 5521 done (101s)
+[electricity] ets calib origin 5545 done (151s)
+[electricity] ets calib origin 5569 done (205s)
+[electricity] ets calib origin 5593 done (259s)
+[electricity] ets calib origin 5617 done (310s)
+[electricity] ets calib origin 5641 done (369s)
+[electricity] ets calib origin 5665 done (430s)
+[electricity] ets calib origin 5689 done (482s)
+[electricity] ets calib origin 5713 done (535s)
+[electricity] ets calib origin 5737 done (588s)
+[electricity] ets calib origin 5761 done (640s)
+[electricity] ets calib origin 5785 done (693s)
+[electricity] ets calib origin 5809 done (746s)
+[electricity] ets test origin 5833 done (801s)
+[electricity] ets test origin 5857 done (857s)
+[electricity] ets test origin 5881 done (911s)
+[electricity] ets test origin 5905 done (965s)
+[electricity] ets test origin 5929 done (1019s)
+[electricity] ets test origin 5953 done (1072s)
+[electricity] ets test origin 5977 done (1124s)
+[electricity] ets s0 rho50=0.0703 rho90=0.0418 crps=0.0583 picp80=0.742 picp90=0.820 (1124s)
+[traffic] ets calib origin 3665 done (111s)
+[traffic] ets calib origin 3689 done (219s)
+[traffic] ets calib origin 3713 done (320s)
+[traffic] ets calib origin 3737 done (414s)
+[traffic] ets calib origin 3761 done (509s)
+[traffic] ets calib origin 3785 done (602s)
+[traffic] ets calib origin 3809 done (695s)
+[traffic] ets calib origin 3833 done (795s)
+[traffic] ets calib origin 3857 done (891s)
+[traffic] ets calib origin 3881 done (986s)
+[traffic] ets calib origin 3905 done (1082s)
+[traffic] ets calib origin 3929 done (1177s)
+[traffic] ets calib origin 3953 done (1273s)
+[traffic] ets calib origin 3977 done (1366s)
+[traffic] ets test origin 4001 done (1459s)
+[traffic] ets test origin 4025 done (1552s)
+[traffic] ets test origin 4049 done (1645s)
+[traffic] ets test origin 4073 done (1738s)
+[traffic] ets test origin 4097 done (1831s)
+[traffic] ets test origin 4121 done (1922s)
+[traffic] ets calib origin 3665 done (105s)
+[traffic] ets calib origin 3689 done (204s)
+[traffic] ets calib origin 3713 done (306s)
+[traffic] ets calib origin 3737 done (415s)
+[traffic] ets calib origin 3761 done (521s)
+[traffic] ets calib origin 3785 done (651s)
+[traffic] ets calib origin 3809 done (782s)
+[traffic] ets calib origin 3833 done (903s)
+[traffic] ets calib origin 3857 done (1004s)
+Process SpawnProcess-152:
+Traceback (most recent call last):
+  File "C:\Users\phanvann\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\phanvann\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\phanvann\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\process.py", line 252, in _process_worker
+    call_item = call_queue.get(block=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\phanvann\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\multiprocessing\queues.py", line 104, in get
+    self._sem.release()
+OSError: [WinError 6] The handle is invalid
+Traceback (most recent call last):
+  File "D:\Khanh\1.2026\A.ML\scripts\run_extra_models.py", line 129, in <module>
+    {"patchtst": lambda: run_patchtst(ds, a.seeds), "ets": lambda: run_ets(ds),
+  File "D:\Khanh\1.2026\A.ML\scripts\run_extra_models.py", line 129, in <lambda>
+    {"patchtst": lambda: run_patchtst(ds, a.seeds), "ets": lambda: run_ets(ds),
+                                                                   ^^^^^^^^^^^
+  File "D:\Khanh\1.2026\A.ML\scripts\run_extra_models.py", line 83, in run_ets
+    fc = sf.forecast(df=df, h=HORIZON, level=levels).sort_values(["unique_id", "ds"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\statsforecast\core.py", line 1787, in forecast
+    return super().forecast(
+           ^^^^^^^^^^^^^^^^^
+  File "D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\statsforecast\core.py", line 947, in forecast
+    res_fcsts = self._forecast_parallel(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\statsforecast\core.py", line 1401, in _forecast_parallel
+    results[i] = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "C:\Users\phanvann\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\phanvann\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
+[traffic] ets calib origin 3881 done (136s)
+Traceback (most recent call last):
+  File "D:\Khanh\1.2026\A.ML\scripts\run_extra_models.py", line 129, in <module>
+    {"patchtst": lambda: run_patchtst(ds, a.seeds), "ets": lambda: run_ets(ds),
+  File "D:\Khanh\1.2026\A.ML\scripts\run_extra_models.py", line 129, in <lambda>
+    {"patchtst": lambda: run_patchtst(ds, a.seeds), "ets": lambda: run_ets(ds),
+                                                                   ^^^^^^^^^^^
+  File "D:\Khanh\1.2026\A.ML\scripts\run_extra_models.py", line 83, in run_ets
+    fc = sf.forecast(df=df, h=HORIZON, level=levels).sort_values(["unique_id", "ds"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\statsforecast\core.py", line 1787, in forecast
+    return super().forecast(
+           ^^^^^^^^^^^^^^^^^
+  File "D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\statsforecast\core.py", line 947, in forecast
+    res_fcsts = self._forecast_parallel(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\statsforecast\core.py", line 1401, in _forecast_parallel
+    results[i] = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "C:\Users\phanvann\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\phanvann\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
+[traffic] ets calib origin 3905 done (92s)
+[traffic] ets calib origin 3929 done (184s)
+[traffic] ets calib origin 3953 done (275s)
+[traffic] ets calib origin 3977 done (366s)
+[traffic] ets test origin 4001 done (457s)
+Traceback (most recent call last):
+  File "D:\Khanh\1.2026\A.ML\scripts\run_extra_models.py", line 129, in <module>
+    {"patchtst": lambda: run_patchtst(ds, a.seeds), "ets": lambda: run_ets(ds),
+  File "D:\Khanh\1.2026\A.ML\scripts\run_extra_models.py", line 129, in <lambda>
+    {"patchtst": lambda: run_patchtst(ds, a.seeds), "ets": lambda: run_ets(ds),
+                                                                   ^^^^^^^^^^^
+  File "D:\Khanh\1.2026\A.ML\scripts\run_extra_models.py", line 83, in run_ets
+    fc = sf.forecast(df=df, h=HORIZON, level=levels).sort_values(["unique_id", "ds"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\statsforecast\core.py", line 1787, in forecast
+    return super().forecast(
+           ^^^^^^^^^^^^^^^^^
+  File "D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\statsforecast\core.py", line 947, in forecast
+    res_fcsts = self._forecast_parallel(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\statsforecast\core.py", line 1401, in _forecast_parallel
+    results[i] = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "C:\Users\phanvann\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\phanvann\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
+[traffic] ets test origin 4025 done (92s)
+[traffic] ets test origin 4049 done (188s)
+[traffic] ets test origin 4073 done (284s)
+[traffic] ets test origin 4097 done (374s)
+[traffic] ets test origin 4121 done (464s)
+[traffic] ets test origin 4145 done (554s)
+[traffic] ets s0 rho50=0.2859 rho90=0.3088 crps=0.3539 picp80=0.912 picp90=0.941 (554s)
