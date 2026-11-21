@@ -1,0 +1,22 @@
+# Rolling-origin evaluation (extra test weeks, see scripts/run_rolling.sh): DeepAR main and Student-t,
+# one seed per fold (seed std on the paper's week is <= 0.005). Defaults = configs/deepar_main.yaml.
+datasets: [electricity_w1, electricity_w2, electricity_w3, traffic_w1, traffic_w2, traffic_w3]
+seeds: [0]
+defaults:
+  likelihood: gaussian
+  context_length: 168
+  hidden: 40
+  layers: 3
+  emb_dim: 20
+  dropout: 0.1
+  lr: 0.001
+  batch_size: 128
+  epochs: 200
+  batches_per_epoch: 100
+  patience: 15
+  weighted_sampling: true
+  num_samples: 200
+experiments:
+  - name: main
+  - name: student_t
+    params: {likelihood: student_t}

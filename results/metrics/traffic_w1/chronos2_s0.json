@@ -1,0 +1,28 @@
+{
+ "dataset": "traffic_w1",
+ "model": "chronos2",
+ "seed": 0,
+ "test": {
+  "rho50": 0.10147463819922731,
+  "rho90": 0.0765626970047771,
+  "crps": 0.08134805678313159,
+  "nd": 0.10147463530302048,
+  "nrmse": 0.34913066029548645,
+  "mae": 0.005389058962464333,
+  "picp80": 0.8011051772734016,
+  "width80": 0.2830379903316498,
+  "picp90": 0.9146454531968551,
+  "width90": 0.4426373839378357
+ },
+ "train_seconds": 29.771988500011503,
+ "n_params": 119477664,
+ "hardware": {
+  "cpu": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
+  "python": "3.12.13",
+  "torch": "2.6.0+cu124",
+  "gpu": "NVIDIA GeForce RTX 3080 Ti"
+ },
+ "context_hours": 1024,
+ "model_id": "amazon/chronos-2",
+ "note": "pretrained, no fitting; seconds = inference"
+}

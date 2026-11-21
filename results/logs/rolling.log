@@ -1,0 +1,2105 @@
+[electricity_w1] seasonal naive m=24: tune CRPS=0.0571
+[electricity_w1] seasonal naive m=168: tune CRPS=0.0906
+[electricity_w1] seasonal_naive seed=0  rho50=0.0736 rho90=0.0482 crps=0.0611 picp90=0.897 (0.1s)
+[electricity_w1] training rows (before subsampling): 1,784,880, features 34
+[electricity_w1]      linear_qr seed=0  rho50=0.0640 rho90=0.0384 crps=0.0509 picp90=0.918 (7.3s)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[electricity_w1]    lightgbm_qr seed=0  rho50=0.0657 rho90=0.0383 crps=0.0512 picp90=0.897 (94.9s)
+[electricity_w2] seasonal naive m=24: tune CRPS=0.0640
+[electricity_w2] seasonal naive m=168: tune CRPS=0.0821
+[electricity_w2] seasonal_naive seed=0  rho50=0.0669 rho90=0.0366 crps=0.0550 picp90=0.903 (0.1s)
+[electricity_w2] training rows (before subsampling): 1,722,720, features 34
+[electricity_w2]      linear_qr seed=0  rho50=0.0636 rho90=0.0425 crps=0.0509 picp90=0.918 (3.5s)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[electricity_w2]    lightgbm_qr seed=0  rho50=0.0623 rho90=0.0339 crps=0.0480 picp90=0.895 (103.5s)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+[electricity_w3] seasonal naive m=24: tune CRPS=0.0637
+[electricity_w3] seasonal naive m=168: tune CRPS=nan
+[electricity_w3] seasonal_naive seed=0  rho50=0.0787 rho90=0.0468 crps=0.0648 picp90=0.878 (0.1s)
+[electricity_w3] training rows (before subsampling): 1,660,560, features 34
+[electricity_w3]      linear_qr seed=0  rho50=0.0703 rho90=0.0358 crps=0.0556 picp90=0.879 (5.1s)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[electricity_w3]    lightgbm_qr seed=0  rho50=0.0701 rho90=0.0382 crps=0.0561 picp90=0.856 (99.9s)
+[traffic_w1] seasonal naive m=24: tune CRPS=0.2522
+[traffic_w1] seasonal naive m=168: tune CRPS=0.2998
+[traffic_w1] seasonal_naive seed=0  rho50=0.2225 rho90=0.1716 crps=0.1987 picp90=0.915 (0.2s)
+[traffic_w1] training rows (before subsampling): 2,865,888, features 34
+[traffic_w1]      linear_qr seed=0  rho50=0.1457 rho90=0.1114 crps=0.1238 picp90=0.935 (3.7s)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[traffic_w1]    lightgbm_qr seed=0  rho50=0.1354 rho90=0.0929 crps=0.1062 picp90=0.885 (111.7s)
+[traffic_w2] seasonal naive m=24: tune CRPS=0.2363
+[traffic_w2] seasonal naive m=168: tune CRPS=0.1619
+[traffic_w2] seasonal_naive seed=0  rho50=0.1354 rho90=0.1256 crps=0.1275 picp90=0.949 (0.2s)
+[traffic_w2] training rows (before subsampling): 2,704,104, features 34
+[traffic_w2]      linear_qr seed=0  rho50=0.1515 rho90=0.1200 crps=0.1305 picp90=0.931 (3.4s)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[traffic_w2]    lightgbm_qr seed=0  rho50=0.1447 rho90=0.1000 crps=0.1139 picp90=0.886 (99.2s)
+[traffic_w3] seasonal naive m=24: tune CRPS=0.1984
+[traffic_w3] seasonal naive m=168: tune CRPS=0.1222
+[traffic_w3] seasonal_naive seed=0  rho50=0.2314 rho90=0.1830 crps=0.2083 picp90=0.891 (0.2s)
+[traffic_w3] training rows (before subsampling): 2,542,320, features 34
+[traffic_w3]      linear_qr seed=0  rho50=0.2126 rho90=0.1537 crps=0.1733 picp90=0.888 (3.4s)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+[traffic_w3]    lightgbm_qr seed=0  rho50=0.1873 rho90=0.1434 crps=0.1544 picp90=0.787 (106.8s)
+[electricity_w1] deepar_main_s0 params={'likelihood': 'gaussian', 'context_length': 168, 'hidden': 40, 'layers': 3, 'emb_dim': 20, 'dropout': 0.1, 'lr': 0.001, 'batch_size': 128, 'epochs': 200, 'batches_per_epoch': 100, 'patience': 15, 'weighted_sampling': True, 'num_samples': 200}
+  epoch   0 train_nll=8.8015 val_nll=5.4085
+  epoch   1 train_nll=7.7627 val_nll=4.6989
+  epoch   2 train_nll=7.4139 val_nll=4.4351
+  epoch   3 train_nll=7.2336 val_nll=4.2412
+  epoch   4 train_nll=7.1322 val_nll=4.1452
+  epoch   5 train_nll=7.1148 val_nll=4.1970
+  epoch   6 train_nll=7.0406 val_nll=4.0281
+  epoch   7 train_nll=7.0389 val_nll=4.0486
+  epoch   8 train_nll=7.0617 val_nll=4.0505
+  epoch   9 train_nll=7.0219 val_nll=4.0246
+  epoch  10 train_nll=6.9762 val_nll=4.0105
+  epoch  11 train_nll=6.9455 val_nll=3.9576
+  epoch  12 train_nll=6.9238 val_nll=3.9428
+  epoch  13 train_nll=6.9388 val_nll=3.9415
+  epoch  14 train_nll=6.9223 val_nll=3.9123
+  epoch  15 train_nll=6.9189 val_nll=3.9048
+  epoch  16 train_nll=6.8766 val_nll=3.8888
+  epoch  17 train_nll=6.9234 val_nll=3.9418
+  epoch  18 train_nll=6.8967 val_nll=3.8842
+  epoch  19 train_nll=6.8915 val_nll=3.9050
+  epoch  20 train_nll=6.8953 val_nll=3.8720
+  epoch  21 train_nll=6.8634 val_nll=3.8545
+  epoch  22 train_nll=6.8577 val_nll=3.8717
+  epoch  23 train_nll=6.8611 val_nll=3.8462
+  epoch  24 train_nll=6.8427 val_nll=3.8412
+  epoch  25 train_nll=6.8755 val_nll=3.8345
+  epoch  26 train_nll=6.8721 val_nll=3.8457
+  epoch  27 train_nll=6.8162 val_nll=3.8321
+  epoch  28 train_nll=6.8362 val_nll=3.8249
+  epoch  29 train_nll=6.8471 val_nll=3.8435
+  epoch  30 train_nll=6.8299 val_nll=3.8508
+  epoch  31 train_nll=6.8230 val_nll=3.8310
+  epoch  32 train_nll=6.8315 val_nll=3.8308
+  epoch  33 train_nll=6.8102 val_nll=3.7993
+  epoch  34 train_nll=6.7794 val_nll=3.7974
+  epoch  35 train_nll=6.7879 val_nll=3.7982
+  epoch  36 train_nll=6.7731 val_nll=3.8108
+  epoch  37 train_nll=6.7819 val_nll=3.7932
+  epoch  38 train_nll=6.8322 val_nll=3.8012
+  epoch  39 train_nll=6.7899 val_nll=3.7972
+  epoch  40 train_nll=6.7744 val_nll=3.8056
+  epoch  41 train_nll=6.7823 val_nll=3.7857
+  epoch  42 train_nll=6.8117 val_nll=3.7989
+  epoch  43 train_nll=6.7537 val_nll=3.7827
+  epoch  44 train_nll=6.7975 val_nll=3.7878
+  epoch  45 train_nll=6.8258 val_nll=3.7818
+  epoch  46 train_nll=6.7452 val_nll=3.7767
+  epoch  47 train_nll=6.7464 val_nll=3.7841
+  epoch  48 train_nll=6.7831 val_nll=3.7769
+  epoch  49 train_nll=6.7549 val_nll=3.7746
+  epoch  50 train_nll=6.7377 val_nll=3.7735
+  epoch  51 train_nll=6.7624 val_nll=3.7801
+  epoch  52 train_nll=6.7326 val_nll=3.7805
+  epoch  53 train_nll=6.7444 val_nll=3.7683
+  epoch  54 train_nll=6.7850 val_nll=3.7776
+  epoch  55 train_nll=6.7700 val_nll=3.7728
+  epoch  56 train_nll=6.7525 val_nll=3.7973
+  epoch  57 train_nll=6.7642 val_nll=3.7660
+  epoch  58 train_nll=6.7299 val_nll=3.7633
+  epoch  59 train_nll=6.7466 val_nll=3.7588
+  epoch  60 train_nll=6.7515 val_nll=3.7743
+  epoch  61 train_nll=6.7409 val_nll=3.7557
+  epoch  62 train_nll=6.7467 val_nll=3.7526
+  epoch  63 train_nll=6.7136 val_nll=3.7531
+  epoch  64 train_nll=6.7071 val_nll=3.7566
+  epoch  65 train_nll=6.7174 val_nll=3.7545
+  epoch  66 train_nll=6.7365 val_nll=3.7742
+  epoch  67 train_nll=6.7274 val_nll=3.7515
+  epoch  68 train_nll=6.6946 val_nll=3.7455
+  epoch  69 train_nll=6.7287 val_nll=3.7513
+  epoch  70 train_nll=6.7262 val_nll=3.7466
+  epoch  71 train_nll=6.6908 val_nll=3.7499
+  epoch  72 train_nll=6.7113 val_nll=3.7528
+  epoch  73 train_nll=6.6800 val_nll=3.7463
+  epoch  74 train_nll=6.7028 val_nll=3.7453
+  epoch  75 train_nll=6.6941 val_nll=3.7440
+  epoch  76 train_nll=6.7137 val_nll=3.7436
+  epoch  77 train_nll=6.7188 val_nll=3.7475
+  epoch  78 train_nll=6.7175 val_nll=3.7422
+  epoch  79 train_nll=6.7153 val_nll=3.7455
+  epoch  80 train_nll=6.6947 val_nll=3.7479
+  epoch  81 train_nll=6.6978 val_nll=3.7418
+  epoch  82 train_nll=6.7146 val_nll=3.7428
+  epoch  83 train_nll=6.6882 val_nll=3.7431
+  epoch  84 train_nll=6.6949 val_nll=3.7446
+  epoch  85 train_nll=6.7085 val_nll=3.7432
+  epoch  86 train_nll=6.7267 val_nll=3.7424
+  epoch  87 train_nll=6.6970 val_nll=3.7440
+  epoch  88 train_nll=6.7011 val_nll=3.7422
+  epoch  89 train_nll=6.7015 val_nll=3.7415
+  epoch  90 train_nll=6.6829 val_nll=3.7407
+  epoch  91 train_nll=6.6870 val_nll=3.7418
+  epoch  92 train_nll=6.7052 val_nll=3.7437
+  epoch  93 train_nll=6.6863 val_nll=3.7412
+  epoch  94 train_nll=6.6969 val_nll=3.7418
+  epoch  95 train_nll=6.7228 val_nll=3.7418
+  epoch  96 train_nll=6.6974 val_nll=3.7431
+  epoch  97 train_nll=6.6897 val_nll=3.7415
+  epoch  98 train_nll=6.7227 val_nll=3.7416
+  epoch  99 train_nll=6.7141 val_nll=3.7409
+  epoch 100 train_nll=6.7017 val_nll=3.7409
+  epoch 101 train_nll=6.7016 val_nll=3.7414
+  epoch 102 train_nll=6.6719 val_nll=3.7417
+  epoch 103 train_nll=6.6792 val_nll=3.7408
+  epoch 104 train_nll=6.7069 val_nll=3.7413
+  epoch 105 train_nll=6.6752 val_nll=3.7413
+[electricity_w1] deepar_main_s0 rho50=0.0705 rho90=0.0408 crps=0.0540 picp80=0.844 picp90=0.913 train=66s
+[electricity_w1] deepar_student_t_s0 params={'likelihood': 'student_t', 'context_length': 168, 'hidden': 40, 'layers': 3, 'emb_dim': 20, 'dropout': 0.1, 'lr': 0.001, 'batch_size': 128, 'epochs': 200, 'batches_per_epoch': 100, 'patience': 15, 'weighted_sampling': True, 'num_samples': 200}
+  epoch   0 train_nll=8.7921 val_nll=5.3691
+  epoch   1 train_nll=7.6980 val_nll=4.5363
+  epoch   2 train_nll=7.3190 val_nll=4.2231
+  epoch   3 train_nll=7.1188 val_nll=4.1025
+  epoch   4 train_nll=7.1250 val_nll=4.0816
+  epoch   5 train_nll=7.0475 val_nll=3.9620
+  epoch   6 train_nll=6.9998 val_nll=4.0411
+  epoch   7 train_nll=6.9940 val_nll=3.9760
+  epoch   8 train_nll=6.9947 val_nll=3.9397
+  epoch   9 train_nll=6.9614 val_nll=3.9353
+  epoch  10 train_nll=6.9074 val_nll=3.9028
+  epoch  11 train_nll=6.8644 val_nll=3.8962
+  epoch  12 train_nll=6.8931 val_nll=3.8843
+  epoch  13 train_nll=6.8820 val_nll=3.8889
+  epoch  14 train_nll=6.8911 val_nll=3.8887
+  epoch  15 train_nll=6.9130 val_nll=3.9139
+  epoch  16 train_nll=6.9184 val_nll=3.8560
+  epoch  17 train_nll=6.9321 val_nll=3.8743
+  epoch  18 train_nll=6.9016 val_nll=3.8262
+  epoch  19 train_nll=6.8671 val_nll=3.8523
+  epoch  20 train_nll=6.8946 val_nll=3.8401
+  epoch  21 train_nll=6.8744 val_nll=3.8306
+  epoch  22 train_nll=6.8043 val_nll=3.8011
+  epoch  23 train_nll=6.7959 val_nll=3.8754
+  epoch  24 train_nll=6.8660 val_nll=3.8582
+  epoch  25 train_nll=6.8837 val_nll=3.9160
+  epoch  26 train_nll=6.8844 val_nll=3.8932
+  epoch  27 train_nll=6.7650 val_nll=3.7708
+  epoch  28 train_nll=6.7627 val_nll=3.7609
+  epoch  29 train_nll=6.7584 val_nll=3.7537
+  epoch  30 train_nll=6.7367 val_nll=3.7491
+  epoch  31 train_nll=6.7369 val_nll=3.7536
+  epoch  32 train_nll=6.7427 val_nll=3.7562
+  epoch  33 train_nll=6.7587 val_nll=3.7912
+  epoch  34 train_nll=6.7331 val_nll=3.7415
+  epoch  35 train_nll=6.7307 val_nll=3.7383
+  epoch  36 train_nll=6.7118 val_nll=3.7446
+  epoch  37 train_nll=6.7320 val_nll=3.7365
+  epoch  38 train_nll=6.7849 val_nll=3.7458
+  epoch  39 train_nll=6.7357 val_nll=3.7393
+  epoch  40 train_nll=6.7188 val_nll=3.7355
+  epoch  41 train_nll=6.7222 val_nll=3.7339
+  epoch  42 train_nll=6.7443 val_nll=3.7287
+  epoch  43 train_nll=6.7033 val_nll=3.7523
+  epoch  44 train_nll=6.7453 val_nll=3.7305
+  epoch  45 train_nll=6.7706 val_nll=3.7188
+  epoch  46 train_nll=6.6959 val_nll=3.7375
+  epoch  47 train_nll=6.6970 val_nll=3.7157
+  epoch  48 train_nll=6.7259 val_nll=3.7223
+  epoch  49 train_nll=6.7073 val_nll=3.7333
+  epoch  50 train_nll=6.6931 val_nll=3.7218
+  epoch  51 train_nll=6.7160 val_nll=3.7315
+  epoch  52 train_nll=6.6759 val_nll=3.7102
+  epoch  53 train_nll=6.6839 val_nll=3.7061
+  epoch  54 train_nll=6.7148 val_nll=3.7059
+  epoch  55 train_nll=6.7036 val_nll=3.7032
+  epoch  56 train_nll=6.6951 val_nll=3.7060
+  epoch  57 train_nll=6.6995 val_nll=3.7024
+  epoch  58 train_nll=6.6703 val_nll=3.7024
+  epoch  59 train_nll=6.6884 val_nll=3.6987
+  epoch  60 train_nll=6.6872 val_nll=3.7037
+  epoch  61 train_nll=6.6877 val_nll=3.7005
+  epoch  62 train_nll=6.6920 val_nll=3.6996
+  epoch  63 train_nll=6.6700 val_nll=3.7017
+  epoch  64 train_nll=6.6488 val_nll=3.6996
+  epoch  65 train_nll=6.6627 val_nll=3.6995
+  epoch  66 train_nll=6.6822 val_nll=3.7005
+  epoch  67 train_nll=6.6789 val_nll=3.6951
+  epoch  68 train_nll=6.6503 val_nll=3.6945
+  epoch  69 train_nll=6.6833 val_nll=3.6961
+  epoch  70 train_nll=6.6817 val_nll=3.6955
+  epoch  71 train_nll=6.6458 val_nll=3.6961
+  epoch  72 train_nll=6.6659 val_nll=3.6944
+  epoch  73 train_nll=6.6355 val_nll=3.6928
+  epoch  74 train_nll=6.6618 val_nll=3.6923
+  epoch  75 train_nll=6.6540 val_nll=3.6931
+  epoch  76 train_nll=6.6726 val_nll=3.6906
+  epoch  77 train_nll=6.6774 val_nll=3.6909
+  epoch  78 train_nll=6.6774 val_nll=3.6905
+  epoch  79 train_nll=6.6746 val_nll=3.6920
+  epoch  80 train_nll=6.6524 val_nll=3.6933
+  epoch  81 train_nll=6.6573 val_nll=3.6906
+  epoch  82 train_nll=6.6752 val_nll=3.6903
+  epoch  83 train_nll=6.6490 val_nll=3.6906
+  epoch  84 train_nll=6.6561 val_nll=3.6901
+  epoch  85 train_nll=6.6704 val_nll=3.6912
+  epoch  86 train_nll=6.6872 val_nll=3.6902
+  epoch  87 train_nll=6.6589 val_nll=3.6901
+  epoch  88 train_nll=6.6627 val_nll=3.6899
+  epoch  89 train_nll=6.6633 val_nll=3.6895
+  epoch  90 train_nll=6.6447 val_nll=3.6892
+  epoch  91 train_nll=6.6485 val_nll=3.6894
+  epoch  92 train_nll=6.6649 val_nll=3.6895
+  epoch  93 train_nll=6.6497 val_nll=3.6896
+  epoch  94 train_nll=6.6586 val_nll=3.6898
+  epoch  95 train_nll=6.6841 val_nll=3.6895
+  epoch  96 train_nll=6.6588 val_nll=3.6897
+  epoch  97 train_nll=6.6525 val_nll=3.6892
+  epoch  98 train_nll=6.6836 val_nll=3.6894
+  epoch  99 train_nll=6.6772 val_nll=3.6890
+  epoch 100 train_nll=6.6658 val_nll=3.6893
+  epoch 101 train_nll=6.6645 val_nll=3.6891
+  epoch 102 train_nll=6.6331 val_nll=3.6894
+  epoch 103 train_nll=6.6432 val_nll=3.6891
+  epoch 104 train_nll=6.6705 val_nll=3.6893
+  epoch 105 train_nll=6.6355 val_nll=3.6895
+  epoch 106 train_nll=6.6662 val_nll=3.6895
+  epoch 107 train_nll=6.6714 val_nll=3.6892
+  epoch 108 train_nll=6.6377 val_nll=3.6892
+  epoch 109 train_nll=6.6646 val_nll=3.6890
+  epoch 110 train_nll=6.6360 val_nll=3.6891
+  epoch 111 train_nll=6.6752 val_nll=3.6893
+  epoch 112 train_nll=6.6676 val_nll=3.6892
+  epoch 113 train_nll=6.6388 val_nll=3.6892
+  epoch 114 train_nll=6.6519 val_nll=3.6893
+[electricity_w1] deepar_student_t_s0 rho50=0.0715 rho90=0.0431 crps=0.0551 picp80=0.828 picp90=0.903 train=85s
+[electricity_w2] deepar_main_s0 params={'likelihood': 'gaussian', 'context_length': 168, 'hidden': 40, 'layers': 3, 'emb_dim': 20, 'dropout': 0.1, 'lr': 0.001, 'batch_size': 128, 'epochs': 200, 'batches_per_epoch': 100, 'patience': 15, 'weighted_sampling': True, 'num_samples': 200}
+  epoch   0 train_nll=8.7953 val_nll=5.6022
+  epoch   1 train_nll=7.6969 val_nll=5.0283
+  epoch   2 train_nll=7.3556 val_nll=4.6044
+  epoch   3 train_nll=7.1653 val_nll=4.3917
+  epoch   4 train_nll=7.1172 val_nll=4.2339
+  epoch   5 train_nll=7.0716 val_nll=4.2173
+  epoch   6 train_nll=7.0308 val_nll=4.1899
+  epoch   7 train_nll=7.0036 val_nll=4.1949
+  epoch   8 train_nll=7.0315 val_nll=4.1448
+  epoch   9 train_nll=6.9928 val_nll=4.2096
+  epoch  10 train_nll=6.9775 val_nll=4.1356
+  epoch  11 train_nll=6.9288 val_nll=4.1083
+  epoch  12 train_nll=6.9169 val_nll=4.0700
+  epoch  13 train_nll=6.9163 val_nll=4.0346
+  epoch  14 train_nll=6.9045 val_nll=4.0106
+  epoch  15 train_nll=6.9329 val_nll=4.0345
+  epoch  16 train_nll=6.8854 val_nll=4.0113
+  epoch  17 train_nll=6.9001 val_nll=3.9974
+  epoch  18 train_nll=6.8901 val_nll=3.9870
+  epoch  19 train_nll=6.8757 val_nll=3.9649
+  epoch  20 train_nll=6.8649 val_nll=3.9558
+  epoch  21 train_nll=6.8620 val_nll=3.9586
+  epoch  22 train_nll=6.8490 val_nll=3.9931
+  epoch  23 train_nll=6.8283 val_nll=3.9310
+  epoch  24 train_nll=6.8538 val_nll=3.9349
+  epoch  25 train_nll=6.8351 val_nll=3.9118
+  epoch  26 train_nll=6.8533 val_nll=3.9197
+  epoch  27 train_nll=6.8120 val_nll=3.9239
+  epoch  28 train_nll=6.8271 val_nll=3.9738
+  epoch  29 train_nll=6.8263 val_nll=3.9705
+  epoch  30 train_nll=6.7942 val_nll=3.9048
+  epoch  31 train_nll=6.7673 val_nll=3.8923
+  epoch  32 train_nll=6.7763 val_nll=3.9065
+  epoch  33 train_nll=6.7772 val_nll=3.9156
+  epoch  34 train_nll=6.7757 val_nll=3.9053
+  epoch  35 train_nll=6.7879 val_nll=3.8603
+  epoch  36 train_nll=6.7592 val_nll=3.8563
+  epoch  37 train_nll=6.7608 val_nll=3.8562
+  epoch  38 train_nll=6.8172 val_nll=3.8606
+  epoch  39 train_nll=6.7579 val_nll=3.8545
+  epoch  40 train_nll=6.7507 val_nll=3.8647
+  epoch  41 train_nll=6.7497 val_nll=3.8659
+  epoch  42 train_nll=6.7705 val_nll=3.8623
+  epoch  43 train_nll=6.7202 val_nll=3.8620
+  epoch  44 train_nll=6.7671 val_nll=3.8480
+  epoch  45 train_nll=6.7934 val_nll=3.8461
+  epoch  46 train_nll=6.7218 val_nll=3.8490
+  epoch  47 train_nll=6.7309 val_nll=3.8488
+  epoch  48 train_nll=6.7386 val_nll=3.8568
+  epoch  49 train_nll=6.7237 val_nll=3.8457
+  epoch  50 train_nll=6.7137 val_nll=3.8510
+  epoch  51 train_nll=6.7435 val_nll=3.8488
+  epoch  52 train_nll=6.7230 val_nll=3.8585
+  epoch  53 train_nll=6.7237 val_nll=3.8518
+  epoch  54 train_nll=6.7515 val_nll=3.8451
+  epoch  55 train_nll=6.7335 val_nll=3.8483
+  epoch  56 train_nll=6.7290 val_nll=3.8441
+  epoch  57 train_nll=6.7281 val_nll=3.8424
+  epoch  58 train_nll=6.7111 val_nll=3.8436
+  epoch  59 train_nll=6.7142 val_nll=3.8484
+  epoch  60 train_nll=6.7246 val_nll=3.8524
+  epoch  61 train_nll=6.7242 val_nll=3.8440
+  epoch  62 train_nll=6.7333 val_nll=3.8447
+  epoch  63 train_nll=6.7088 val_nll=3.8390
+  epoch  64 train_nll=6.6874 val_nll=3.8395
+  epoch  65 train_nll=6.7080 val_nll=3.8408
+  epoch  66 train_nll=6.7178 val_nll=3.8405
+  epoch  67 train_nll=6.7165 val_nll=3.8395
+  epoch  68 train_nll=6.6955 val_nll=3.8390
+  epoch  69 train_nll=6.7264 val_nll=3.8368
+  epoch  70 train_nll=6.7255 val_nll=3.8407
+  epoch  71 train_nll=6.6821 val_nll=3.8405
+  epoch  72 train_nll=6.7096 val_nll=3.8393
+  epoch  73 train_nll=6.6842 val_nll=3.8384
+  epoch  74 train_nll=6.7096 val_nll=3.8358
+  epoch  75 train_nll=6.7091 val_nll=3.8378
+  epoch  76 train_nll=6.7285 val_nll=3.8378
+  epoch  77 train_nll=6.7406 val_nll=3.8390
+  epoch  78 train_nll=6.7180 val_nll=3.8380
+  epoch  79 train_nll=6.7152 val_nll=3.8371
+  epoch  80 train_nll=6.7005 val_nll=3.8384
+  epoch  81 train_nll=6.6993 val_nll=3.8388
+  epoch  82 train_nll=6.7274 val_nll=3.8379
+  epoch  83 train_nll=6.6906 val_nll=3.8379
+  epoch  84 train_nll=6.7062 val_nll=3.8371
+  epoch  85 train_nll=6.7258 val_nll=3.8373
+  epoch  86 train_nll=6.7334 val_nll=3.8376
+  epoch  87 train_nll=6.7115 val_nll=3.8376
+  epoch  88 train_nll=6.7148 val_nll=3.8371
+  epoch  89 train_nll=6.7097 val_nll=3.8365
+[electricity_w2] deepar_main_s0 rho50=0.0666 rho90=0.0353 crps=0.0510 picp80=0.846 picp90=0.915 train=57s
+[electricity_w2] deepar_student_t_s0 params={'likelihood': 'student_t', 'context_length': 168, 'hidden': 40, 'layers': 3, 'emb_dim': 20, 'dropout': 0.1, 'lr': 0.001, 'batch_size': 128, 'epochs': 200, 'batches_per_epoch': 100, 'patience': 15, 'weighted_sampling': True, 'num_samples': 200}
+  epoch   0 train_nll=8.7883 val_nll=5.4068
+  epoch   1 train_nll=7.6694 val_nll=4.5975
+  epoch   2 train_nll=7.2811 val_nll=4.2568
+  epoch   3 train_nll=7.1429 val_nll=4.2040
+  epoch   4 train_nll=7.0754 val_nll=4.1932
+  epoch   5 train_nll=7.0597 val_nll=4.0858
+  epoch   6 train_nll=6.9764 val_nll=4.1849
+  epoch   7 train_nll=7.0009 val_nll=4.0525
+  epoch   8 train_nll=6.9834 val_nll=4.0208
+  epoch   9 train_nll=6.9713 val_nll=3.9622
+  epoch  10 train_nll=6.8650 val_nll=4.0198
+  epoch  11 train_nll=6.9228 val_nll=4.0824
+  epoch  12 train_nll=6.9224 val_nll=4.0318
+  epoch  13 train_nll=6.8918 val_nll=3.9199
+  epoch  14 train_nll=6.8528 val_nll=3.9175
+  epoch  15 train_nll=6.8882 val_nll=3.8853
+  epoch  16 train_nll=6.8008 val_nll=3.9003
+  epoch  17 train_nll=6.8231 val_nll=3.8753
+  epoch  18 train_nll=6.8889 val_nll=3.8927
+  epoch  19 train_nll=6.8263 val_nll=3.8528
+  epoch  20 train_nll=6.7813 val_nll=3.8420
+  epoch  21 train_nll=6.7652 val_nll=3.8338
+  epoch  22 train_nll=6.7579 val_nll=3.8276
+  epoch  23 train_nll=6.7459 val_nll=3.8208
+  epoch  24 train_nll=6.7605 val_nll=3.8137
+  epoch  25 train_nll=6.7898 val_nll=3.8218
+  epoch  26 train_nll=6.8061 val_nll=3.8506
+  epoch  27 train_nll=6.7583 val_nll=3.8481
+  epoch  28 train_nll=6.7770 val_nll=3.8443
+  epoch  29 train_nll=6.7317 val_nll=3.7977
+  epoch  30 train_nll=6.7150 val_nll=3.7966
+  epoch  31 train_nll=6.7115 val_nll=3.7895
+  epoch  32 train_nll=6.7215 val_nll=3.7839
+  epoch  33 train_nll=6.7213 val_nll=3.7946
+  epoch  34 train_nll=6.7121 val_nll=3.7783
+  epoch  35 train_nll=6.7046 val_nll=3.7797
+  epoch  36 train_nll=6.7083 val_nll=3.7825
+  epoch  37 train_nll=6.7053 val_nll=3.7882
+  epoch  38 train_nll=6.7664 val_nll=3.7780
+  epoch  39 train_nll=6.6922 val_nll=3.7683
+  epoch  40 train_nll=6.6852 val_nll=3.7684
+  epoch  41 train_nll=6.6883 val_nll=3.7674
+  epoch  42 train_nll=6.7054 val_nll=3.7737
+  epoch  43 train_nll=6.6617 val_nll=3.7643
+  epoch  44 train_nll=6.7087 val_nll=3.7616
+  epoch  45 train_nll=6.7370 val_nll=3.7628
+  epoch  46 train_nll=6.6664 val_nll=3.7643
+  epoch  47 train_nll=6.6732 val_nll=3.7639
+  epoch  48 train_nll=6.6835 val_nll=3.7638
+  epoch  49 train_nll=6.6671 val_nll=3.7584
+  epoch  50 train_nll=6.6543 val_nll=3.7609
+  epoch  51 train_nll=6.6859 val_nll=3.7573
+  epoch  52 train_nll=6.6643 val_nll=3.7560
+  epoch  53 train_nll=6.6671 val_nll=3.7591
+  epoch  54 train_nll=6.6975 val_nll=3.7554
+  epoch  55 train_nll=6.6813 val_nll=3.7592
+  epoch  56 train_nll=6.6747 val_nll=3.7550
+  epoch  57 train_nll=6.6750 val_nll=3.7563
+  epoch  58 train_nll=6.6572 val_nll=3.7546
+  epoch  59 train_nll=6.6618 val_nll=3.7571
+  epoch  60 train_nll=6.6724 val_nll=3.7519
+  epoch  61 train_nll=6.6721 val_nll=3.7550
+  epoch  62 train_nll=6.6800 val_nll=3.7533
+  epoch  63 train_nll=6.6572 val_nll=3.7554
+  epoch  64 train_nll=6.6313 val_nll=3.7532
+  epoch  65 train_nll=6.6539 val_nll=3.7515
+  epoch  66 train_nll=6.6633 val_nll=3.7516
+  epoch  67 train_nll=6.6629 val_nll=3.7501
+  epoch  68 train_nll=6.6428 val_nll=3.7499
+  epoch  69 train_nll=6.6714 val_nll=3.7522
+  epoch  70 train_nll=6.6693 val_nll=3.7521
+  epoch  71 train_nll=6.6263 val_nll=3.7506
+  epoch  72 train_nll=6.6519 val_nll=3.7510
+  epoch  73 train_nll=6.6266 val_nll=3.7496
+  epoch  74 train_nll=6.6541 val_nll=3.7497
+  epoch  75 train_nll=6.6528 val_nll=3.7493
+  epoch  76 train_nll=6.6735 val_nll=3.7497
+  epoch  77 train_nll=6.6836 val_nll=3.7493
+  epoch  78 train_nll=6.6614 val_nll=3.7488
+  epoch  79 train_nll=6.6606 val_nll=3.7491
+  epoch  80 train_nll=6.6430 val_nll=3.7492
+  epoch  81 train_nll=6.6419 val_nll=3.7494
+  epoch  82 train_nll=6.6710 val_nll=3.7497
+  epoch  83 train_nll=6.6334 val_nll=3.7490
+  epoch  84 train_nll=6.6473 val_nll=3.7491
+  epoch  85 train_nll=6.6694 val_nll=3.7492
+  epoch  86 train_nll=6.6754 val_nll=3.7493
+  epoch  87 train_nll=6.6530 val_nll=3.7493
+  epoch  88 train_nll=6.6574 val_nll=3.7493
+  epoch  89 train_nll=6.6503 val_nll=3.7489
+  epoch  90 train_nll=6.6511 val_nll=3.7489
+  epoch  91 train_nll=6.6439 val_nll=3.7489
+  epoch  92 train_nll=6.6725 val_nll=3.7489
+  epoch  93 train_nll=6.6491 val_nll=3.7490
+[electricity_w2] deepar_student_t_s0 rho50=0.0631 rho90=0.0354 crps=0.0485 picp80=0.838 picp90=0.909 train=70s
+[electricity_w3] deepar_main_s0 params={'likelihood': 'gaussian', 'context_length': 168, 'hidden': 40, 'layers': 3, 'emb_dim': 20, 'dropout': 0.1, 'lr': 0.001, 'batch_size': 128, 'epochs': 200, 'batches_per_epoch': 100, 'patience': 15, 'weighted_sampling': True, 'num_samples': 200}
+  epoch   0 train_nll=8.7708 val_nll=5.4576
+  epoch   1 train_nll=7.6693 val_nll=4.7641
+  epoch   2 train_nll=7.3231 val_nll=4.4547
+  epoch   3 train_nll=7.1676 val_nll=4.2842
+  epoch   4 train_nll=7.0658 val_nll=4.2049
+  epoch   5 train_nll=7.0679 val_nll=4.1299
+  epoch   6 train_nll=6.9912 val_nll=4.0947
+  epoch   7 train_nll=949.3895 val_nll=4.0751
+  epoch   8 train_nll=7.0009 val_nll=4.1042
+  epoch   9 train_nll=6.9800 val_nll=4.0356
+  epoch  10 train_nll=6.9227 val_nll=4.0182
+  epoch  11 train_nll=6.9142 val_nll=4.0102
+  epoch  12 train_nll=6.8881 val_nll=4.0264
+  epoch  13 train_nll=6.9018 val_nll=4.0021
+  epoch  14 train_nll=6.9081 val_nll=3.9715
+  epoch  15 train_nll=6.8982 val_nll=3.9364
+  epoch  16 train_nll=6.8409 val_nll=3.9347
+  epoch  17 train_nll=6.8640 val_nll=3.9261
+  epoch  18 train_nll=6.8834 val_nll=3.9171
+  epoch  19 train_nll=6.8373 val_nll=3.8892
+  epoch  20 train_nll=6.8263 val_nll=3.9036
+  epoch  21 train_nll=6.8296 val_nll=3.9967
+  epoch  22 train_nll=6.8394 val_nll=3.8870
+  epoch  23 train_nll=6.8199 val_nll=3.8765
+  epoch  24 train_nll=6.8261 val_nll=3.8639
+  epoch  25 train_nll=6.8507 val_nll=3.8681
+  epoch  26 train_nll=6.8586 val_nll=3.9008
+  epoch  27 train_nll=6.8003 val_nll=3.8634
+  epoch  28 train_nll=6.8131 val_nll=3.8485
+  epoch  29 train_nll=6.8104 val_nll=3.8900
+  epoch  30 train_nll=6.8130 val_nll=3.8576
+  epoch  31 train_nll=6.7937 val_nll=3.8666
+  epoch  32 train_nll=6.8043 val_nll=3.8599
+  epoch  33 train_nll=6.7760 val_nll=3.8357
+  epoch  34 train_nll=6.7561 val_nll=3.8357
+  epoch  35 train_nll=6.7445 val_nll=3.8273
+  epoch  36 train_nll=6.7385 val_nll=3.8230
+  epoch  37 train_nll=6.7354 val_nll=3.8189
+  epoch  38 train_nll=6.8002 val_nll=3.8155
+  epoch  39 train_nll=6.7395 val_nll=3.8174
+  epoch  40 train_nll=6.7427 val_nll=3.8158
+  epoch  41 train_nll=6.7443 val_nll=3.8175
+  epoch  42 train_nll=6.7563 val_nll=3.8145
+  epoch  43 train_nll=6.6999 val_nll=3.8141
+  epoch  44 train_nll=6.7562 val_nll=3.8172
+  epoch  45 train_nll=6.7778 val_nll=3.8168
+  epoch  46 train_nll=6.7062 val_nll=3.8152
+  epoch  47 train_nll=6.7143 val_nll=3.8139
+  epoch  48 train_nll=6.7104 val_nll=3.8070
+  epoch  49 train_nll=6.6980 val_nll=3.8111
+  epoch  50 train_nll=6.6982 val_nll=3.8042
+  epoch  51 train_nll=6.7190 val_nll=3.8068
+  epoch  52 train_nll=6.6980 val_nll=3.8069
+  epoch  53 train_nll=6.7012 val_nll=3.8030
+  epoch  54 train_nll=6.7205 val_nll=3.8062
+  epoch  55 train_nll=6.7255 val_nll=3.8062
+  epoch  56 train_nll=6.6998 val_nll=3.8007
+  epoch  57 train_nll=6.7089 val_nll=3.7957
+  epoch  58 train_nll=6.6958 val_nll=3.8018
+  epoch  59 train_nll=6.7108 val_nll=3.8028
+  epoch  60 train_nll=6.7001 val_nll=3.8114
+  epoch  61 train_nll=6.7098 val_nll=3.8018
+  epoch  62 train_nll=6.7020 val_nll=3.8008
+  epoch  63 train_nll=6.6804 val_nll=3.7980
+  epoch  64 train_nll=6.6690 val_nll=3.7984
+  epoch  65 train_nll=6.6846 val_nll=3.7957
+  epoch  66 train_nll=6.6816 val_nll=3.7976
+  epoch  67 train_nll=6.6948 val_nll=3.7977
+  epoch  68 train_nll=6.6750 val_nll=3.7966
+  epoch  69 train_nll=6.7000 val_nll=3.7964
+  epoch  70 train_nll=6.7069 val_nll=3.7960
+  epoch  71 train_nll=6.6558 val_nll=3.7979
+  epoch  72 train_nll=6.6824 val_nll=3.7977
+[electricity_w3] deepar_main_s0 rho50=0.0700 rho90=0.0326 crps=0.0523 picp80=0.791 picp90=0.873 train=47s
+[electricity_w3] deepar_student_t_s0 params={'likelihood': 'student_t', 'context_length': 168, 'hidden': 40, 'layers': 3, 'emb_dim': 20, 'dropout': 0.1, 'lr': 0.001, 'batch_size': 128, 'epochs': 200, 'batches_per_epoch': 100, 'patience': 15, 'weighted_sampling': True, 'num_samples': 200}
+  epoch   0 train_nll=8.7634 val_nll=5.3913
+  epoch   1 train_nll=7.6620 val_nll=4.5543
+  epoch   2 train_nll=7.2584 val_nll=4.2579
+  epoch   3 train_nll=7.0861 val_nll=4.1015
+  epoch   4 train_nll=7.0063 val_nll=4.0632
+  epoch   5 train_nll=7.0976 val_nll=4.0413
+  epoch   6 train_nll=6.9911 val_nll=3.9919
+  epoch   7 train_nll=6.9318 val_nll=3.9407
+  epoch   8 train_nll=6.9831 val_nll=3.9193
+  epoch   9 train_nll=6.9419 val_nll=3.9076
+  epoch  10 train_nll=6.8356 val_nll=3.8997
+  epoch  11 train_nll=6.8313 val_nll=3.8939
+  epoch  12 train_nll=6.8012 val_nll=3.8756
+  epoch  13 train_nll=6.8091 val_nll=3.8564
+  epoch  14 train_nll=6.8631 val_nll=3.8461
+  epoch  15 train_nll=6.8838 val_nll=3.8607
+  epoch  16 train_nll=6.8091 val_nll=3.8691
+  epoch  17 train_nll=6.8186 val_nll=3.8660
+  epoch  18 train_nll=6.8346 val_nll=3.8352
+  epoch  19 train_nll=6.7798 val_nll=3.8231
+  epoch  20 train_nll=6.7605 val_nll=3.8102
+  epoch  21 train_nll=6.7529 val_nll=3.8220
+  epoch  22 train_nll=6.7738 val_nll=3.8993
+  epoch  23 train_nll=6.7834 val_nll=3.8525
+  epoch  24 train_nll=6.7610 val_nll=3.8222
+  epoch  25 train_nll=6.7594 val_nll=3.7825
+  epoch  26 train_nll=6.7386 val_nll=3.7721
+  epoch  27 train_nll=6.7009 val_nll=3.7652
+  epoch  28 train_nll=6.7353 val_nll=3.7682
+  epoch  29 train_nll=6.7212 val_nll=3.7716
+  epoch  30 train_nll=6.7216 val_nll=3.7885
+  epoch  31 train_nll=6.7045 val_nll=3.7631
+  epoch  32 train_nll=6.7136 val_nll=3.7684
+  epoch  33 train_nll=6.7234 val_nll=3.7798
+  epoch  34 train_nll=6.7049 val_nll=3.7571
+  epoch  35 train_nll=6.6924 val_nll=3.7651
+  epoch  36 train_nll=6.6912 val_nll=3.7690
+  epoch  37 train_nll=6.6915 val_nll=3.7500
+  epoch  38 train_nll=6.7475 val_nll=3.7481
+  epoch  39 train_nll=6.6886 val_nll=3.7586
+  epoch  40 train_nll=6.6899 val_nll=3.7629
+  epoch  41 train_nll=6.6966 val_nll=3.7477
+  epoch  42 train_nll=6.7071 val_nll=3.7393
+  epoch  43 train_nll=6.6424 val_nll=3.7360
+  epoch  44 train_nll=6.6949 val_nll=3.7333
+  epoch  45 train_nll=6.7327 val_nll=3.7524
+  epoch  46 train_nll=6.6638 val_nll=3.7425
+  epoch  47 train_nll=6.6672 val_nll=3.7427
+  epoch  48 train_nll=6.6712 val_nll=3.7430
+  epoch  49 train_nll=6.6459 val_nll=3.7259
+  epoch  50 train_nll=6.6464 val_nll=3.7268
+  epoch  51 train_nll=6.6663 val_nll=3.7253
+  epoch  52 train_nll=6.6442 val_nll=3.7227
+  epoch  53 train_nll=6.6467 val_nll=3.7233
+  epoch  54 train_nll=6.6683 val_nll=3.7240
+  epoch  55 train_nll=6.6704 val_nll=3.7232
+  epoch  56 train_nll=6.6441 val_nll=3.7234
+  epoch  57 train_nll=6.6540 val_nll=3.7187
+  epoch  58 train_nll=6.6373 val_nll=3.7174
+  epoch  59 train_nll=6.6547 val_nll=3.7187
+  epoch  60 train_nll=6.6461 val_nll=3.7188
+  epoch  61 train_nll=6.6552 val_nll=3.7180
+  epoch  62 train_nll=6.6483 val_nll=3.7202
+  epoch  63 train_nll=6.6272 val_nll=3.7184
+  epoch  64 train_nll=6.6172 val_nll=3.7157
+  epoch  65 train_nll=6.6333 val_nll=3.7157
+  epoch  66 train_nll=6.6295 val_nll=3.7167
+  epoch  67 train_nll=6.6445 val_nll=3.7166
+  epoch  68 train_nll=6.6208 val_nll=3.7157
+  epoch  69 train_nll=6.6482 val_nll=3.7152
+  epoch  70 train_nll=6.6554 val_nll=3.7156
+  epoch  71 train_nll=6.6041 val_nll=3.7160
+  epoch  72 train_nll=6.6297 val_nll=3.7154
+  epoch  73 train_nll=6.6062 val_nll=3.7151
+  epoch  74 train_nll=6.6326 val_nll=3.7152
+  epoch  75 train_nll=6.6405 val_nll=3.7148
+  epoch  76 train_nll=6.6478 val_nll=3.7152
+  epoch  77 train_nll=6.6582 val_nll=3.7145
+  epoch  78 train_nll=6.6512 val_nll=3.7144
+  epoch  79 train_nll=6.6412 val_nll=3.7144
+  epoch  80 train_nll=6.6173 val_nll=3.7149
+  epoch  81 train_nll=6.6265 val_nll=3.7142
+  epoch  82 train_nll=6.6523 val_nll=3.7141
+  epoch  83 train_nll=6.6220 val_nll=3.7142
+  epoch  84 train_nll=6.6321 val_nll=3.7139
+  epoch  85 train_nll=6.6550 val_nll=3.7138
+  epoch  86 train_nll=6.6569 val_nll=3.7141
+  epoch  87 train_nll=6.6165 val_nll=3.7148
+  epoch  88 train_nll=6.6387 val_nll=3.7140
+  epoch  89 train_nll=6.6348 val_nll=3.7139
+  epoch  90 train_nll=6.6238 val_nll=3.7139
+  epoch  91 train_nll=6.6377 val_nll=3.7139
+  epoch  92 train_nll=6.6588 val_nll=3.7139
+  epoch  93 train_nll=6.6341 val_nll=3.7140
+  epoch  94 train_nll=6.6210 val_nll=3.7139
+  epoch  95 train_nll=6.6509 val_nll=3.7137
+  epoch  96 train_nll=6.6288 val_nll=3.7142
+  epoch  97 train_nll=6.6261 val_nll=3.7139
+  epoch  98 train_nll=6.6642 val_nll=3.7138
+  epoch  99 train_nll=6.6515 val_nll=3.7138
+  epoch 100 train_nll=6.6470 val_nll=3.7137
+  epoch 101 train_nll=6.6405 val_nll=3.7138
+  epoch 102 train_nll=6.5962 val_nll=3.7140
+  epoch 103 train_nll=6.6267 val_nll=3.7139
+  epoch 104 train_nll=6.6426 val_nll=3.7138
+  epoch 105 train_nll=6.6112 val_nll=3.7139
+  epoch 106 train_nll=6.6432 val_nll=3.7139
+  epoch 107 train_nll=6.6546 val_nll=3.7139
+  epoch 108 train_nll=6.6181 val_nll=3.7140
+  epoch 109 train_nll=6.6456 val_nll=3.7139
+  epoch 110 train_nll=6.6166 val_nll=3.7139
+[electricity_w3] deepar_student_t_s0 rho50=0.0697 rho90=0.0330 crps=0.0526 picp80=0.802 picp90=0.885 train=84s
+[traffic_w1] deepar_main_s0 params={'likelihood': 'gaussian', 'context_length': 168, 'hidden': 40, 'layers': 3, 'emb_dim': 20, 'dropout': 0.1, 'lr': 0.001, 'batch_size': 128, 'epochs': 200, 'batches_per_epoch': 100, 'patience': 15, 'weighted_sampling': True, 'num_samples': 200}
+  epoch   0 train_nll=-1.7080 val_nll=-2.1162
+  epoch   1 train_nll=-2.7638 val_nll=-3.0628
+  epoch   2 train_nll=-3.0885 val_nll=-3.1581
+  epoch   3 train_nll=-3.1439 val_nll=-3.2401
+  epoch   4 train_nll=-3.2090 val_nll=-3.3074
+  epoch   5 train_nll=-3.2051 val_nll=-3.2683
+  epoch   6 train_nll=-3.2851 val_nll=-3.3021
+  epoch   7 train_nll=-3.2904 val_nll=-3.2700
+  epoch   8 train_nll=-3.3182 val_nll=-3.3547
+  epoch   9 train_nll=-3.3669 val_nll=-3.3078
+  epoch  10 train_nll=-3.3771 val_nll=-3.3418
+  epoch  11 train_nll=-3.3956 val_nll=-3.3350
+  epoch  12 train_nll=-3.3899 val_nll=-3.3425
+  epoch  13 train_nll=-3.3955 val_nll=-3.3451
+  epoch  14 train_nll=-3.4276 val_nll=-3.3423
+  epoch  15 train_nll=-3.4359 val_nll=-3.3279
+  epoch  16 train_nll=-3.4461 val_nll=-3.3413
+  epoch  17 train_nll=-3.4421 val_nll=-3.3361
+  epoch  18 train_nll=-3.4527 val_nll=-3.3586
+  epoch  19 train_nll=-3.4606 val_nll=-3.3107
+  epoch  20 train_nll=-3.4694 val_nll=-3.3462
+  epoch  21 train_nll=-3.4633 val_nll=-3.3447
+  epoch  22 train_nll=-3.4677 val_nll=-3.3429
+  epoch  23 train_nll=-3.4783 val_nll=-3.3597
+  epoch  24 train_nll=-3.4758 val_nll=-3.3533
+  epoch  25 train_nll=-3.4954 val_nll=-3.3446
+  epoch  26 train_nll=-3.4760 val_nll=-3.3377
+  epoch  27 train_nll=-3.4906 val_nll=-3.3592
+  epoch  28 train_nll=-3.4942 val_nll=-3.3477
+  epoch  29 train_nll=-3.4900 val_nll=-3.3583
+  epoch  30 train_nll=-3.4933 val_nll=-3.3500
+  epoch  31 train_nll=-3.4694 val_nll=-3.3464
+  epoch  32 train_nll=-3.4955 val_nll=-3.3460
+  epoch  33 train_nll=-3.5024 val_nll=-3.3401
+  epoch  34 train_nll=-3.4919 val_nll=-3.3470
+  epoch  35 train_nll=-3.4826 val_nll=-3.3546
+  epoch  36 train_nll=-3.4905 val_nll=-3.3456
+  epoch  37 train_nll=-3.4858 val_nll=-3.3533
+  epoch  38 train_nll=-3.4814 val_nll=-3.3481
+[traffic_w1] deepar_main_s0 rho50=0.1685 rho90=0.1376 crps=0.1431 picp80=0.946 picp90=0.976 train=26s
+[traffic_w1] deepar_student_t_s0 params={'likelihood': 'student_t', 'context_length': 168, 'hidden': 40, 'layers': 3, 'emb_dim': 20, 'dropout': 0.1, 'lr': 0.001, 'batch_size': 128, 'epochs': 200, 'batches_per_epoch': 100, 'patience': 15, 'weighted_sampling': True, 'num_samples': 200}
+  epoch   0 train_nll=-1.9939 val_nll=-2.7368
+  epoch   1 train_nll=-3.0964 val_nll=-3.3276
+  epoch   2 train_nll=-3.4212 val_nll=-3.5383
+  epoch   3 train_nll=-3.5103 val_nll=-3.6143
+  epoch   4 train_nll=-3.5762 val_nll=-3.6561
+  epoch   5 train_nll=-3.6114 val_nll=-3.6532
+  epoch   6 train_nll=-3.6484 val_nll=-3.6997
+  epoch   7 train_nll=-3.6622 val_nll=-3.6926
+  epoch   8 train_nll=-3.6619 val_nll=-3.7280
+  epoch   9 train_nll=-3.7065 val_nll=-3.7288
+  epoch  10 train_nll=-3.7059 val_nll=-3.7478
+  epoch  11 train_nll=-3.7321 val_nll=-3.7552
+  epoch  12 train_nll=-3.7334 val_nll=-3.7732
+  epoch  13 train_nll=-3.7368 val_nll=-3.7839
+  epoch  14 train_nll=-3.7534 val_nll=-3.7836
+  epoch  15 train_nll=-3.7608 val_nll=-3.7821
+  epoch  16 train_nll=-3.7731 val_nll=-3.8048
+  epoch  17 train_nll=-3.7963 val_nll=-3.8172
+  epoch  18 train_nll=-3.8020 val_nll=-3.8139
+  epoch  19 train_nll=-3.8202 val_nll=-3.7684
+  epoch  20 train_nll=-3.8078 val_nll=-3.8220
+  epoch  21 train_nll=-3.8328 val_nll=-3.8479
+  epoch  22 train_nll=-3.8325 val_nll=-3.8399
+  epoch  23 train_nll=-3.8343 val_nll=-3.8451
+  epoch  24 train_nll=-3.8355 val_nll=-3.8506
+  epoch  25 train_nll=-3.8508 val_nll=-3.8630
+  epoch  26 train_nll=-3.8493 val_nll=-3.8758
+  epoch  27 train_nll=-3.8680 val_nll=-3.8851
+  epoch  28 train_nll=-3.8789 val_nll=-3.8875
+  epoch  29 train_nll=-3.8863 val_nll=-3.8857
+  epoch  30 train_nll=-3.8880 val_nll=-3.8937
+  epoch  31 train_nll=-3.8872 val_nll=-3.9033
+  epoch  32 train_nll=-3.8733 val_nll=-3.8883
+  epoch  33 train_nll=-3.8994 val_nll=-3.9132
+  epoch  34 train_nll=-3.8858 val_nll=-3.9166
+  epoch  35 train_nll=-3.9092 val_nll=-3.9180
+  epoch  36 train_nll=-3.9102 val_nll=-3.9190
+  epoch  37 train_nll=-3.9104 val_nll=-3.9292
+  epoch  38 train_nll=-3.9056 val_nll=-3.9283
+  epoch  39 train_nll=-3.9171 val_nll=-3.9257
+  epoch  40 train_nll=-3.9154 val_nll=-3.9140
+  epoch  41 train_nll=-3.9311 val_nll=-3.9316
+  epoch  42 train_nll=-3.9097 val_nll=-3.9354
+  epoch  43 train_nll=-3.9305 val_nll=-3.9365
+  epoch  44 train_nll=-3.9408 val_nll=-3.9417
+  epoch  45 train_nll=-3.9423 val_nll=-3.9374
+  epoch  46 train_nll=-3.9424 val_nll=-3.9495
+  epoch  47 train_nll=-3.9403 val_nll=-3.9557
+  epoch  48 train_nll=-3.9577 val_nll=-3.9555
+  epoch  49 train_nll=-3.9419 val_nll=-3.9555
+  epoch  50 train_nll=-3.9494 val_nll=-3.9596
+  epoch  51 train_nll=-3.9397 val_nll=-3.9572
+  epoch  52 train_nll=-3.9671 val_nll=-3.9688
+  epoch  53 train_nll=-3.9619 val_nll=-3.9675
+  epoch  54 train_nll=-3.9775 val_nll=-3.9726
+  epoch  55 train_nll=-3.9703 val_nll=-3.9699
+  epoch  56 train_nll=-3.9633 val_nll=-3.9732
+  epoch  57 train_nll=-3.9772 val_nll=-3.9799
+  epoch  58 train_nll=-3.9539 val_nll=-3.9783
+  epoch  59 train_nll=-3.9793 val_nll=-3.9831
+  epoch  60 train_nll=-3.9824 val_nll=-3.9802
+  epoch  61 train_nll=-3.9709 val_nll=-3.9828
+  epoch  62 train_nll=-3.9879 val_nll=-3.9859
+  epoch  63 train_nll=-4.0029 val_nll=-3.9895
+  epoch  64 train_nll=-3.9967 val_nll=-3.9737
+  epoch  65 train_nll=-3.9886 val_nll=-3.9947
+  epoch  66 train_nll=-4.0028 val_nll=-3.9895
+  epoch  67 train_nll=-4.0037 val_nll=-3.9945
+  epoch  68 train_nll=-4.0025 val_nll=-3.9992
+  epoch  69 train_nll=-3.9975 val_nll=-3.9942
+  epoch  70 train_nll=-4.0089 val_nll=-4.0092
+  epoch  71 train_nll=-3.9996 val_nll=-4.0070
+  epoch  72 train_nll=-4.0069 val_nll=-3.9941
+  epoch  73 train_nll=-3.9919 val_nll=-4.0002
+  epoch  74 train_nll=-4.0104 val_nll=-4.0123
+  epoch  75 train_nll=-4.0117 val_nll=-4.0026
+  epoch  76 train_nll=-4.0160 val_nll=-4.0179
+  epoch  77 train_nll=-4.0096 val_nll=-4.0009
+  epoch  78 train_nll=-4.0152 val_nll=-4.0029
+  epoch  79 train_nll=-4.0205 val_nll=-4.0211
+  epoch  80 train_nll=-4.0315 val_nll=-4.0175
+  epoch  81 train_nll=-4.0063 val_nll=-4.0263
+  epoch  82 train_nll=-4.0185 val_nll=-4.0244
+  epoch  83 train_nll=-4.0345 val_nll=-4.0239
+  epoch  84 train_nll=-4.0310 val_nll=-4.0140
+  epoch  85 train_nll=-4.0260 val_nll=-4.0108
+  epoch  86 train_nll=-4.0417 val_nll=-4.0357
+  epoch  87 train_nll=-4.0474 val_nll=-4.0392
+  epoch  88 train_nll=-4.0529 val_nll=-4.0376
+  epoch  89 train_nll=-4.0397 val_nll=-4.0409
+  epoch  90 train_nll=-4.0505 val_nll=-4.0391
+  epoch  91 train_nll=-4.0515 val_nll=-4.0384
+  epoch  92 train_nll=-4.0519 val_nll=-4.0365
+  epoch  93 train_nll=-4.0507 val_nll=-4.0408
+  epoch  94 train_nll=-4.0391 val_nll=-4.0420
+  epoch  95 train_nll=-4.0449 val_nll=-4.0414
+  epoch  96 train_nll=-4.0437 val_nll=-4.0391
+  epoch  97 train_nll=-4.0633 val_nll=-4.0426
+  epoch  98 train_nll=-4.0475 val_nll=-4.0427
+  epoch  99 train_nll=-4.0555 val_nll=-4.0483
+  epoch 100 train_nll=-4.0555 val_nll=-4.0459
+  epoch 101 train_nll=-4.0583 val_nll=-4.0458
+  epoch 102 train_nll=-4.0609 val_nll=-4.0490
+  epoch 103 train_nll=-4.0606 val_nll=-4.0485
+  epoch 104 train_nll=-4.0695 val_nll=-4.0463
+  epoch 105 train_nll=-4.0645 val_nll=-4.0523
+  epoch 106 train_nll=-4.0628 val_nll=-4.0544
+  epoch 107 train_nll=-4.0651 val_nll=-4.0520
+  epoch 108 train_nll=-4.0565 val_nll=-4.0527
+  epoch 109 train_nll=-4.0669 val_nll=-4.0566
+  epoch 110 train_nll=-4.0647 val_nll=-4.0543
+  epoch 111 train_nll=-4.0584 val_nll=-4.0545
+  epoch 112 train_nll=-4.0738 val_nll=-4.0582
+  epoch 113 train_nll=-4.0625 val_nll=-4.0598
+  epoch 114 train_nll=-4.0737 val_nll=-4.0595
+  epoch 115 train_nll=-4.0623 val_nll=-4.0581
+  epoch 116 train_nll=-4.0619 val_nll=-4.0645
+  epoch 117 train_nll=-4.0747 val_nll=-4.0553
+  epoch 118 train_nll=-4.0658 val_nll=-4.0626
+  epoch 119 train_nll=-4.0765 val_nll=-4.0606
+  epoch 120 train_nll=-4.0791 val_nll=-4.0626
+  epoch 121 train_nll=-4.0737 val_nll=-4.0671
+  epoch 122 train_nll=-4.0773 val_nll=-4.0697
+  epoch 123 train_nll=-4.0742 val_nll=-4.0679
+  epoch 124 train_nll=-4.0831 val_nll=-4.0689
+  epoch 125 train_nll=-4.0732 val_nll=-4.0676
+  epoch 126 train_nll=-4.0787 val_nll=-4.0680
+  epoch 127 train_nll=-4.0783 val_nll=-4.0681
+  epoch 128 train_nll=-4.0818 val_nll=-4.0711
+  epoch 129 train_nll=-4.0780 val_nll=-4.0705
+  epoch 130 train_nll=-4.0786 val_nll=-4.0720
+  epoch 131 train_nll=-4.0791 val_nll=-4.0715
+  epoch 132 train_nll=-4.0892 val_nll=-4.0705
+  epoch 133 train_nll=-4.0816 val_nll=-4.0694
+  epoch 134 train_nll=-4.0834 val_nll=-4.0713
+  epoch 135 train_nll=-4.0840 val_nll=-4.0722
+  epoch 136 train_nll=-4.0878 val_nll=-4.0717
+  epoch 137 train_nll=-4.0826 val_nll=-4.0705
+  epoch 138 train_nll=-4.0823 val_nll=-4.0736
+  epoch 139 train_nll=-4.0915 val_nll=-4.0729
+  epoch 140 train_nll=-4.0795 val_nll=-4.0705
+  epoch 141 train_nll=-4.0823 val_nll=-4.0716
+  epoch 142 train_nll=-4.0889 val_nll=-4.0708
+  epoch 143 train_nll=-4.0876 val_nll=-4.0731
+  epoch 144 train_nll=-4.0891 val_nll=-4.0719
+  epoch 145 train_nll=-4.0799 val_nll=-4.0727
+  epoch 146 train_nll=-4.0801 val_nll=-4.0725
+  epoch 147 train_nll=-4.0794 val_nll=-4.0723
+  epoch 148 train_nll=-4.0862 val_nll=-4.0730
+  epoch 149 train_nll=-4.0833 val_nll=-4.0728
+  epoch 150 train_nll=-4.0888 val_nll=-4.0728
+  epoch 151 train_nll=-4.0872 val_nll=-4.0728
+  epoch 152 train_nll=-4.0893 val_nll=-4.0729
+  epoch 153 train_nll=-4.0851 val_nll=-4.0735
+[traffic_w1] deepar_student_t_s0 rho50=0.1167 rho90=0.0897 crps=0.0945 picp80=0.849 picp90=0.927 train=122s
+[traffic_w2] deepar_main_s0 params={'likelihood': 'gaussian', 'context_length': 168, 'hidden': 40, 'layers': 3, 'emb_dim': 20, 'dropout': 0.1, 'lr': 0.001, 'batch_size': 128, 'epochs': 200, 'batches_per_epoch': 100, 'patience': 15, 'weighted_sampling': True, 'num_samples': 200}
+  epoch   0 train_nll=-1.7018 val_nll=-2.1594
+  epoch   1 train_nll=-2.7679 val_nll=-3.1558
+  epoch   2 train_nll=-3.0803 val_nll=-3.2362
+  epoch   3 train_nll=-3.1384 val_nll=-3.3423
+  epoch   4 train_nll=-3.2074 val_nll=-3.3909
+  epoch   5 train_nll=-3.2523 val_nll=-3.3327
+  epoch   6 train_nll=-3.2618 val_nll=-3.3995
+  epoch   7 train_nll=-3.3030 val_nll=-3.4024
+  epoch   8 train_nll=-3.3245 val_nll=-3.4158
+  epoch   9 train_nll=-3.3506 val_nll=-3.4322
+  epoch  10 train_nll=-3.3458 val_nll=-3.4321
+  epoch  11 train_nll=-3.3862 val_nll=-3.4481
+  epoch  12 train_nll=-3.3953 val_nll=-3.4630
+  epoch  13 train_nll=-3.4083 val_nll=-3.4591
+  epoch  14 train_nll=-3.4145 val_nll=-3.4754
+  epoch  15 train_nll=-3.4184 val_nll=-3.4589
+  epoch  16 train_nll=-3.4594 val_nll=-3.4774
+  epoch  17 train_nll=-3.4570 val_nll=-3.4593
+  epoch  18 train_nll=-3.4622 val_nll=-3.4903
+  epoch  19 train_nll=-3.4942 val_nll=-3.4996
+  epoch  20 train_nll=-3.4938 val_nll=-3.4993
+  epoch  21 train_nll=-3.4990 val_nll=-3.5059
+  epoch  22 train_nll=-3.4980 val_nll=-3.5074
+  epoch  23 train_nll=-3.5187 val_nll=-3.5162
+  epoch  24 train_nll=-3.5210 val_nll=-3.5118
+  epoch  25 train_nll=-3.5321 val_nll=-3.4809
+  epoch  26 train_nll=-3.5363 val_nll=-3.5272
+  epoch  27 train_nll=-3.5440 val_nll=-3.5024
+  epoch  28 train_nll=-3.5594 val_nll=-3.5019
+  epoch  29 train_nll=-3.5616 val_nll=-3.5310
+  epoch  30 train_nll=-3.5470 val_nll=-3.5328
+  epoch  31 train_nll=-3.5579 val_nll=-3.5210
+  epoch  32 train_nll=-3.5675 val_nll=-3.4297
+  epoch  33 train_nll=-3.5709 val_nll=-3.5412
+  epoch  34 train_nll=-3.5736 val_nll=-3.5167
+  epoch  35 train_nll=-3.5815 val_nll=-3.5405
+  epoch  36 train_nll=-3.5774 val_nll=-3.5340
+  epoch  37 train_nll=-3.5766 val_nll=-3.5365
+  epoch  38 train_nll=-3.5864 val_nll=-3.5335
+  epoch  39 train_nll=-3.5871 val_nll=-3.5443
+  epoch  40 train_nll=-3.6141 val_nll=-3.5609
+  epoch  41 train_nll=-3.6306 val_nll=-3.5388
+  epoch  42 train_nll=-3.6022 val_nll=-3.5419
+  epoch  43 train_nll=-3.6006 val_nll=-3.5540
+  epoch  44 train_nll=-3.6127 val_nll=-3.5316
+  epoch  45 train_nll=-3.6082 val_nll=-3.5309
+  epoch  46 train_nll=-3.6185 val_nll=-3.5038
+  epoch  47 train_nll=-3.6226 val_nll=-3.5386
+  epoch  48 train_nll=-3.6331 val_nll=-3.5474
+  epoch  49 train_nll=-3.6305 val_nll=-3.5324
+  epoch  50 train_nll=-3.6266 val_nll=-3.5483
+  epoch  51 train_nll=-3.6212 val_nll=-3.5298
+  epoch  52 train_nll=-3.6291 val_nll=-3.5223
+  epoch  53 train_nll=-3.6290 val_nll=-3.5258
+  epoch  54 train_nll=-3.6436 val_nll=-3.5171
+  epoch  55 train_nll=-3.6265 val_nll=-3.5249
+[traffic_w2] deepar_main_s0 rho50=0.1624 rho90=0.1316 crps=0.1396 picp80=0.933 picp90=0.968 train=38s
+[traffic_w2] deepar_student_t_s0 params={'likelihood': 'student_t', 'context_length': 168, 'hidden': 40, 'layers': 3, 'emb_dim': 20, 'dropout': 0.1, 'lr': 0.001, 'batch_size': 128, 'epochs': 200, 'batches_per_epoch': 100, 'patience': 15, 'weighted_sampling': True, 'num_samples': 200}
+  epoch   0 train_nll=-1.9947 val_nll=-2.8361
+  epoch   1 train_nll=-3.0976 val_nll=-3.4886
+  epoch   2 train_nll=-3.3769 val_nll=-3.6364
+  epoch   3 train_nll=-3.5011 val_nll=-3.7630
+  epoch   4 train_nll=-3.5564 val_nll=-3.8069
+  epoch   5 train_nll=-3.5726 val_nll=-3.7773
+  epoch   6 train_nll=-3.6132 val_nll=-3.8459
+  epoch   7 train_nll=-3.6439 val_nll=-3.8629
+  epoch   8 train_nll=-3.6614 val_nll=-3.8805
+  epoch   9 train_nll=-3.6919 val_nll=-3.8189
+  epoch  10 train_nll=-3.6913 val_nll=-3.8931
+  epoch  11 train_nll=-3.7138 val_nll=-3.9163
+  epoch  12 train_nll=-3.7255 val_nll=-3.9196
+  epoch  13 train_nll=-3.7215 val_nll=-3.9298
+  epoch  14 train_nll=-3.7478 val_nll=-3.9332
+  epoch  15 train_nll=-3.7430 val_nll=-3.8589
+  epoch  16 train_nll=-3.7626 val_nll=-3.9412
+  epoch  17 train_nll=-3.7790 val_nll=-3.9619
+  epoch  18 train_nll=-3.7907 val_nll=-3.9648
+  epoch  19 train_nll=-3.7957 val_nll=-3.9739
+  epoch  20 train_nll=-3.8159 val_nll=-3.9842
+  epoch  21 train_nll=-3.8223 val_nll=-3.9579
+  epoch  22 train_nll=-3.8117 val_nll=-3.9979
+  epoch  23 train_nll=-3.8208 val_nll=-4.0024
+  epoch  24 train_nll=-3.8428 val_nll=-4.0103
+  epoch  25 train_nll=-3.8347 val_nll=-4.0032
+  epoch  26 train_nll=-3.8548 val_nll=-4.0130
+  epoch  27 train_nll=-3.8497 val_nll=-3.9959
+  epoch  28 train_nll=-3.8636 val_nll=-4.0280
+  epoch  29 train_nll=-3.8708 val_nll=-4.0192
+  epoch  30 train_nll=-3.8685 val_nll=-4.0060
+  epoch  31 train_nll=-3.8754 val_nll=-4.0367
+  epoch  32 train_nll=-3.8825 val_nll=-4.0408
+  epoch  33 train_nll=-3.8975 val_nll=-4.0484
+  epoch  34 train_nll=-3.8787 val_nll=-4.0496
+  epoch  35 train_nll=-3.8950 val_nll=-4.0541
+  epoch  36 train_nll=-3.9023 val_nll=-4.0575
+  epoch  37 train_nll=-3.9041 val_nll=-4.0578
+  epoch  38 train_nll=-3.8975 val_nll=-4.0544
+  epoch  39 train_nll=-3.9042 val_nll=-4.0562
+  epoch  40 train_nll=-3.9186 val_nll=-4.0702
+  epoch  41 train_nll=-3.9330 val_nll=-4.0607
+  epoch  42 train_nll=-3.9086 val_nll=-4.0782
+  epoch  43 train_nll=-3.9190 val_nll=-4.0759
+  epoch  44 train_nll=-3.9329 val_nll=-4.0853
+  epoch  45 train_nll=-3.9303 val_nll=-4.0909
+  epoch  46 train_nll=-3.9310 val_nll=-4.0747
+  epoch  47 train_nll=-3.9231 val_nll=-4.0903
+  epoch  48 train_nll=-3.9411 val_nll=-4.0729
+  epoch  49 train_nll=-3.9420 val_nll=-4.0967
+  epoch  50 train_nll=-3.9500 val_nll=-4.1020
+  epoch  51 train_nll=-3.9405 val_nll=-4.1014
+  epoch  52 train_nll=-3.9566 val_nll=-4.1034
+  epoch  53 train_nll=-3.9516 val_nll=-4.1032
+  epoch  54 train_nll=-3.9509 val_nll=-4.1041
+  epoch  55 train_nll=-3.9417 val_nll=-4.0154
+  epoch  56 train_nll=-3.9436 val_nll=-4.1116
+  epoch  57 train_nll=-3.9599 val_nll=-4.1140
+  epoch  58 train_nll=-3.9556 val_nll=-4.0968
+  epoch  59 train_nll=-3.9644 val_nll=-4.1167
+  epoch  60 train_nll=-3.9731 val_nll=-4.1216
+  epoch  61 train_nll=-3.9548 val_nll=-4.1110
+  epoch  62 train_nll=-3.9710 val_nll=-4.1223
+  epoch  63 train_nll=-3.9814 val_nll=-4.1221
+  epoch  64 train_nll=-3.9835 val_nll=-4.1273
+  epoch  65 train_nll=-3.9772 val_nll=-4.1064
+  epoch  66 train_nll=-3.9813 val_nll=-4.1298
+  epoch  67 train_nll=-3.9887 val_nll=-4.1293
+  epoch  68 train_nll=-3.9869 val_nll=-4.1200
+  epoch  69 train_nll=-3.9864 val_nll=-4.1220
+  epoch  70 train_nll=-3.9932 val_nll=-4.1371
+  epoch  71 train_nll=-3.9990 val_nll=-4.1334
+  epoch  72 train_nll=-3.9878 val_nll=-4.1334
+  epoch  73 train_nll=-3.9863 val_nll=-4.1272
+  epoch  74 train_nll=-4.0012 val_nll=-4.1392
+  epoch  75 train_nll=-3.9965 val_nll=-4.1492
+  epoch  76 train_nll=-3.9983 val_nll=-4.1514
+  epoch  77 train_nll=-3.9988 val_nll=-4.1525
+  epoch  78 train_nll=-4.0067 val_nll=-4.1576
+  epoch  79 train_nll=-4.0079 val_nll=-4.1603
+  epoch  80 train_nll=-4.0090 val_nll=-4.1479
+  epoch  81 train_nll=-3.9969 val_nll=-4.1410
+  epoch  82 train_nll=-3.9947 val_nll=-4.1482
+  epoch  83 train_nll=-4.0167 val_nll=-4.1591
+  epoch  84 train_nll=-4.0218 val_nll=-4.1676
+  epoch  85 train_nll=-4.0190 val_nll=-4.1680
+  epoch  86 train_nll=-4.0180 val_nll=-4.1664
+  epoch  87 train_nll=-4.0209 val_nll=-4.1656
+  epoch  88 train_nll=-4.0304 val_nll=-4.1662
+  epoch  89 train_nll=-4.0204 val_nll=-4.1674
+  epoch  90 train_nll=-4.0265 val_nll=-4.1747
+  epoch  91 train_nll=-4.0253 val_nll=-4.1763
+  epoch  92 train_nll=-4.0328 val_nll=-4.1765
+  epoch  93 train_nll=-4.0286 val_nll=-4.1776
+  epoch  94 train_nll=-4.0177 val_nll=-4.1752
+  epoch  95 train_nll=-4.0247 val_nll=-4.1769
+  epoch  96 train_nll=-4.0250 val_nll=-4.1779
+  epoch  97 train_nll=-4.0377 val_nll=-4.1782
+  epoch  98 train_nll=-4.0338 val_nll=-4.1805
+  epoch  99 train_nll=-4.0296 val_nll=-4.1792
+  epoch 100 train_nll=-4.0332 val_nll=-4.1820
+  epoch 101 train_nll=-4.0349 val_nll=-4.1816
+  epoch 102 train_nll=-4.0301 val_nll=-4.1811
+  epoch 103 train_nll=-4.0336 val_nll=-4.1837
+  epoch 104 train_nll=-4.0371 val_nll=-4.1834
+  epoch 105 train_nll=-4.0415 val_nll=-4.1855
+  epoch 106 train_nll=-4.0325 val_nll=-4.1853
+  epoch 107 train_nll=-4.0384 val_nll=-4.1855
+  epoch 108 train_nll=-4.0286 val_nll=-4.1835
+  epoch 109 train_nll=-4.0433 val_nll=-4.1862
+  epoch 110 train_nll=-4.0405 val_nll=-4.1870
+  epoch 111 train_nll=-4.0316 val_nll=-4.1877
+  epoch 112 train_nll=-4.0539 val_nll=-4.1885
+  epoch 113 train_nll=-4.0338 val_nll=-4.1845
+  epoch 114 train_nll=-4.0480 val_nll=-4.1865
+  epoch 115 train_nll=-4.0381 val_nll=-4.1870
+  epoch 116 train_nll=-4.0302 val_nll=-4.1890
+  epoch 117 train_nll=-4.0483 val_nll=-4.1912
+  epoch 118 train_nll=-4.0366 val_nll=-4.1914
+  epoch 119 train_nll=-4.0452 val_nll=-4.1907
+  epoch 120 train_nll=-4.0510 val_nll=-4.1925
+  epoch 121 train_nll=-4.0440 val_nll=-4.1912
+  epoch 122 train_nll=-4.0473 val_nll=-4.1928
+  epoch 123 train_nll=-4.0454 val_nll=-4.1945
+  epoch 124 train_nll=-4.0453 val_nll=-4.1957
+  epoch 125 train_nll=-4.0450 val_nll=-4.1963
+  epoch 126 train_nll=-4.0499 val_nll=-4.1966
+  epoch 127 train_nll=-4.0432 val_nll=-4.1965
+  epoch 128 train_nll=-4.0502 val_nll=-4.1968
+  epoch 129 train_nll=-4.0420 val_nll=-4.1948
+  epoch 130 train_nll=-4.0401 val_nll=-4.1984
+  epoch 131 train_nll=-4.0487 val_nll=-4.1972
+  epoch 132 train_nll=-4.0575 val_nll=-4.1991
+  epoch 133 train_nll=-4.0464 val_nll=-4.2005
+  epoch 134 train_nll=-4.0492 val_nll=-4.2004
+  epoch 135 train_nll=-4.0512 val_nll=-4.1988
+  epoch 136 train_nll=-4.0607 val_nll=-4.2023
+  epoch 137 train_nll=-4.0516 val_nll=-4.1996
+  epoch 138 train_nll=-4.0523 val_nll=-4.2032
+  epoch 139 train_nll=-4.0613 val_nll=-4.2042
+  epoch 140 train_nll=-4.0500 val_nll=-4.2030
+  epoch 141 train_nll=-4.0525 val_nll=-4.2045
+  epoch 142 train_nll=-4.0568 val_nll=-4.1990
+  epoch 143 train_nll=-4.0600 val_nll=-4.2063
+  epoch 144 train_nll=-4.0595 val_nll=-4.2072
+  epoch 145 train_nll=-4.0496 val_nll=-4.2039
+  epoch 146 train_nll=-4.0519 val_nll=-4.2025
+  epoch 147 train_nll=-4.0508 val_nll=-4.2051
+  epoch 148 train_nll=-4.0557 val_nll=-4.2040
+  epoch 149 train_nll=-4.0535 val_nll=-4.2076
+  epoch 150 train_nll=-4.0603 val_nll=-4.2091
+  epoch 151 train_nll=-4.0647 val_nll=-4.2099
+  epoch 152 train_nll=-4.0667 val_nll=-4.2108
+  epoch 153 train_nll=-4.0599 val_nll=-4.2117
+  epoch 154 train_nll=-4.0538 val_nll=-4.2109
+  epoch 155 train_nll=-4.0570 val_nll=-4.2110
+  epoch 156 train_nll=-4.0585 val_nll=-4.2098
+  epoch 157 train_nll=-4.0613 val_nll=-4.2117
+  epoch 158 train_nll=-4.0616 val_nll=-4.2120
+  epoch 159 train_nll=-4.0654 val_nll=-4.2118
+  epoch 160 train_nll=-4.0632 val_nll=-4.2113
+  epoch 161 train_nll=-4.0532 val_nll=-4.2132
+  epoch 162 train_nll=-4.0636 val_nll=-4.2135
+  epoch 163 train_nll=-4.0670 val_nll=-4.2148
+  epoch 164 train_nll=-4.0741 val_nll=-4.2115
+  epoch 165 train_nll=-4.0627 val_nll=-4.2142
+  epoch 166 train_nll=-4.0669 val_nll=-4.2137
+  epoch 167 train_nll=-4.0636 val_nll=-4.2127
+  epoch 168 train_nll=-4.0626 val_nll=-4.2164
+  epoch 169 train_nll=-4.0789 val_nll=-4.2147
+  epoch 170 train_nll=-4.0623 val_nll=-4.2144
+  epoch 171 train_nll=-4.0629 val_nll=-4.2147
+  epoch 172 train_nll=-4.0623 val_nll=-4.2141
+  epoch 173 train_nll=-4.0628 val_nll=-4.2167
+  epoch 174 train_nll=-4.0591 val_nll=-4.2158
+  epoch 175 train_nll=-4.0617 val_nll=-4.2161
+  epoch 176 train_nll=-4.0604 val_nll=-4.2165
+  epoch 177 train_nll=-4.0693 val_nll=-4.2157
+  epoch 178 train_nll=-4.0723 val_nll=-4.2165
+  epoch 179 train_nll=-4.0701 val_nll=-4.2177
+  epoch 180 train_nll=-4.0596 val_nll=-4.2173
+  epoch 181 train_nll=-4.0770 val_nll=-4.2169
+  epoch 182 train_nll=-4.0670 val_nll=-4.2169
+  epoch 183 train_nll=-4.0727 val_nll=-4.2155
+  epoch 184 train_nll=-4.0657 val_nll=-4.2170
+  epoch 185 train_nll=-4.0645 val_nll=-4.2174
+  epoch 186 train_nll=-4.0726 val_nll=-4.2165
+  epoch 187 train_nll=-4.0653 val_nll=-4.2167
+  epoch 188 train_nll=-4.0715 val_nll=-4.2169
+  epoch 189 train_nll=-4.0665 val_nll=-4.2176
+  epoch 190 train_nll=-4.0710 val_nll=-4.2176
+  epoch 191 train_nll=-4.0570 val_nll=-4.2172
+  epoch 192 train_nll=-4.0674 val_nll=-4.2187
+  epoch 193 train_nll=-4.0695 val_nll=-4.2176
+  epoch 194 train_nll=-4.0660 val_nll=-4.2172
+  epoch 195 train_nll=-4.0690 val_nll=-4.2174
+  epoch 196 train_nll=-4.0587 val_nll=-4.2180
+  epoch 197 train_nll=-4.0721 val_nll=-4.2184
+  epoch 198 train_nll=-4.0729 val_nll=-4.2182
+  epoch 199 train_nll=-4.0765 val_nll=-4.2185
+[traffic_w2] deepar_student_t_s0 rho50=0.1232 rho90=0.0949 crps=0.1002 picp80=0.831 picp90=0.910 train=156s
+[traffic_w3] deepar_main_s0 params={'likelihood': 'gaussian', 'context_length': 168, 'hidden': 40, 'layers': 3, 'emb_dim': 20, 'dropout': 0.1, 'lr': 0.001, 'batch_size': 128, 'epochs': 200, 'batches_per_epoch': 100, 'patience': 15, 'weighted_sampling': True, 'num_samples': 200}
+  epoch   0 train_nll=-1.6927 val_nll=-2.2579
+  epoch   1 train_nll=-2.7380 val_nll=-3.2069
+  epoch   2 train_nll=-3.0706 val_nll=-3.3177
+  epoch   3 train_nll=-3.1388 val_nll=-3.4033
+  epoch   4 train_nll=-3.1859 val_nll=-3.4398
+  epoch   5 train_nll=-3.2266 val_nll=-3.4455
+  epoch   6 train_nll=-3.2683 val_nll=-3.4865
+  epoch   7 train_nll=-3.3005 val_nll=-3.4930
+  epoch   8 train_nll=-3.3149 val_nll=-3.5134
+  epoch   9 train_nll=-3.3182 val_nll=-3.5054
+  epoch  10 train_nll=-3.3539 val_nll=-3.5428
+  epoch  11 train_nll=-3.3657 val_nll=-3.5439
+  epoch  12 train_nll=-3.3721 val_nll=-3.5396
+  epoch  13 train_nll=-3.4042 val_nll=-3.5551
+  epoch  14 train_nll=-3.4205 val_nll=-3.5632
+  epoch  15 train_nll=-3.4250 val_nll=-3.5781
+  epoch  16 train_nll=-3.4349 val_nll=-3.5869
+  epoch  17 train_nll=-3.4405 val_nll=-3.5930
+  epoch  18 train_nll=-3.4513 val_nll=-3.6069
+  epoch  19 train_nll=-3.4808 val_nll=-3.6056
+  epoch  20 train_nll=-3.4881 val_nll=-3.6274
+  epoch  21 train_nll=-3.4837 val_nll=-3.6060
+  epoch  22 train_nll=-3.4927 val_nll=-3.6242
+  epoch  23 train_nll=-3.4992 val_nll=-3.6349
+  epoch  24 train_nll=-3.5084 val_nll=-3.6455
+  epoch  25 train_nll=-3.5263 val_nll=-3.6501
+  epoch  26 train_nll=-3.5238 val_nll=-3.6429
+  epoch  27 train_nll=-3.5306 val_nll=-3.6422
+  epoch  28 train_nll=-3.5437 val_nll=-3.5995
+  epoch  29 train_nll=-3.5601 val_nll=-3.6100
+  epoch  30 train_nll=-3.5421 val_nll=-3.6670
+  epoch  31 train_nll=-3.5439 val_nll=-3.6663
+  epoch  32 train_nll=-3.5602 val_nll=-3.6853
+  epoch  33 train_nll=-3.5730 val_nll=-3.6866
+  epoch  34 train_nll=-3.5603 val_nll=-3.6759
+  epoch  35 train_nll=-3.5691 val_nll=-3.6857
+  epoch  36 train_nll=-3.5731 val_nll=-3.6666
+  epoch  37 train_nll=-3.5753 val_nll=-3.6579
+  epoch  38 train_nll=-3.5756 val_nll=-3.6822
+  epoch  39 train_nll=-3.5747 val_nll=-3.6797
+  epoch  40 train_nll=-3.5901 val_nll=-3.6865
+  epoch  41 train_nll=-3.5987 val_nll=-3.6702
+  epoch  42 train_nll=-3.5813 val_nll=-3.6708
+  epoch  43 train_nll=-3.5766 val_nll=-3.6981
+  epoch  44 train_nll=-3.5915 val_nll=-3.6938
+  epoch  45 train_nll=-3.5862 val_nll=-3.6885
+  epoch  46 train_nll=-3.5955 val_nll=-3.6645
+  epoch  47 train_nll=-3.5992 val_nll=-3.6834
+  epoch  48 train_nll=-3.5961 val_nll=-3.6943
+  epoch  49 train_nll=-3.5982 val_nll=-3.6926
+  epoch  50 train_nll=-3.6058 val_nll=-3.6916
+  epoch  51 train_nll=-3.5884 val_nll=-3.7069
+  epoch  52 train_nll=-3.6030 val_nll=-3.6798
+  epoch  53 train_nll=-3.5960 val_nll=-3.6968
+  epoch  54 train_nll=-3.6134 val_nll=-3.6772
+  epoch  55 train_nll=-3.6025 val_nll=-3.6837
+  epoch  56 train_nll=-3.6041 val_nll=-3.6949
+  epoch  57 train_nll=-3.6005 val_nll=-3.6886
+  epoch  58 train_nll=-3.6164 val_nll=-3.6945
+  epoch  59 train_nll=-3.6044 val_nll=-3.6949
+  epoch  60 train_nll=-3.6153 val_nll=-3.6809
+  epoch  61 train_nll=-3.6110 val_nll=-3.6840
+  epoch  62 train_nll=-3.6046 val_nll=-3.6947
+  epoch  63 train_nll=-3.6141 val_nll=-3.6924
+  epoch  64 train_nll=-3.6173 val_nll=-3.6906
+  epoch  65 train_nll=-3.6101 val_nll=-3.6862
+  epoch  66 train_nll=-3.6233 val_nll=-3.6895
+[traffic_w3] deepar_main_s0 rho50=0.1954 rho90=0.1471 crps=0.1616 picp80=0.880 picp90=0.930 train=48s
+[traffic_w3] deepar_student_t_s0 params={'likelihood': 'student_t', 'context_length': 168, 'hidden': 40, 'layers': 3, 'emb_dim': 20, 'dropout': 0.1, 'lr': 0.001, 'batch_size': 128, 'epochs': 200, 'batches_per_epoch': 100, 'patience': 15, 'weighted_sampling': True, 'num_samples': 200}
+  epoch   0 train_nll=-1.9972 val_nll=-2.9476
+  epoch   1 train_nll=-3.1062 val_nll=-3.6801
+  epoch   2 train_nll=-3.4015 val_nll=-3.8113
+  epoch   3 train_nll=-3.4924 val_nll=-3.8510
+  epoch   4 train_nll=-3.5564 val_nll=-3.8850
+  epoch   5 train_nll=-3.5938 val_nll=-3.9197
+  epoch   6 train_nll=-3.6095 val_nll=-3.9152
+  epoch   7 train_nll=-3.6489 val_nll=-3.9498
+  epoch   8 train_nll=-3.6639 val_nll=-3.9511
+  epoch   9 train_nll=-3.6858 val_nll=-3.8989
+  epoch  10 train_nll=-3.6567 val_nll=-3.9893
+  epoch  11 train_nll=-3.7075 val_nll=-3.9840
+  epoch  12 train_nll=-3.7226 val_nll=-4.0125
+  epoch  13 train_nll=-3.7188 val_nll=-4.0001
+  epoch  14 train_nll=-3.7401 val_nll=-4.0205
+  epoch  15 train_nll=-3.7440 val_nll=-3.9924
+  epoch  16 train_nll=-3.7618 val_nll=-4.0522
+  epoch  17 train_nll=-3.7676 val_nll=-4.0388
+  epoch  18 train_nll=-3.7618 val_nll=-4.0562
+  epoch  19 train_nll=-3.8025 val_nll=-4.0726
+  epoch  20 train_nll=-3.8072 val_nll=-4.0757
+  epoch  21 train_nll=-3.7837 val_nll=-4.0544
+  epoch  22 train_nll=-3.8124 val_nll=-4.0940
+  epoch  23 train_nll=-3.8235 val_nll=-4.0937
+  epoch  24 train_nll=-3.8315 val_nll=-4.1102
+  epoch  25 train_nll=-3.8297 val_nll=-4.1009
+  epoch  26 train_nll=-3.8480 val_nll=-4.1166
+  epoch  27 train_nll=-3.8318 val_nll=-4.1084
+  epoch  28 train_nll=-3.8463 val_nll=-4.1226
+  epoch  29 train_nll=-3.8718 val_nll=-4.1172
+  epoch  30 train_nll=-3.8541 val_nll=-4.1138
+  epoch  31 train_nll=-3.8611 val_nll=-4.1410
+  epoch  32 train_nll=-3.8666 val_nll=-4.1344
+  epoch  33 train_nll=-3.8788 val_nll=-4.1482
+  epoch  34 train_nll=-3.8717 val_nll=-4.1478
+  epoch  35 train_nll=-3.8878 val_nll=-4.1605
+  epoch  36 train_nll=-3.8936 val_nll=-4.1646
+  epoch  37 train_nll=-3.8712 val_nll=-4.1291
+  epoch  38 train_nll=-3.8658 val_nll=-4.1540
+  epoch  39 train_nll=-3.8938 val_nll=-4.1726
+  epoch  40 train_nll=-3.9106 val_nll=-4.1314
+  epoch  41 train_nll=-3.9162 val_nll=-4.1799
+  epoch  42 train_nll=-3.9192 val_nll=-4.1843
+  epoch  43 train_nll=-3.8943 val_nll=-4.1796
+  epoch  44 train_nll=-3.9234 val_nll=-4.1845
+  epoch  45 train_nll=-3.9264 val_nll=-4.1953
+  epoch  46 train_nll=-3.9318 val_nll=-4.2006
+  epoch  47 train_nll=-3.9255 val_nll=-4.1801
+  epoch  48 train_nll=-3.9278 val_nll=-4.2013
+  epoch  49 train_nll=-3.9304 val_nll=-4.1989
+  epoch  50 train_nll=-3.9385 val_nll=-4.2043
+  epoch  51 train_nll=-3.9358 val_nll=-4.2097
+  epoch  52 train_nll=-3.9481 val_nll=-4.2174
+  epoch  53 train_nll=-3.9328 val_nll=-4.2097
+  epoch  54 train_nll=-3.9515 val_nll=-4.2114
+  epoch  55 train_nll=-3.9466 val_nll=-4.2093
+  epoch  56 train_nll=-3.9575 val_nll=-4.2251
+  epoch  57 train_nll=-3.9541 val_nll=-4.2172
+  epoch  58 train_nll=-3.9667 val_nll=-4.2193
+  epoch  59 train_nll=-3.9494 val_nll=-4.2326
+  epoch  60 train_nll=-3.9674 val_nll=-4.2250
+  epoch  61 train_nll=-3.9674 val_nll=-4.2372
+  epoch  62 train_nll=-3.9664 val_nll=-4.2402
+  epoch  63 train_nll=-3.9725 val_nll=-4.2228
+  epoch  64 train_nll=-3.9758 val_nll=-4.2354
+  epoch  65 train_nll=-3.9795 val_nll=-4.2370
+  epoch  66 train_nll=-3.9799 val_nll=-4.2491
+  epoch  67 train_nll=-3.9796 val_nll=-4.2158
+  epoch  68 train_nll=-3.9782 val_nll=-4.2499
+  epoch  69 train_nll=-3.9771 val_nll=-4.2407
+  epoch  70 train_nll=-3.9894 val_nll=-4.2481
+  epoch  71 train_nll=-3.9950 val_nll=-4.2491
+  epoch  72 train_nll=-3.9902 val_nll=-4.2599
+  epoch  73 train_nll=-3.9823 val_nll=-4.2178
+  epoch  74 train_nll=-3.9894 val_nll=-4.2613
+  epoch  75 train_nll=-3.9901 val_nll=-4.2527
+  epoch  76 train_nll=-3.9923 val_nll=-4.2570
+  epoch  77 train_nll=-3.9993 val_nll=-4.2563
+  epoch  78 train_nll=-4.0057 val_nll=-4.2697
+  epoch  79 train_nll=-4.0010 val_nll=-4.2141
+  epoch  80 train_nll=-3.9926 val_nll=-4.2637
+  epoch  81 train_nll=-3.9962 val_nll=-4.2693
+  epoch  82 train_nll=-3.9968 val_nll=-4.2654
+  epoch  83 train_nll=-3.9984 val_nll=-4.2640
+  epoch  84 train_nll=-4.0043 val_nll=-4.2754
+  epoch  85 train_nll=-4.0112 val_nll=-4.2838
+  epoch  86 train_nll=-4.0048 val_nll=-4.2704
+  epoch  87 train_nll=-4.0039 val_nll=-4.2780
+  epoch  88 train_nll=-4.0228 val_nll=-4.2718
+  epoch  89 train_nll=-4.0150 val_nll=-4.2519
+  epoch  90 train_nll=-4.0178 val_nll=-4.2891
+  epoch  91 train_nll=-4.0214 val_nll=-4.2942
+  epoch  92 train_nll=-4.0301 val_nll=-4.2913
+  epoch  93 train_nll=-4.0215 val_nll=-4.2916
+  epoch  94 train_nll=-4.0153 val_nll=-4.2920
+  epoch  95 train_nll=-4.0222 val_nll=-4.2912
+  epoch  96 train_nll=-4.0284 val_nll=-4.2981
+  epoch  97 train_nll=-4.0380 val_nll=-4.2980
+  epoch  98 train_nll=-4.0256 val_nll=-4.2987
+  epoch  99 train_nll=-4.0271 val_nll=-4.2998
+  epoch 100 train_nll=-4.0302 val_nll=-4.2981
+  epoch 101 train_nll=-4.0343 val_nll=-4.2927
+  epoch 102 train_nll=-4.0290 val_nll=-4.3027
+  epoch 103 train_nll=-4.0309 val_nll=-4.3007
+  epoch 104 train_nll=-4.0308 val_nll=-4.3021
+  epoch 105 train_nll=-4.0377 val_nll=-4.3001
+  epoch 106 train_nll=-4.0314 val_nll=-4.3035
+  epoch 107 train_nll=-4.0376 val_nll=-4.3002
+  epoch 108 train_nll=-4.0302 val_nll=-4.3011
+  epoch 109 train_nll=-4.0404 val_nll=-4.3043
+  epoch 110 train_nll=-4.0365 val_nll=-4.3072
+  epoch 111 train_nll=-4.0287 val_nll=-4.3028
+  epoch 112 train_nll=-4.0421 val_nll=-4.3044
+  epoch 113 train_nll=-4.0259 val_nll=-4.2984
+  epoch 114 train_nll=-4.0434 val_nll=-4.3062
+  epoch 115 train_nll=-4.0368 val_nll=-4.3023
+  epoch 116 train_nll=-4.0255 val_nll=-4.3073
+  epoch 117 train_nll=-4.0445 val_nll=-4.3071
+  epoch 118 train_nll=-4.0335 val_nll=-4.3054
+  epoch 119 train_nll=-4.0363 val_nll=-4.3100
+  epoch 120 train_nll=-4.0402 val_nll=-4.3070
+  epoch 121 train_nll=-4.0338 val_nll=-4.3114
+  epoch 122 train_nll=-4.0460 val_nll=-4.3079
+  epoch 123 train_nll=-4.0423 val_nll=-4.3077
+  epoch 124 train_nll=-4.0387 val_nll=-4.3104
+  epoch 125 train_nll=-4.0375 val_nll=-4.3101
+  epoch 126 train_nll=-4.0462 val_nll=-4.3114
+  epoch 127 train_nll=-4.0352 val_nll=-4.3091
+  epoch 128 train_nll=-4.0410 val_nll=-4.3112
+  epoch 129 train_nll=-4.0386 val_nll=-4.3105
+  epoch 130 train_nll=-4.0364 val_nll=-4.3099
+  epoch 131 train_nll=-4.0377 val_nll=-4.3125
+  epoch 132 train_nll=-4.0457 val_nll=-4.3104
+  epoch 133 train_nll=-4.0345 val_nll=-4.3113
+  epoch 134 train_nll=-4.0349 val_nll=-4.3097
+  epoch 135 train_nll=-4.0406 val_nll=-4.3126
+  epoch 136 train_nll=-4.0469 val_nll=-4.3098
+  epoch 137 train_nll=-4.0380 val_nll=-4.3132
+  epoch 138 train_nll=-4.0430 val_nll=-4.3122
+  epoch 139 train_nll=-4.0487 val_nll=-4.3131
+  epoch 140 train_nll=-4.0342 val_nll=-4.3113
+  epoch 141 train_nll=-4.0401 val_nll=-4.3131
+  epoch 142 train_nll=-4.0434 val_nll=-4.3089
+  epoch 143 train_nll=-4.0472 val_nll=-4.3141
+  epoch 144 train_nll=-4.0440 val_nll=-4.3118
+  epoch 145 train_nll=-4.0369 val_nll=-4.3128
+  epoch 146 train_nll=-4.0371 val_nll=-4.3135
+  epoch 147 train_nll=-4.0377 val_nll=-4.3146
+  epoch 148 train_nll=-4.0396 val_nll=-4.3140
+  epoch 149 train_nll=-4.0335 val_nll=-4.3156
+  epoch 150 train_nll=-4.0430 val_nll=-4.3140
+  epoch 151 train_nll=-4.0489 val_nll=-4.3132
+  epoch 152 train_nll=-4.0477 val_nll=-4.3151
+  epoch 153 train_nll=-4.0432 val_nll=-4.3164
+  epoch 154 train_nll=-4.0391 val_nll=-4.3147
+  epoch 155 train_nll=-4.0372 val_nll=-4.3159
+  epoch 156 train_nll=-4.0380 val_nll=-4.3145
+  epoch 157 train_nll=-4.0474 val_nll=-4.3139
+  epoch 158 train_nll=-4.0409 val_nll=-4.3153
+  epoch 159 train_nll=-4.0422 val_nll=-4.3159
+  epoch 160 train_nll=-4.0428 val_nll=-4.3151
+  epoch 161 train_nll=-4.0306 val_nll=-4.3161
+  epoch 162 train_nll=-4.0384 val_nll=-4.3165
+  epoch 163 train_nll=-4.0455 val_nll=-4.3149
+  epoch 164 train_nll=-4.0535 val_nll=-4.3165
+  epoch 165 train_nll=-4.0431 val_nll=-4.3149
+  epoch 166 train_nll=-4.0465 val_nll=-4.3166
+  epoch 167 train_nll=-4.0435 val_nll=-4.3171
+  epoch 168 train_nll=-4.0479 val_nll=-4.3170
+  epoch 169 train_nll=-4.0534 val_nll=-4.3168
+  epoch 170 train_nll=-4.0458 val_nll=-4.3169
+  epoch 171 train_nll=-4.0381 val_nll=-4.3188
+  epoch 172 train_nll=-4.0440 val_nll=-4.3171
+  epoch 173 train_nll=-4.0441 val_nll=-4.3183
+  epoch 174 train_nll=-4.0411 val_nll=-4.3180
+  epoch 175 train_nll=-4.0386 val_nll=-4.3163
+  epoch 176 train_nll=-4.0364 val_nll=-4.3177
+  epoch 177 train_nll=-4.0474 val_nll=-4.3175
+  epoch 178 train_nll=-4.0541 val_nll=-4.3179
+  epoch 179 train_nll=-4.0560 val_nll=-4.3164
+  epoch 180 train_nll=-4.0367 val_nll=-4.3171
+  epoch 181 train_nll=-4.0535 val_nll=-4.3175
+  epoch 182 train_nll=-4.0510 val_nll=-4.3178
+  epoch 183 train_nll=-4.0508 val_nll=-4.3180
+  epoch 184 train_nll=-4.0431 val_nll=-4.3182
+  epoch 185 train_nll=-4.0426 val_nll=-4.3177
+  epoch 186 train_nll=-4.0548 val_nll=-4.3178
+[traffic_w3] deepar_student_t_s0 rho50=0.1670 rho90=0.1140 crps=0.1343 picp80=0.780 picp90=0.867 train=149s
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\torch\nn\modules\transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  epoch   0 train=0.0408 val_crps=0.0599
+  epoch   1 train=0.0298 val_crps=0.0545
+  epoch   2 train=0.0284 val_crps=0.0531
+  epoch   3 train=0.0277 val_crps=0.0522
+  epoch   4 train=0.0272 val_crps=0.0524
+  epoch   5 train=0.0269 val_crps=0.0515
+  epoch   6 train=0.0266 val_crps=0.0509
+  epoch   7 train=0.0265 val_crps=0.0510
+  epoch   8 train=0.0264 val_crps=0.0507
+  epoch   9 train=0.0264 val_crps=0.0510
+  epoch  10 train=0.0264 val_crps=0.0523
+  epoch  11 train=0.0262 val_crps=0.0515
+  epoch  12 train=0.0263 val_crps=0.0495
+  epoch  13 train=0.0260 val_crps=0.0509
+  epoch  14 train=0.0264 val_crps=0.0505
+  epoch  15 train=0.0258 val_crps=0.0491
+  epoch  16 train=0.0260 val_crps=0.0497
+  epoch  17 train=0.0258 val_crps=0.0498
+  epoch  18 train=0.0258 val_crps=0.0500
+  epoch  19 train=0.0255 val_crps=0.0507
+  epoch  20 train=0.0250 val_crps=0.0487
+  epoch  21 train=0.0247 val_crps=0.0487
+  epoch  22 train=0.0247 val_crps=0.0482
+  epoch  23 train=0.0248 val_crps=0.0486
+  epoch  24 train=0.0250 val_crps=0.0492
+  epoch  25 train=0.0248 val_crps=0.0485
+  epoch  26 train=0.0249 val_crps=0.0483
+  epoch  27 train=0.0246 val_crps=0.0481
+  epoch  28 train=0.0240 val_crps=0.0479
+  epoch  29 train=0.0242 val_crps=0.0481
+  epoch  30 train=0.0241 val_crps=0.0473
+  epoch  31 train=0.0241 val_crps=0.0483
+  epoch  32 train=0.0240 val_crps=0.0482
+  epoch  33 train=0.0239 val_crps=0.0482
+  epoch  34 train=0.0240 val_crps=0.0481
+  epoch  35 train=0.0238 val_crps=0.0473
+  epoch  36 train=0.0239 val_crps=0.0480
+  epoch  37 train=0.0239 val_crps=0.0479
+  epoch  38 train=0.0238 val_crps=0.0477
+  epoch  39 train=0.0235 val_crps=0.0473
+  epoch  40 train=0.0235 val_crps=0.0473
+  epoch  41 train=0.0234 val_crps=0.0471
+  epoch  42 train=0.0234 val_crps=0.0473
+  epoch  43 train=0.0236 val_crps=0.0473
+  epoch  44 train=0.0235 val_crps=0.0473
+  epoch  45 train=0.0236 val_crps=0.0471
+  epoch  46 train=0.0235 val_crps=0.0474
+  epoch  47 train=0.0234 val_crps=0.0472
+  epoch  48 train=0.0233 val_crps=0.0472
+  epoch  49 train=0.0236 val_crps=0.0473
+  epoch  50 train=0.0237 val_crps=0.0475
+  epoch  51 train=0.0234 val_crps=0.0474
+  epoch  52 train=0.0234 val_crps=0.0472
+  epoch  53 train=0.0235 val_crps=0.0473
+  epoch  54 train=0.0233 val_crps=0.0472
+  epoch  55 train=0.0233 val_crps=0.0472
+  epoch  56 train=0.0240 val_crps=0.0472
+[electricity_w1] patchtst s0 rho50=0.0611 rho90=0.0364 crps=0.0473 picp80=0.792 picp90=0.892 (72s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/170 [00:00<?, ?it/s]Loading weights:  28%|##8       | 48/170 [00:00<00:00, 462.42it/s]Loading weights:  56%|#####5    | 95/170 [00:00<00:00, 386.19it/s]Loading weights:  79%|#######9  | 135/170 [00:00<00:00, 362.94it/s]Loading weights: 100%|##########| 170/170 [00:00<00:00, 386.39it/s]
+[electricity_w1] chronos2 calib done (14s)
+[electricity_w1] chronos2 test done (21s)
+[electricity_w1] chronos2 s0 rho50=0.0549 rho90=0.0322 crps=0.0425 picp80=0.782 picp90=0.890 (21s)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\torch\nn\modules\transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  epoch   0 train=0.0406 val_crps=0.0595
+  epoch   1 train=0.0299 val_crps=0.0560
+  epoch   2 train=0.0286 val_crps=0.0560
+  epoch   3 train=0.0275 val_crps=0.0536
+  epoch   4 train=0.0272 val_crps=0.0561
+  epoch   5 train=0.0269 val_crps=0.0541
+  epoch   6 train=0.0265 val_crps=0.0546
+  epoch   7 train=0.0265 val_crps=0.0526
+  epoch   8 train=0.0262 val_crps=0.0536
+  epoch   9 train=0.0264 val_crps=0.0536
+  epoch  10 train=0.0265 val_crps=0.0530
+  epoch  11 train=0.0262 val_crps=0.0549
+  epoch  12 train=0.0254 val_crps=0.0523
+  epoch  13 train=0.0252 val_crps=0.0515
+  epoch  14 train=0.0253 val_crps=0.0518
+  epoch  15 train=0.0253 val_crps=0.0532
+  epoch  16 train=0.0250 val_crps=0.0514
+  epoch  17 train=0.0251 val_crps=0.0519
+  epoch  18 train=0.0249 val_crps=0.0522
+  epoch  19 train=0.0251 val_crps=0.0531
+  epoch  20 train=0.0250 val_crps=0.0527
+  epoch  21 train=0.0245 val_crps=0.0514
+  epoch  22 train=0.0245 val_crps=0.0529
+  epoch  23 train=0.0245 val_crps=0.0514
+  epoch  24 train=0.0244 val_crps=0.0514
+  epoch  25 train=0.0245 val_crps=0.0516
+  epoch  26 train=0.0244 val_crps=0.0517
+  epoch  27 train=0.0243 val_crps=0.0510
+  epoch  28 train=0.0242 val_crps=0.0522
+  epoch  29 train=0.0244 val_crps=0.0512
+  epoch  30 train=0.0242 val_crps=0.0518
+  epoch  31 train=0.0240 val_crps=0.0516
+  epoch  32 train=0.0240 val_crps=0.0512
+  epoch  33 train=0.0239 val_crps=0.0511
+  epoch  34 train=0.0238 val_crps=0.0507
+  epoch  35 train=0.0240 val_crps=0.0509
+  epoch  36 train=0.0237 val_crps=0.0503
+  epoch  37 train=0.0240 val_crps=0.0503
+  epoch  38 train=0.0238 val_crps=0.0509
+  epoch  39 train=0.0238 val_crps=0.0512
+  epoch  40 train=0.0237 val_crps=0.0508
+  epoch  41 train=0.0235 val_crps=0.0505
+  epoch  42 train=0.0237 val_crps=0.0504
+  epoch  43 train=0.0237 val_crps=0.0504
+  epoch  44 train=0.0237 val_crps=0.0509
+  epoch  45 train=0.0235 val_crps=0.0506
+  epoch  46 train=0.0235 val_crps=0.0505
+  epoch  47 train=0.0235 val_crps=0.0506
+  epoch  48 train=0.0235 val_crps=0.0506
+  epoch  49 train=0.0234 val_crps=0.0505
+  epoch  50 train=0.0234 val_crps=0.0502
+  epoch  51 train=0.0232 val_crps=0.0503
+  epoch  52 train=0.0236 val_crps=0.0501
+  epoch  53 train=0.0235 val_crps=0.0504
+  epoch  54 train=0.0234 val_crps=0.0504
+  epoch  55 train=0.0233 val_crps=0.0502
+  epoch  56 train=0.0236 val_crps=0.0502
+  epoch  57 train=0.0233 val_crps=0.0502
+  epoch  58 train=0.0234 val_crps=0.0504
+  epoch  59 train=0.0232 val_crps=0.0503
+  epoch  60 train=0.0231 val_crps=0.0503
+  epoch  61 train=0.0234 val_crps=0.0503
+  epoch  62 train=0.0233 val_crps=0.0502
+  epoch  63 train=0.0234 val_crps=0.0503
+  epoch  64 train=0.0233 val_crps=0.0503
+  epoch  65 train=0.0234 val_crps=0.0503
+  epoch  66 train=0.0234 val_crps=0.0502
+  epoch  67 train=0.0234 val_crps=0.0503
+[electricity_w2] patchtst s0 rho50=0.0590 rho90=0.0323 crps=0.0458 picp80=0.789 picp90=0.888 (90s)
+Loading weights:   0%|          | 0/170 [00:00<?, ?it/s]Loading weights:  24%|##4       | 41/170 [00:00<00:00, 393.96it/s]Loading weights:  52%|#####2    | 89/170 [00:00<00:00, 422.27it/s]Loading weights:  84%|########4 | 143/170 [00:00<00:00, 463.06it/s]Loading weights: 100%|##########| 170/170 [00:00<00:00, 471.07it/s]
+[electricity_w2] chronos2 calib done (14s)
+[electricity_w2] chronos2 test done (21s)
+[electricity_w2] chronos2 s0 rho50=0.0493 rho90=0.0248 crps=0.0375 picp80=0.797 picp90=0.899 (21s)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\torch\nn\modules\transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  epoch   0 train=0.0399 val_crps=0.0581
+  epoch   1 train=0.0300 val_crps=0.0533
+  epoch   2 train=0.0285 val_crps=0.0538
+  epoch   3 train=0.0274 val_crps=0.0526
+  epoch   4 train=0.0273 val_crps=0.0535
+  epoch   5 train=0.0266 val_crps=0.0520
+  epoch   6 train=0.0264 val_crps=0.0525
+  epoch   7 train=0.0263 val_crps=0.0528
+  epoch   8 train=0.0263 val_crps=0.0535
+  epoch   9 train=0.0263 val_crps=0.0522
+  epoch  10 train=0.0260 val_crps=0.0513
+  epoch  11 train=0.0256 val_crps=0.0519
+  epoch  12 train=0.0254 val_crps=0.0505
+  epoch  13 train=0.0253 val_crps=0.0511
+  epoch  14 train=0.0253 val_crps=0.0502
+  epoch  15 train=0.0251 val_crps=0.0520
+  epoch  16 train=0.0250 val_crps=0.0516
+  epoch  17 train=0.0251 val_crps=0.0514
+  epoch  18 train=0.0251 val_crps=0.0509
+  epoch  19 train=0.0246 val_crps=0.0514
+  epoch  20 train=0.0246 val_crps=0.0500
+  epoch  21 train=0.0242 val_crps=0.0506
+  epoch  22 train=0.0243 val_crps=0.0501
+  epoch  23 train=0.0242 val_crps=0.0496
+  epoch  24 train=0.0244 val_crps=0.0505
+  epoch  25 train=0.0243 val_crps=0.0507
+  epoch  26 train=0.0241 val_crps=0.0499
+  epoch  27 train=0.0245 val_crps=0.0514
+  epoch  28 train=0.0243 val_crps=0.0509
+  epoch  29 train=0.0240 val_crps=0.0506
+  epoch  30 train=0.0239 val_crps=0.0503
+  epoch  31 train=0.0241 val_crps=0.0498
+  epoch  32 train=0.0239 val_crps=0.0493
+  epoch  33 train=0.0237 val_crps=0.0495
+  epoch  34 train=0.0237 val_crps=0.0496
+  epoch  35 train=0.0236 val_crps=0.0494
+  epoch  36 train=0.0235 val_crps=0.0497
+  epoch  37 train=0.0237 val_crps=0.0492
+  epoch  38 train=0.0237 val_crps=0.0499
+  epoch  39 train=0.0236 val_crps=0.0495
+  epoch  40 train=0.0236 val_crps=0.0497
+  epoch  41 train=0.0234 val_crps=0.0495
+  epoch  42 train=0.0236 val_crps=0.0494
+  epoch  43 train=0.0235 val_crps=0.0501
+  epoch  44 train=0.0236 val_crps=0.0493
+  epoch  45 train=0.0235 val_crps=0.0492
+  epoch  46 train=0.0236 val_crps=0.0493
+  epoch  47 train=0.0237 val_crps=0.0492
+  epoch  48 train=0.0236 val_crps=0.0494
+  epoch  49 train=0.0237 val_crps=0.0494
+  epoch  50 train=0.0233 val_crps=0.0494
+  epoch  51 train=0.0237 val_crps=0.0496
+  epoch  52 train=0.0234 val_crps=0.0493
+  epoch  53 train=0.0235 val_crps=0.0496
+  epoch  54 train=0.0233 val_crps=0.0494
+  epoch  55 train=0.0236 val_crps=0.0494
+  epoch  56 train=0.0237 val_crps=0.0495
+  epoch  57 train=0.0235 val_crps=0.0494
+  epoch  58 train=0.0235 val_crps=0.0494
+  epoch  59 train=0.0236 val_crps=0.0494
+  epoch  60 train=0.0236 val_crps=0.0494
+[electricity_w3] patchtst s0 rho50=0.0714 rho90=0.0331 crps=0.0540 picp80=0.753 picp90=0.864 (66s)
+Loading weights:   0%|          | 0/170 [00:00<?, ?it/s]Loading weights:  22%|##2       | 38/170 [00:00<00:00, 373.00it/s]Loading weights:  45%|####4     | 76/170 [00:00<00:00, 303.07it/s]Loading weights:  64%|######4   | 109/170 [00:00<00:00, 306.74it/s]Loading weights:  88%|########7 | 149/170 [00:00<00:00, 338.07it/s]Loading weights: 100%|##########| 170/170 [00:00<00:00, 335.38it/s]
+[electricity_w3] chronos2 calib done (8s)
+[electricity_w3] chronos2 test done (11s)
+[electricity_w3] chronos2 s0 rho50=0.0675 rho90=0.0310 crps=0.0501 picp80=0.731 picp90=0.854 (11s)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\torch\nn\modules\transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  epoch   0 train=0.1081 val_crps=0.1908
+  epoch   1 train=0.0849 val_crps=0.1740
+  epoch   2 train=0.0805 val_crps=0.1677
+  epoch   3 train=0.0765 val_crps=0.1590
+  epoch   4 train=0.0754 val_crps=0.1559
+  epoch   5 train=0.0732 val_crps=0.1567
+  epoch   6 train=0.0732 val_crps=0.1507
+  epoch   7 train=0.0713 val_crps=0.1509
+  epoch   8 train=0.0714 val_crps=0.1486
+  epoch   9 train=0.0710 val_crps=0.1469
+  epoch  10 train=0.0695 val_crps=0.1472
+  epoch  11 train=0.0700 val_crps=0.1434
+  epoch  12 train=0.0689 val_crps=0.1447
+  epoch  13 train=0.0679 val_crps=0.1462
+  epoch  14 train=0.0690 val_crps=0.1451
+  epoch  15 train=0.0683 val_crps=0.1426
+  epoch  16 train=0.0676 val_crps=0.1418
+  epoch  17 train=0.0681 val_crps=0.1441
+  epoch  18 train=0.0679 val_crps=0.1432
+  epoch  19 train=0.0674 val_crps=0.1399
+  epoch  20 train=0.0669 val_crps=0.1407
+  epoch  21 train=0.0670 val_crps=0.1406
+  epoch  22 train=0.0664 val_crps=0.1404
+  epoch  23 train=0.0665 val_crps=0.1419
+  epoch  24 train=0.0648 val_crps=0.1352
+  epoch  25 train=0.0651 val_crps=0.1338
+  epoch  26 train=0.0647 val_crps=0.1368
+  epoch  27 train=0.0646 val_crps=0.1350
+  epoch  28 train=0.0645 val_crps=0.1349
+  epoch  29 train=0.0636 val_crps=0.1366
+  epoch  30 train=0.0639 val_crps=0.1331
+  epoch  31 train=0.0630 val_crps=0.1320
+  epoch  32 train=0.0633 val_crps=0.1318
+  epoch  33 train=0.0625 val_crps=0.1319
+  epoch  34 train=0.0622 val_crps=0.1342
+  epoch  35 train=0.0637 val_crps=0.1309
+  epoch  36 train=0.0627 val_crps=0.1309
+  epoch  37 train=0.0626 val_crps=0.1308
+  epoch  38 train=0.0626 val_crps=0.1316
+  epoch  39 train=0.0625 val_crps=0.1331
+  epoch  40 train=0.0628 val_crps=0.1302
+  epoch  41 train=0.0622 val_crps=0.1303
+  epoch  42 train=0.0633 val_crps=0.1304
+  epoch  43 train=0.0621 val_crps=0.1306
+  epoch  44 train=0.0610 val_crps=0.1303
+  epoch  45 train=0.0621 val_crps=0.1293
+  epoch  46 train=0.0605 val_crps=0.1300
+  epoch  47 train=0.0619 val_crps=0.1294
+  epoch  48 train=0.0604 val_crps=0.1292
+  epoch  49 train=0.0618 val_crps=0.1286
+  epoch  50 train=0.0612 val_crps=0.1285
+  epoch  51 train=0.0616 val_crps=0.1291
+  epoch  52 train=0.0615 val_crps=0.1291
+  epoch  53 train=0.0619 val_crps=0.1291
+  epoch  54 train=0.0615 val_crps=0.1287
+  epoch  55 train=0.0608 val_crps=0.1285
+  epoch  56 train=0.0603 val_crps=0.1302
+  epoch  57 train=0.0609 val_crps=0.1288
+  epoch  58 train=0.0614 val_crps=0.1284
+  epoch  59 train=0.0612 val_crps=0.1281
+  epoch  60 train=0.0611 val_crps=0.1279
+  epoch  61 train=0.0602 val_crps=0.1279
+  epoch  62 train=0.0608 val_crps=0.1288
+  epoch  63 train=0.0621 val_crps=0.1286
+  epoch  64 train=0.0623 val_crps=0.1277
+  epoch  65 train=0.0608 val_crps=0.1279
+  epoch  66 train=0.0606 val_crps=0.1279
+  epoch  67 train=0.0608 val_crps=0.1277
+  epoch  68 train=0.0609 val_crps=0.1283
+  epoch  69 train=0.0610 val_crps=0.1275
+  epoch  70 train=0.0612 val_crps=0.1277
+  epoch  71 train=0.0609 val_crps=0.1280
+  epoch  72 train=0.0607 val_crps=0.1274
+  epoch  73 train=0.0603 val_crps=0.1274
+  epoch  74 train=0.0621 val_crps=0.1274
+  epoch  75 train=0.0604 val_crps=0.1272
+  epoch  76 train=0.0601 val_crps=0.1276
+  epoch  77 train=0.0608 val_crps=0.1275
+  epoch  78 train=0.0613 val_crps=0.1279
+  epoch  79 train=0.0602 val_crps=0.1278
+  epoch  80 train=0.0610 val_crps=0.1276
+  epoch  81 train=0.0604 val_crps=0.1270
+  epoch  82 train=0.0606 val_crps=0.1273
+  epoch  83 train=0.0603 val_crps=0.1272
+  epoch  84 train=0.0589 val_crps=0.1272
+  epoch  85 train=0.0595 val_crps=0.1269
+  epoch  86 train=0.0595 val_crps=0.1266
+  epoch  87 train=0.0600 val_crps=0.1275
+  epoch  88 train=0.0615 val_crps=0.1269
+  epoch  89 train=0.0617 val_crps=0.1271
+  epoch  90 train=0.0605 val_crps=0.1270
+  epoch  91 train=0.0608 val_crps=0.1270
+  epoch  92 train=0.0600 val_crps=0.1266
+  epoch  93 train=0.0591 val_crps=0.1272
+  epoch  94 train=0.0611 val_crps=0.1273
+  epoch  95 train=0.0595 val_crps=0.1268
+  epoch  96 train=0.0594 val_crps=0.1268
+  epoch  97 train=0.0603 val_crps=0.1270
+  epoch  98 train=0.0602 val_crps=0.1269
+  epoch  99 train=0.0606 val_crps=0.1270
+  epoch 100 train=0.0597 val_crps=0.1267
+  epoch 101 train=0.0600 val_crps=0.1267
+  epoch 102 train=0.0607 val_crps=0.1268
+  epoch 103 train=0.0601 val_crps=0.1267
+  epoch 104 train=0.0598 val_crps=0.1268
+  epoch 105 train=0.0612 val_crps=0.1269
+  epoch 106 train=0.0608 val_crps=0.1268
+  epoch 107 train=0.0595 val_crps=0.1268
+[traffic_w1] patchtst s0 rho50=0.1106 rho90=0.0854 crps=0.0896 picp80=0.856 picp90=0.938 (104s)
+Loading weights:   0%|          | 0/170 [00:00<?, ?it/s]Loading weights:  28%|##8       | 48/170 [00:00<00:00, 458.23it/s]Loading weights:  59%|#####8    | 100/170 [00:00<00:00, 493.18it/s]Loading weights:  98%|#########7| 166/170 [00:00<00:00, 555.35it/s]Loading weights: 100%|##########| 170/170 [00:00<00:00, 547.97it/s]
+[traffic_w1] chronos2 calib done (20s)
+[traffic_w1] chronos2 test done (30s)
+[traffic_w1] chronos2 s0 rho50=0.1015 rho90=0.0766 crps=0.0813 picp80=0.801 picp90=0.915 (30s)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\torch\nn\modules\transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  epoch   0 train=0.1084 val_crps=0.1558
+  epoch   1 train=0.0863 val_crps=0.1479
+  epoch   2 train=0.0803 val_crps=0.1444
+  epoch   3 train=0.0777 val_crps=0.1460
+  epoch   4 train=0.0747 val_crps=0.1430
+  epoch   5 train=0.0735 val_crps=0.1391
+  epoch   6 train=0.0729 val_crps=0.1426
+  epoch   7 train=0.0722 val_crps=0.1406
+  epoch   8 train=0.0707 val_crps=0.1371
+  epoch   9 train=0.0717 val_crps=0.1385
+  epoch  10 train=0.0700 val_crps=0.1409
+  epoch  11 train=0.0703 val_crps=0.1390
+  epoch  12 train=0.0686 val_crps=0.1362
+  epoch  13 train=0.0684 val_crps=0.1370
+  epoch  14 train=0.0683 val_crps=0.1380
+  epoch  15 train=0.0683 val_crps=0.1363
+  epoch  16 train=0.0676 val_crps=0.1352
+  epoch  17 train=0.0687 val_crps=0.1377
+  epoch  18 train=0.0678 val_crps=0.1372
+  epoch  19 train=0.0695 val_crps=0.1353
+  epoch  20 train=0.0670 val_crps=0.1374
+  epoch  21 train=0.0659 val_crps=0.1328
+  epoch  22 train=0.0655 val_crps=0.1317
+  epoch  23 train=0.0656 val_crps=0.1311
+  epoch  24 train=0.0647 val_crps=0.1318
+  epoch  25 train=0.0654 val_crps=0.1333
+  epoch  26 train=0.0650 val_crps=0.1324
+  epoch  27 train=0.0639 val_crps=0.1309
+  epoch  28 train=0.0641 val_crps=0.1328
+  epoch  29 train=0.0636 val_crps=0.1327
+  epoch  30 train=0.0647 val_crps=0.1324
+  epoch  31 train=0.0648 val_crps=0.1311
+  epoch  32 train=0.0639 val_crps=0.1310
+  epoch  33 train=0.0630 val_crps=0.1306
+  epoch  34 train=0.0636 val_crps=0.1310
+  epoch  35 train=0.0636 val_crps=0.1295
+  epoch  36 train=0.0632 val_crps=0.1299
+  epoch  37 train=0.0628 val_crps=0.1296
+  epoch  38 train=0.0627 val_crps=0.1301
+  epoch  39 train=0.0638 val_crps=0.1299
+  epoch  40 train=0.0641 val_crps=0.1288
+  epoch  41 train=0.0620 val_crps=0.1290
+  epoch  42 train=0.0624 val_crps=0.1284
+  epoch  43 train=0.0619 val_crps=0.1291
+  epoch  44 train=0.0625 val_crps=0.1293
+  epoch  45 train=0.0627 val_crps=0.1286
+  epoch  46 train=0.0611 val_crps=0.1295
+  epoch  47 train=0.0622 val_crps=0.1285
+  epoch  48 train=0.0621 val_crps=0.1283
+  epoch  49 train=0.0624 val_crps=0.1283
+  epoch  50 train=0.0614 val_crps=0.1281
+  epoch  51 train=0.0617 val_crps=0.1282
+  epoch  52 train=0.0618 val_crps=0.1282
+  epoch  53 train=0.0613 val_crps=0.1282
+  epoch  54 train=0.0620 val_crps=0.1283
+  epoch  55 train=0.0616 val_crps=0.1278
+  epoch  56 train=0.0620 val_crps=0.1281
+  epoch  57 train=0.0609 val_crps=0.1279
+  epoch  58 train=0.0612 val_crps=0.1277
+  epoch  59 train=0.0614 val_crps=0.1284
+  epoch  60 train=0.0611 val_crps=0.1282
+  epoch  61 train=0.0601 val_crps=0.1279
+  epoch  62 train=0.0624 val_crps=0.1279
+  epoch  63 train=0.0609 val_crps=0.1278
+  epoch  64 train=0.0623 val_crps=0.1277
+  epoch  65 train=0.0616 val_crps=0.1278
+  epoch  66 train=0.0617 val_crps=0.1278
+  epoch  67 train=0.0628 val_crps=0.1275
+  epoch  68 train=0.0605 val_crps=0.1276
+  epoch  69 train=0.0612 val_crps=0.1276
+  epoch  70 train=0.0611 val_crps=0.1274
+  epoch  71 train=0.0609 val_crps=0.1277
+  epoch  72 train=0.0612 val_crps=0.1279
+  epoch  73 train=0.0620 val_crps=0.1276
+  epoch  74 train=0.0610 val_crps=0.1277
+  epoch  75 train=0.0604 val_crps=0.1278
+  epoch  76 train=0.0612 val_crps=0.1277
+  epoch  77 train=0.0610 val_crps=0.1278
+  epoch  78 train=0.0612 val_crps=0.1279
+  epoch  79 train=0.0612 val_crps=0.1278
+  epoch  80 train=0.0603 val_crps=0.1277
+  epoch  81 train=0.0608 val_crps=0.1277
+  epoch  82 train=0.0614 val_crps=0.1277
+  epoch  83 train=0.0611 val_crps=0.1277
+  epoch  84 train=0.0613 val_crps=0.1277
+  epoch  85 train=0.0620 val_crps=0.1277
+[traffic_w2] patchtst s0 rho50=0.1115 rho90=0.0863 crps=0.0906 picp80=0.864 picp90=0.944 (81s)
+Loading weights:   0%|          | 0/170 [00:00<?, ?it/s]Loading weights:  35%|###4      | 59/170 [00:00<00:00, 513.81it/s]Loading weights:  71%|#######1  | 121/170 [00:00<00:00, 531.59it/s]Loading weights: 100%|##########| 170/170 [00:00<00:00, 577.81it/s]
+[traffic_w2] chronos2 calib done (20s)
+[traffic_w2] chronos2 test done (30s)
+[traffic_w2] chronos2 s0 rho50=0.1090 rho90=0.0835 crps=0.0878 picp80=0.780 picp90=0.901 (30s)
+D:\Khanh\1.2026\A.ML\.venv\Lib\site-packages\torch\nn\modules\transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  epoch   0 train=0.1106 val_crps=0.1289
+  epoch   1 train=0.0868 val_crps=0.1175
+  epoch   2 train=0.0812 val_crps=0.1104
+  epoch   3 train=0.0779 val_crps=0.1099
+  epoch   4 train=0.0768 val_crps=0.1071
+  epoch   5 train=0.0741 val_crps=0.1069
+  epoch   6 train=0.0728 val_crps=0.1051
+  epoch   7 train=0.0735 val_crps=0.1022
+  epoch   8 train=0.0724 val_crps=0.1023
+  epoch   9 train=0.0721 val_crps=0.1012
+  epoch  10 train=0.0704 val_crps=0.1021
+  epoch  11 train=0.0701 val_crps=0.1020
+  epoch  12 train=0.0700 val_crps=0.1002
+  epoch  13 train=0.0696 val_crps=0.0996
+  epoch  14 train=0.0695 val_crps=0.0986
+  epoch  15 train=0.0693 val_crps=0.0996
+  epoch  16 train=0.0686 val_crps=0.0992
+  epoch  17 train=0.0687 val_crps=0.0997
+  epoch  18 train=0.0684 val_crps=0.0996
+  epoch  19 train=0.0673 val_crps=0.0943
+  epoch  20 train=0.0667 val_crps=0.0964
+  epoch  21 train=0.0662 val_crps=0.0956
+  epoch  22 train=0.0669 val_crps=0.0948
+  epoch  23 train=0.0663 val_crps=0.0953
+  epoch  24 train=0.0649 val_crps=0.0921
+  epoch  25 train=0.0649 val_crps=0.0918
+  epoch  26 train=0.0644 val_crps=0.0923
+  epoch  27 train=0.0656 val_crps=0.0930
+  epoch  28 train=0.0636 val_crps=0.0920
+  epoch  29 train=0.0638 val_crps=0.0913
+  epoch  30 train=0.0647 val_crps=0.0926
+  epoch  31 train=0.0644 val_crps=0.0930
+  epoch  32 train=0.0643 val_crps=0.0925
+  epoch  33 train=0.0646 val_crps=0.0917
+  epoch  34 train=0.0645 val_crps=0.0906
+  epoch  35 train=0.0635 val_crps=0.0900
+  epoch  36 train=0.0641 val_crps=0.0908
+  epoch  37 train=0.0641 val_crps=0.0906
+  epoch  38 train=0.0635 val_crps=0.0915
+  epoch  39 train=0.0642 val_crps=0.0901
+  epoch  40 train=0.0630 val_crps=0.0901
+  epoch  41 train=0.0627 val_crps=0.0898
+  epoch  42 train=0.0640 val_crps=0.0897
+  epoch  43 train=0.0633 val_crps=0.0898
+  epoch  44 train=0.0628 val_crps=0.0901
+  epoch  45 train=0.0629 val_crps=0.0897
+  epoch  46 train=0.0631 val_crps=0.0902
+  epoch  47 train=0.0629 val_crps=0.0904
+  epoch  48 train=0.0625 val_crps=0.0894
+  epoch  49 train=0.0632 val_crps=0.0897
+  epoch  50 train=0.0620 val_crps=0.0893
+  epoch  51 train=0.0628 val_crps=0.0891
+  epoch  52 train=0.0626 val_crps=0.0895
+  epoch  53 train=0.0628 val_crps=0.0895
+  epoch  54 train=0.0634 val_crps=0.0895
+  epoch  55 train=0.0634 val_crps=0.0889
+  epoch  56 train=0.0636 val_crps=0.0892
+  epoch  57 train=0.0629 val_crps=0.0895
+  epoch  58 train=0.0630 val_crps=0.0893
+  epoch  59 train=0.0624 val_crps=0.0892
+  epoch  60 train=0.0621 val_crps=0.0887
+  epoch  61 train=0.0628 val_crps=0.0889
+  epoch  62 train=0.0620 val_crps=0.0887
+  epoch  63 train=0.0633 val_crps=0.0894
+  epoch  64 train=0.0621 val_crps=0.0889
+  epoch  65 train=0.0632 val_crps=0.0887
+  epoch  66 train=0.0630 val_crps=0.0888
+  epoch  67 train=0.0618 val_crps=0.0887
+  epoch  68 train=0.0618 val_crps=0.0888
+  epoch  69 train=0.0625 val_crps=0.0887
+  epoch  70 train=0.0627 val_crps=0.0887
+  epoch  71 train=0.0619 val_crps=0.0886
+  epoch  72 train=0.0622 val_crps=0.0886
+  epoch  73 train=0.0617 val_crps=0.0886
+  epoch  74 train=0.0621 val_crps=0.0887
+  epoch  75 train=0.0628 val_crps=0.0887
+  epoch  76 train=0.0617 val_crps=0.0887
+  epoch  77 train=0.0625 val_crps=0.0887
+  epoch  78 train=0.0630 val_crps=0.0887
+  epoch  79 train=0.0626 val_crps=0.0886
+  epoch  80 train=0.0621 val_crps=0.0886
+  epoch  81 train=0.0631 val_crps=0.0886
+  epoch  82 train=0.0630 val_crps=0.0886
+  epoch  83 train=0.0618 val_crps=0.0885
+  epoch  84 train=0.0635 val_crps=0.0884
+  epoch  85 train=0.0615 val_crps=0.0884
+  epoch  86 train=0.0627 val_crps=0.0884
+  epoch  87 train=0.0635 val_crps=0.0884
+  epoch  88 train=0.0630 val_crps=0.0886
+  epoch  89 train=0.0631 val_crps=0.0885
+  epoch  90 train=0.0623 val_crps=0.0886
+  epoch  91 train=0.0625 val_crps=0.0885
+  epoch  92 train=0.0622 val_crps=0.0886
+  epoch  93 train=0.0620 val_crps=0.0885
+  epoch  94 train=0.0618 val_crps=0.0884
+  epoch  95 train=0.0628 val_crps=0.0885
+  epoch  96 train=0.0638 val_crps=0.0885
+  epoch  97 train=0.0624 val_crps=0.0885
+  epoch  98 train=0.0627 val_crps=0.0885
+  epoch  99 train=0.0629 val_crps=0.0885
+[traffic_w3] patchtst s0 rho50=0.1342 rho90=0.0885 crps=0.1083 picp80=0.820 picp90=0.914 (95s)
+Loading weights:   0%|          | 0/170 [00:00<?, ?it/s]Loading weights:  33%|###2      | 56/170 [00:00<00:00, 500.76it/s]Loading weights:  66%|######6   | 113/170 [00:00<00:00, 531.29it/s]Loading weights: 100%|##########| 170/170 [00:00<00:00, 550.83it/s]
+[traffic_w3] chronos2 calib done (20s)
+[traffic_w3] chronos2 test done (30s)
+[traffic_w3] chronos2 s0 rho50=0.1695 rho90=0.1406 crps=0.1442 picp80=0.667 picp90=0.780 (30s)
