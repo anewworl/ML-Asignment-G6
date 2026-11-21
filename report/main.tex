@@ -605,8 +605,8 @@ Section~\ref{sec:conf} generalise beyond a single week.
 
 \begin{table}[!htb]
 \centering\small
-\caption{Rolling-origin evaluation: test CRPS (mean $\pm$ std over 4 weeks, seed 0), mean CRPS rank among
-the seven models within a week (1 = best), and the coverage of CQR at 90\% averaged over the weeks.}\label{tab:rolling}
+\caption[Rolling-origin evaluation over four test weeks]{Rolling-origin evaluation over four test weeks
+(seed 0): CRPS mean $\pm$ std, mean CRPS rank (1 = best) and CQR 90\% coverage.}\label{tab:rolling}
 \begin{tabular}{lcccccc}
 \toprule
 & \multicolumn{3}{c}{Electricity} & \multicolumn{3}{c}{Traffic}\\
@@ -627,7 +627,7 @@ PatchTST & 0.048 $\pm$ 0.004 & 2.5 & 0.895 & \textbf{0.094} $\pm$ 0.009 & 1.8 & 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=\textwidth]{rolling.png}
-\caption{Test CRPS of each model on the four test weeks (the paper's week is the last one).}\label{fig:rolling}
+\caption[Test CRPS per week]{Test CRPS per week (the paper's week is the last one).}\label{fig:rolling}
 \end{figure}
 
 \paragraph{Is the Traffic gap a matter of budget or data?} \textbf{Table~\ref{tab:robust}} re-trains DeepAR
@@ -737,8 +737,8 @@ already well calibrated per series, nothing changes.
 
 \begin{table}[!htb]
 \centering\small
-\caption{Global vs.\ per-series CQR (nominal 90\%, mean over seeds): marginal coverage / width, and
-share of series with coverage below 0.80.}\label{tab:mondrian}
+\caption[Global vs.\ per-series CQR]{Global vs.\ per-series CQR at 90\% (3-seed mean): coverage / width
+and share of series below 0.80 coverage.}\label{tab:mondrian}
 \begin{tabular}{llcccc}
 \toprule
 & & \multicolumn{2}{c}{global CQR} & \multicolumn{2}{c}{per-series CQR}\\
@@ -830,8 +830,8 @@ hides the under-covered series of Section~\ref{sec:extra}.
 
 \begin{table}[!htb]
 \centering\small
-\caption{Real shift, nominal 90\%, frozen models over six weeks (seed 0): coverage over the whole stream /
-on the holiday / on the other weekdays.}\label{tab:shiftreal}
+\caption[Real shift: holidays and frozen models]{Real shift, frozen models over six weeks (seed 0): 90\%
+coverage on the whole stream / the holiday / other weekdays.}\label{tab:shiftreal}
 \footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lcccc}
 \toprule
@@ -852,8 +852,8 @@ Window + ACI, $\gamma=0.1$ & 0.900 / 0.841 / 0.901 & 0.899 / 0.806 / 0.898 & \te
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=\textwidth]{shift_real.png}
-\caption{Daily coverage of the 90\% interval of the frozen DeepAR Student-$t$ over the six-week stream.
-The dotted line marks the holiday. Recurring dips on Traffic are Mondays.}\label{fig:shiftreal}
+\par\smallskip{\footnotesize Dotted line: the holiday. The recurring dips on Traffic are Mondays.\par}
+\caption{Daily 90\% coverage of the frozen DeepAR Student-$t$ (real shift).}\label{fig:shiftreal}
 \end{figure}
 
 \paragraph{Implications for energy planning.} A utility that calibrates its intervals once will
