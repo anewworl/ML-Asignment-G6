@@ -65,10 +65,12 @@ comparison. Report it as an upper reference, not as a winner.
    0.113).
 5. **Calibration shapes differ by likelihood** (`figures/extra_calibration.png`). DeepAR Gaussian shows
    an S-shape on both datasets (central quantiles too spread, so intervals are too wide). DeepAR
-   Student-t is under-dispersed on Electricity in the lower quantiles. LightGBM QR and seasonal naive
-   are closest to the diagonal (QCE 0.013 to 0.014), because they fit each quantile directly.
+   Student-t is under-dispersed on Electricity in the lower quantiles. Models that fit each quantile
+   directly are closest to the diagonal: PatchTST (QCE 0.010) and LightGBM QR (0.013) on Electricity,
+   seasonal naive (0.012) and LightGBM QR (0.014) on Traffic.
 6. **Marginal coverage hides per-series failures** (`figures/extra_series_coverage.png`). Every model
-   close to 90% marginal coverage on Electricity still has 6% to 32% of series below 80% coverage.
+   close to 90% marginal coverage on Electricity still has 6% to 13% of series below 80% coverage
+   (AutoETS, at 82% marginal coverage, has 32%).
    This is the gap between marginal and conditional coverage that conformal methods also do not close.
 7. **Conformal on the new models.** Split conformal and CQR bring all models to 88% to 91% coverage.
    CQR keeps the width close to the raw interval for well-calibrated models (Chronos-2, PatchTST,
