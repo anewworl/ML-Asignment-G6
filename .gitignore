@@ -5,3 +5,5 @@ data/raw/
 data/processed/
 results/forecasts/
 results/checkpoints/
+*.egg-info/
+.pytest_cache/
