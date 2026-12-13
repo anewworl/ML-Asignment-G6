@@ -17,7 +17,6 @@ coverage per week of the stream (does static calibration decay as the frozen mod
 Usage: python scripts/run_shift_real.py   (needs the _w3 DeepAR checkpoints of scripts/run_rolling.sh)
 Writes results/metrics/<ds>/shift_real.csv, shift_real_weekly.csv, figures/shift_real.png
 """
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -25,8 +24,6 @@ import pandas as pd
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
 from run_shift import ALPHA, CKPT, linear_model, forecasts  # noqa: E402
 from summarize import FIG, MUTED, PAL, plt  # noqa: E402
 from t6 import conformal as cp, data  # noqa: E402

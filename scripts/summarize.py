@@ -3,7 +3,6 @@
 Usage: python scripts/summarize.py
 """
 import json
-import sys
 from pathlib import Path
 
 import matplotlib
@@ -14,7 +13,6 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 from t6 import LEVELS, data  # noqa: E402
 from t6.experiment import FORECASTS, METRICS, load_forecasts, truth  # noqa: E402
 

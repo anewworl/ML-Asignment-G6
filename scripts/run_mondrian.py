@@ -16,14 +16,12 @@ Usage: python scripts/run_mondrian.py [--datasets electricity traffic]
 Writes results/metrics/<ds>/mondrian.csv and results/tables/mondrian.md
 """
 import argparse
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 from t6 import conformal as cp, data  # noqa: E402
 from t6.experiment import FORECASTS, METRICS, RESULTS, load_forecasts, truth  # noqa: E402
 
