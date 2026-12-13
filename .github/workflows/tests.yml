@@ -12,12 +12,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # The tests use synthetic data and only need NumPy, pandas and PyYAML,
+      # The tests use synthetic data and need only NumPy, pandas, PyYAML and Matplotlib,
       # so torch / LightGBM are not installed here (--no-deps).
       - name: Install
         run: |
           python -m pip install --upgrade pip
-          pip install numpy pandas PyYAML pytest
+          pip install numpy pandas PyYAML matplotlib pytest
           pip install --no-deps -e .
       - name: Run tests
         run: pytest -q
