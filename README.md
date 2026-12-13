@@ -49,6 +49,7 @@ pip install -r requirements-extra.txt   # only for scripts/run_extra_models.py (
 
 ```bash
 python src/t6/data.py                                         # download + describe the splits
+python scripts/explore_data.py                                # data figures (figures/eda_*.png), results/tables/eda.md
 python scripts/run_baselines.py --config configs/baselines.yaml
 python scripts/run_deepar.py --config configs/deepar_main.yaml
 python scripts/run_deepar.py --config configs/deepar_ablation.yaml
@@ -61,6 +62,20 @@ Hardware used: laptop with NVIDIA GeForce RTX 3050 Ti Laptop GPU (4 GB), Windows
 PyTorch 2.6 (CUDA 12.4). Training time and parameter counts are stored in every
 `results/metrics/<dataset>/<model>_s<seed>.json`.
 
+## Tests
+
+```bash
+pip install pytest
+pytest -q
+```
+
+The tests run on a small synthetic panel, so they need no download and no GPU. They check that the
+splits are chronological, contiguous and of the documented length; that no baseline feature or
+seasonal naive forecast uses values at or after the forecast origin; that the scale factor is computed
+on the training split only; and that the metrics match known answers (the pinball loss is minimised
+by the quantile, rho_0.5 = ND, CRPS matches the closed form for a Gaussian forecast). GitHub Actions
+runs them on every push (`.github/workflows/tests.yml`).
+
 ## Repository layout
 
 ```
@@ -70,7 +85,8 @@ src/t6/baselines.py seasonal naive, linear QR, LightGBM QR, tabular features
 src/t6/deepar.py    DeepAR in PyTorch (Gaussian / Student-t / negative binomial)
 src/t6/conformal.py split conformal, CQR, ACI, EnbPI-style sliding window
 src/t6/metrics.py   rho-risk, CRPS, PICP, width, ND, NRMSE
-scripts/            experiment entry points + summarize.py
+scripts/            experiment entry points, explore_data.py (EDA), summarize.py
+tests/              pytest suite on synthetic data (splits, leakage, metrics, EDA)
 results/metrics/    per-run JSON / CSV metrics (committed)
 results/tables/     Markdown tables used in the report
 figures/            report figures
