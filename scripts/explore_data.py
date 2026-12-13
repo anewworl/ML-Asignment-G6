@@ -61,21 +61,24 @@ def stats(ds):
 
 # --------------------------------------------------------------------------- figures
 def fig_splits(dss):
-    fig, ax = plt.subplots(figsize=(8, 0.9 + 0.7 * len(dss)))
-    for row, ds in enumerate(dss):
+    """One timeline per dataset (the two datasets are six years apart, so no shared time axis)."""
+    fig, axes = plt.subplots(len(dss), 1, figsize=(8, 1.0 + 1.1 * len(dss)), squeeze=False)
+    for ax, ds in zip(axes[:, 0], dss):
+        test_start = ds.splits["test"][0]
+        days = lambda i: (i - test_start) / 24                # days relative to the test start
         for k, (s, e) in ds.splits.items():
-            left = ds.index[s].to_pydatetime()
-            width = ds.index[e - 1].to_pydatetime() - left
-            ax.barh(row, width, left=left, color=SPLIT_COLOR[k], height=0.5,
-                    label=k if row == 0 else None)
-        last = ds.splits["train"][1]
-        ax.annotate(f"{ds.index[last].date()}", (ds.index[last].to_pydatetime(), row + 0.3),
-                    fontsize=8, color=MUTED, ha="right")
-    ax.set_yticks(range(len(dss)), [ds.name for ds in dss])
-    ax.legend(ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.35), frameon=False)
-    ax.set_title("Chronological splits (no shuffling); tune 7 d, calib 14 d, test 7 d", pad=28)
-    ax.grid(axis="y", visible=False)
-    fig.tight_layout()
+            ax.barh(0, days(e) - days(s), left=days(s), color=SPLIT_COLOR[k], height=0.6,
+                    label=f"{k} ({(e - s) // 24} d)" if ax is axes[0, 0] else None)
+        ax.text(days(0), 0.4, f"{ds.index[0].date()}", fontsize=8, color=MUTED, ha="left")
+        ax.text(0, 0.4, f"test from {ds.index[test_start].date()}", fontsize=8, color=MUTED,
+                ha="right")
+        ax.set_yticks([0], [ds.name])
+        ax.set_ylim(-0.45, 0.65)
+        ax.grid(axis="y", visible=False)
+    axes[-1, 0].set_xlabel("days relative to the start of the test week")
+    fig.suptitle("Chronological splits, no shuffling", x=0.02, ha="left", fontsize=10)
+    fig.legend(ncol=4, loc="upper right", fontsize=8, frameon=False)
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
     fig.savefig(FIG / "eda_splits.png", dpi=160)
     plt.close(fig)
 
@@ -136,13 +139,15 @@ def fig_acf(dss, acfs):
 
 
 def fig_observed(dss):
-    fig, ax = plt.subplots(figsize=(8, 2.8))
-    for ds, c in zip(dss, PAL):
+    fig, axes = plt.subplots(1, len(dss), figsize=(4 * len(dss), 2.8), squeeze=False)
+    for ax, ds, c in zip(axes[0], dss, PAL):
         obs = (~np.isnan(ds.values)).mean(1)
-        ax.plot(ds.index, obs, color=c, label=ds.name, lw=1.4)
-    ax.set_ylabel("share of series observed")
-    ax.set_ylim(0, 1.05)
-    ax.legend(frameon=False, loc="lower right")
+        ax.plot(ds.index, obs, color=c, lw=1.4)
+        ax.axvline(ds.index[ds.splits["train"][1]], color=MUTED, lw=0.8, ls="--")
+        ax.set_title(f"{ds.name}: {obs.min():.0%} observed at the start", fontsize=10)
+        ax.set_ylim(0, 1.05)
+        ax.tick_params(axis="x", labelrotation=30, labelsize=8)
+    axes[0, 0].set_ylabel("share of series observed")
     fig.tight_layout()
     fig.savefig(FIG / "eda_observed.png", dpi=160)
     plt.close(fig)
