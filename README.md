@@ -42,6 +42,7 @@ py -3.12 -m venv .venv
 pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
 pip install -r requirements.txt
 pip install -e .            # installs src/t6 as the package `t6` (editable), used by every script
+pip install -r requirements-extra.txt   # only for scripts/run_extra_models.py (AutoETS, Chronos-2)
 ```
 
 ## Reproduce everything
