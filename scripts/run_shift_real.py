@@ -63,7 +63,7 @@ def run(name):
     stamp = ds.index[hours.ravel()].to_numpy().reshape(hours.shape)
     date = pd.DatetimeIndex(stamp.ravel()).normalize().to_numpy().reshape(hours.shape)
     holiday = date == np.datetime64(HOLIDAY[name])
-    weekday = (pd.DatetimeIndex(stamp.ravel()).dayofweek.to_numpy().reshape(hours.shape) < 5) & ~holiday
+    weekday = (pd.DatetimeIndex(stamp.ravel()).day_of_week.to_numpy().reshape(hours.shape) < 5) & ~holiday
     week = (hours - hours[0, 0]) // (7 * 24)
     models = {"deepar_main": ("deepar", deepar(ds, fold, "main", "gaussian")),
               "deepar_student_t": ("deepar", deepar(ds, fold, "student_t", "student_t")),

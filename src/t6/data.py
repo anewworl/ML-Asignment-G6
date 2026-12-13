@@ -59,7 +59,7 @@ class Dataset:
     def time_features(self) -> np.ndarray:
         """(T, 2) hour-of-day and day-of-week scaled to [-0.5, 0.5] (GluonTS convention)."""
         hod = self.index.hour.values / 23.0 - 0.5
-        dow = self.index.dayofweek.values / 6.0 - 0.5
+        dow = self.index.day_of_week.values / 6.0 - 0.5
         return np.stack([hod, dow], axis=1).astype(np.float32)
 
 

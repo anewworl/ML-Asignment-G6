@@ -33,7 +33,7 @@ def make_features(ds: Dataset, origins: np.ndarray):
     """Return X (n_o, N, H, F), Y (n_o, N, H) in scaled units, and feature names."""
     z = ds.values / ds.scale[None, :]
     tf_hour = ds.index.hour.values
-    tf_dow = ds.index.dayofweek.values
+    tf_dow = ds.index.day_of_week.values
     n_o, N = len(origins), ds.N
     feats, names = [], []
     o = origins[:, None]                      # (n_o, 1)
