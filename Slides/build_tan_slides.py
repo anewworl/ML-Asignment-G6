@@ -790,6 +790,24 @@ To show the look-ahead tests by name instead, add `-v -k future` to the command.
 If a live switch is awkward, record the terminal as a separate 5-second clip and cut it in at (DEMO).
 
 """
+# Background notes printed under a slide's script in TRANSCRIPT.md (not read aloud, not in the deck).
+BACKGROUND = {"T13": """> **What the 40 tests check** (background, not read aloud). They run on a small synthetic
+> panel (60 days, 3 series with daily and weekly cycles, sizes 1, 50 and 1000, one late start), so the right
+> answers are known. They check that the code is correct, not how accurate the models are.
+>
+> - **No look-ahead** (10, `tests/test_features.py`): replace every value after the forecast origin with
+>   noise; the features and the seasonal naive forecast must not change. A deliberately injected
+>   one-hour leak makes 3 of them fail.
+> - **Honest splits** (11, `tests/test_data.py`): train → tune 7 d → calib 14 d → test 7 d, in time order
+>   with no gaps or overlap; origins stay inside their split; the scale uses training data only and skips
+>   missing values; rolling folds move back exactly one week.
+> - **Metrics = known answers** (16, `tests/test_metrics.py`): pinball loss by hand and minimised at the
+>   true quantile; ρ0.5 = ND; both CRPS versions match the Gaussian closed form; a calibrated forecast
+>   covers ~90%; sorting crossed quantiles never increases the loss.
+> - **EDA script** (3, `tests/test_explore.py`): `scripts/explore_data.py` runs end to end, writes every
+>   figure and the table, and its statistics are right on the synthetic data.
+"""}
+
 DEMO_BLOCK = f"""> **(DEMO) — live test run, about 5 s.** Alt + Tab to the prepared terminal and press Enter on
 >
 > ```powershell
@@ -855,6 +873,8 @@ def write_transcript(order, rev, tan_total):
             script = f"{before.rstrip()}\n\n{DEMO_BLOCK}\n\n{after.strip()}"
         body += [f"## {n:02d} · {title}", "", f"**{who.title()}** · {span} · {m.group(2)}:{m.group(3)}", "",
                  script, ""]
+        if rev.get(id(s)) in BACKGROUND:
+            body += [BACKGROUND[rev[id(s)]]]
     (ROOT / "Slides" / "TRANSCRIPT.md").write_text("\n".join(out + ["", DEMO_SETUP] + body),
                                                     encoding="utf-8")
 

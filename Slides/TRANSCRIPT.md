@@ -325,6 +325,22 @@ Forty passed, in three seconds.
 
 (CLICK) GitHub Actions runs them on every push. Khánh will conclude.
 
+> **What the 40 tests check** (background, not read aloud). They run on a small synthetic
+> panel (60 days, 3 series with daily and weekly cycles, sizes 1, 50 and 1000, one late start), so the right
+> answers are known. They check that the code is correct, not how accurate the models are.
+>
+> - **No look-ahead** (10, `tests/test_features.py`): replace every value after the forecast origin with
+>   noise; the features and the seasonal naive forecast must not change. A deliberately injected
+>   one-hour leak makes 3 of them fail.
+> - **Honest splits** (11, `tests/test_data.py`): train → tune 7 d → calib 14 d → test 7 d, in time order
+>   with no gaps or overlap; origins stay inside their split; the scale uses training data only and skips
+>   missing values; rolling folds move back exactly one week.
+> - **Metrics = known answers** (16, `tests/test_metrics.py`): pinball loss by hand and minimised at the
+>   true quantile; ρ0.5 = ND; both CRPS versions match the Gaussian closed form; a calibrated forecast
+>   covers ~90%; sorting crossed quantiles never increases the loss.
+> - **EDA script** (3, `tests/test_explore.py`): `scripts/explore_data.py` runs end to end, writes every
+>   figure and the table, and its statistics are right on the synthetic data.
+
 ## 26 · Conclusions
 
 **Khánh** · 9:34–9:55 · 0:21
