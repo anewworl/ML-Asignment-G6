@@ -204,6 +204,15 @@ hour, day of week, horizon and $\log s_i$.
 \textbf{LightGBM QR} fits one boosted model per $\tau$ with the quantile objective~\cite{ke2017}.
 Crossing quantiles are removed by sorting~\cite{chernozhukov2010}. \textbf{Seasonal naive} predicts
 $\hat z_{t}=z_{t-m}$ and adds per-series empirical quantiles of the training residuals~\cite{fpp3}.
+\textbf{Figure~\ref{fig:pinball}} shows why the pinball loss targets a quantile: under- and
+over-forecasts are priced $\tau$ and $1-\tau$ per unit, so the minimiser of the average loss is the
+sample $\tau$-quantile.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.95\textwidth]{pinball_loss.png}
+\caption{Pinball loss (left) and its minimiser on a skewed sample (right).}\label{fig:pinball}
+\end{figure}
 
 \subsection{DeepAR}
 DeepAR~\cite{salinas2020} factorises the joint distribution autoregressively,
@@ -336,9 +345,42 @@ Traffic (occupancy) & 963 & 4\,169 & 3\,497 & 168 & 336 & 168 & 0.052 [0.103]\\
 \end{table}
 
 The contrast between the two datasets matters for the rest of the study. Electricity scales span more
-than four orders of magnitude (a few customers have no consumption in the training period, and 0.7\% of
+than four orders of magnitude (one customer has no consumption in the training period, and 0.7\% of
 values are missing because customers join late), while every Traffic series lives in $[0,1]$ with a
 narrow range of scales but sharp, short rush-hour peaks.
+
+\textbf{Data exploration.} \path{scripts/explore_data.py} computes the statistics of
+\textbf{Table~\ref{tab:eda}} and the figures below on the training split only. Electricity scales span a
+32$\times$ range between the 10th and 90th percentile series, against 2$\times$ for Traffic
+(\textbf{Figure~\ref{fig:edascales}}), which is why every model divides each series by its scale $s_i$.
+The mean autocorrelation peaks at lags 24 and 168 on both datasets (\textbf{Figure~\ref{fig:edaacf}}),
+which motivates the daily and weekly lag features of the baselines, the seasonal naive period and the
+one-week DeepAR context.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Data exploration on the training split.}\label{tab:eda}
+\begin{tabular}{lcccccc}
+\toprule
+Dataset & missing & zeros & all-zero series & scale q90/q10 & ACF lag 24 & ACF lag 168\\
+\midrule
+Electricity & 0.72\% & 1.07\% & 1 & 32$\times$ & 0.86 & 0.84\\
+Traffic & 0.00\% & 0.01\% & 0 & 2$\times$ & 0.72 & 0.71\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.85\textwidth]{eda_scales.png}
+\caption{Distribution of the series scales $s_i$ (log scale).}\label{fig:edascales}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.85\textwidth]{eda_acf.png}
+\caption{Mean autocorrelation over series, lags up to two weeks.}\label{fig:edaacf}
+\end{figure}
 
 \textbf{Hyperparameters.} Every model receives the same small budget: early stopping on the tune split
 plus at most one discrete choice. Seasonal naive: $m\in\{24,168\}$ (24 selected). Linear QR: Adam, lr
@@ -935,6 +977,9 @@ versions of both benchmarks; Chronos-2 and AutoETS were run once.
 \bibitem{tashman2000} L.~J.~Tashman. Out-of-sample tests of forecasting accuracy: an analysis and review. \emph{International Journal of Forecasting}, 16(4), 2000. \url{https://doi.org/10.1016/S0169-2070(00)00065-0}
 \bibitem{opm_holidays} U.S. Office of Personnel Management. Federal holidays. \url{https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/}
 \bibitem{lichtendahl2013} K.~C.~Lichtendahl, Y.~Grushka-Cockayne, R.~L.~Winkler. Is it better to average probabilities or quantiles? \emph{Management Science}, 59(7), 2013. \url{https://doi.org/10.1287/mnsc.1120.1667}
+\bibitem{pep621} B.~Cannon et al. PEP 621 -- Storing project metadata in pyproject.toml. 2020. \url{https://peps.python.org/pep-0621/}
+\bibitem{pytest} H.~Krekel et al. pytest. \url{https://docs.pytest.org/}
+\bibitem{ghactions} GitHub. GitHub Actions documentation. \url{https://docs.github.com/en/actions}
 \end{thebibliography}
 
 %-------------------------------------------------------------------- appendix
@@ -945,7 +990,7 @@ versions of both benchmarks; Chronos-2 and AutoETS were run once.
 Member & Responsibilities & Contribution\\
 \midrule
 Phan Văn Nguyên Khánh (leader) & DeepAR implementation, reproduction and ablations; conformal methods; distribution-shift extension; repository and report integration & 50\%\\
-Nguyễn Nhật Tân & Data pipeline and chronological splits; seasonal naive, linear and LightGBM QR; evaluation code; literature review; figures and presentation & 50\%\\
+Nguyễn Nhật Tân & Data pipeline and chronological splits; seasonal naive, linear and LightGBM QR; evaluation code; data exploration; unit tests, CI and packaging; literature review; figures and presentation & 50\%\\
 \bottomrule
 \end{tabular}
 
@@ -957,13 +1002,41 @@ can explain every part of the code and every formula. No code was copied from pu
 DeepAR implementation follows the paper and was checked against the design of GluonTS~\cite{gluonts}.
 
 \section{Reproducibility}
-\texttt{README.md} in the repository lists the commands. Each experiment has a YAML config in
+\sloppy
+\texttt{README.md} in the repository lists the commands. The code in \path{src/t6} is an installable
+package described by \path{pyproject.toml}~\cite{pep621}. After \texttt{pip install -e .}, every script
+imports it as \texttt{t6}. Exact versions are pinned in \path{requirements.txt}; AutoETS and Chronos-2
+also need \path{requirements-extra.txt}.
+
+Each experiment has a YAML config in
 \texttt{configs/}; per-run metrics, training time, parameter counts and hardware are stored in
 \texttt{results/metrics/}, and all tables are regenerated by \texttt{scripts/summarize.py}. The
 additional experiments of Section~\ref{sec:extra} are run by \path{scripts/run_extra_models.py} and
 \path{scripts/run_deepar.py} with \path{configs/deepar_extra.yaml}, and summarised by
 \path{scripts/run_extra_analysis.py}. The rolling evaluation is run by \path{scripts/run_rolling.sh} and
 summarised by \path{scripts/run_rolling_analysis.py}; per-series conformal by \path{scripts/run_mondrian.py};
-the real-shift study by \path{scripts/run_shift_real.py}.
+the real-shift study by \path{scripts/run_shift_real.py}. The data exploration of
+\textbf{Table~\ref{tab:eda}} comes from \path{scripts/explore_data.py}.
+
+\textbf{Tests.} 33 test functions (40 test cases with parametrisation) written with
+pytest~\cite{pytest} check the code that every result depends on, on a small synthetic panel loaded
+through the real data loader (\textbf{Table~\ref{tab:tests}}). They run with \texttt{pytest -q} in a few
+seconds and need no GPU or dataset download. GitHub Actions~\cite{ghactions} runs them on every push and
+pull request (\path{.github/workflows/tests.yml}, Python 3.12).
+
+\begin{table}[!htb]
+\centering\small
+\caption{Unit tests by module.}\label{tab:tests}
+\begin{tabular}{lp{10.6cm}}
+\toprule
+File & What it checks\\
+\midrule
+\path{test_data.py} & splits are ordered, contiguous and of the right length; forecast origins stay in their split; scale $s_i$ uses the training split only and ignores missing values; rolling folds shift every split by one week\\
+\path{test_features.py} & no leakage: baseline features and seasonal naive never read values after the forecast origin; quantiles do not cross\\
+\path{test_metrics.py} & pinball loss and its minimiser; $\rho_{0.5}=\nd$; quantile and sample CRPS against the Gaussian closed form; interval coverage and width; sorting crossed quantiles never increases the loss\\
+\path{test_explore.py} & autocorrelation of a known daily cycle; the exploration script writes every figure and the table\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \end{document}
