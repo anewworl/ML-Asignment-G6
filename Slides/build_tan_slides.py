@@ -748,11 +748,56 @@ NEW_NOTES = {
            "the models and conformal methods, to the metrics.\n(CLICK) Each experiment has one config file "
            "and one command. Every run saves its metrics, training time, parameter count and hardware, and "
            "one script rebuilds all the tables and figures in the report.",
-    "T13": "How do we know the code is right? Forty automatic tests.\n(CLICK) They check that no feature "
-           "looks into the future, catching even a one-hour leak; that the splits are chronological, with "
-           "the scale from training data only; and that the metrics match known answers.\n(CLICK) GitHub "
-           "Actions runs them on every push. Khánh will conclude.",
+    "T13": "How do we know the code is right? Forty automatic tests. (DEMO) Forty passed, in three "
+           "seconds.\n(CLICK) They check that no feature looks into the future, even by one hour; that the "
+           "splits are chronological; and that the metrics match known answers.\n(CLICK) GitHub Actions "
+           "runs them on every push. Khánh will conclude.",
 }
+
+# Live test run during a slide: extra seconds on top of the spoken script, the short cue shown in the
+# speaker notes, and the full instructions written into TRANSCRIPT.md at the (DEMO) marker.
+DEMO_SECONDS = {"T13": 5}
+DEMO_CUE = ("[DEMO] At (DEMO): switch to the prepared terminal, press Enter, let “40 passed” show for a "
+            "second, switch back and continue. Setup: see “Before recording” in Slides/TRANSCRIPT.md.")
+DEMO_RUN = 'docker run --rm -v "${PWD}:/repo" -w /repo t6-test python -m pytest -q -p no:cacheprovider'
+DEMO_SETUP = f"""## Before recording: the test demo on slide 25
+
+On slide 25 Tân runs the test suite live. The tests are on the branch `tan/foundation-tests`, so run them
+from a checkout of that branch. They need no data download and no GPU. On Windows with Smart App Control,
+the local Python cannot load pandas, so the tests run in Docker.
+
+1. Start Docker Desktop and wait until it says "Engine running".
+2. Open PowerShell in the repository folder (the checkout of `tan/foundation-tests`, the one that has a
+   `tests` folder with `test_*.py` files).
+3. Build the test image (one time only, about a minute):
+
+   ```powershell
+   "FROM python:3.12-slim`nRUN pip install --no-cache-dir numpy pandas PyYAML matplotlib pytest" | docker build -t t6-test -
+   ```
+
+4. Do a dry run, so the recording is fast. It must end with `40 passed`:
+
+   ```powershell
+   {DEMO_RUN}
+   ```
+
+5. Make it readable on video: run `cls`, enlarge the font (Ctrl + mouse wheel), then type the command
+   from step 4 again (or press the Up arrow) and **do not press Enter yet**. Keep this window next to
+   the slide show, ready to switch to with Alt + Tab.
+
+Without Docker, on a machine where pandas works: `pip install -e ".[test]"`, then `pytest -q`.
+To show the look-ahead tests by name instead, add `-v -k future` to the command.
+If a live switch is awkward, record the terminal as a separate 5-second clip and cut it in at (DEMO).
+
+"""
+DEMO_BLOCK = f"""> **(DEMO) — live test run, about 5 s.** Alt + Tab to the prepared terminal and press Enter on
+>
+> ```powershell
+> {DEMO_RUN}
+> ```
+>
+> Wait for `40 passed in …s`, say “Forty passed, in three seconds”, then Alt + Tab back to the slides and
+> continue with the next (CLICK). Setup: "Before recording" at the top of this file."""
 
 # hand-over sentences in the original notes that change now that Khánh presents all original slides
 HANDOVER = {
@@ -778,7 +823,7 @@ def mmss(s):
 
 
 def words(script):
-    return len(script.replace("(CLICK)", "").split())
+    return len(script.replace("(CLICK)", "").replace("(DEMO)", "").split())
 
 
 def slide_title(s):
@@ -803,9 +848,15 @@ def write_transcript(order, rev, tan_total):
         who, span = m.group(1), f"{m.group(4)}–{m.group(5)}"
         title = "Title slide" if n == 1 else slide_title(s)
         out.append(f"| {n} | {title} | {who.title()} | {span} |")
+        script = re.sub(r"\s*\[Suggested time.*?\]", "", script.strip())
+        script = script.replace(DEMO_CUE, "").strip().replace("\n", "\n\n")
+        if "(DEMO)" in script:
+            before, after = script.split("(DEMO)", 1)
+            script = f"{before.rstrip()}\n\n{DEMO_BLOCK}\n\n{after.strip()}"
         body += [f"## {n:02d} · {title}", "", f"**{who.title()}** · {span} · {m.group(2)}:{m.group(3)}", "",
-                 re.sub(r"\s*\[Suggested time.*?\]", "", script.strip()).replace("\n", "\n\n"), ""]
-    (ROOT / "Slides" / "TRANSCRIPT.md").write_text("\n".join(out + [""] + body), encoding="utf-8")
+                 script, ""]
+    (ROOT / "Slides" / "TRANSCRIPT.md").write_text("\n".join(out + ["", DEMO_SETUP] + body),
+                                                    encoding="utf-8")
 
 
 def main():
@@ -841,7 +892,7 @@ def main():
         sld_ids.append(el)
 
     # ---- timing: new slides from their word count, original slides scaled to the rest of 10:00
-    new_secs = {k: round(words(v) / WPM * 60) for k, v in NEW_NOTES.items()}
+    new_secs = {k: round(words(v) / WPM * 60) + DEMO_SECONDS.get(k, 0) for k, v in NEW_NOTES.items()}
     tan_total = sum(new_secs.values())
     orig_secs = []
     for s in orig:
@@ -869,7 +920,10 @@ def main():
             d = new_secs[key]
             clicks = NEW_NOTES[key].count("(CLICK)")
             cl = f"{clicks} click{'s' if clicks > 1 else ''}." if clicks else "No builds."
-            tf.text = f"TÂN · {mmss(d)} ({mmss(t)}–{mmss(t + d)}). {cl}\n\n{NEW_NOTES[key]}"
+            if key in DEMO_SECONDS:
+                cl += f" Live test demo, {DEMO_SECONDS[key]} s included."
+            demo = f"\n\n{DEMO_CUE}" if key in DEMO_SECONDS else ""
+            tf.text = f"TÂN · {mmss(d)} ({mmss(t)}–{mmss(t + d)}). {cl}\n\n{NEW_NOTES[key]}{demo}"
         else:
             i = orig.index(s)
             d = sugg[i]
@@ -887,7 +941,7 @@ def main():
     assert t == TALK_SECONDS, t
     prs.save(str(OUT))
     write_transcript(order, rev, tan_total)
-    print(f"wrote {OUT.relative_to(ROOT)}: {len(order)} slides, Tân {mmss(tan_total)}, "
+    print(f"wrote {OUT.name}: {len(order)} slides, Tân {mmss(tan_total)}, "
           f"Khánh {mmss(TALK_SECONDS - tan_total)}")
     for k, v in new_secs.items():
         print(f"  {k:>3}: {words(NEW_NOTES[k])} words, {v} s")

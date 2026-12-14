@@ -1,36 +1,66 @@
 # Group 6 · Topic 6 — presentation transcript
 
-Recorded video, 10:00 in total: Khánh 5:16 on 14 slides, Tân 4:44 on 13 slides. Generated from the speaker notes of `Slides/G6_Final_with_Tan.pptx` by `Slides/build_tan_slides.py`; edit the notes or the script, not this file. (CLICK) marks the next animation step. Khánh's times are suggested cuts of his draft scripts so that the whole talk fits in 10 minutes.
+Recorded video, 10:00 in total: Khánh 5:13 on 14 slides, Tân 4:47 on 13 slides. Generated from the speaker notes of `Slides/G6_Final_with_Tan.pptx` by `Slides/build_tan_slides.py`; edit the notes or the script, not this file. (CLICK) marks the next animation step. Khánh's times are suggested cuts of his draft scripts so that the whole talk fits in 10 minutes.
 
 | # | Slide | Speaker | Time |
 |---|---|---|---|
 | 1 | Title slide | Khánh | 0:00–0:13 |
-| 2 | Forecasts must carry their uncertainty | Khánh | 0:13–0:39 |
-| 3 | Four families of methods, and why DeepAR | Khánh | 0:39–1:05 |
-| 4 | One shared pipeline for every model | Khánh | 1:05–1:29 |
-| 5 | What the data look like | Tân | 1:29–1:47 |
-| 6 | Two cycles: one day and one week | Tân | 1:47–2:10 |
-| 7 | Series sizes differ by orders of magnitude | Tân | 2:10–2:30 |
-| 8 | Pinball loss: how a model learns a quantile | Tân | 2:30–2:53 |
-| 9 | Three quantile baselines, one global model | Tân | 2:53–3:13 |
-| 10 | Scoring a probabilistic forecast | Tân | 3:13–3:36 |
-| 11 | DeepAR: one autoregressive network for all series | Khánh | 3:36–4:05 |
-| 12 | Conformal prediction: coverage from held-out errors | Khánh | 4:05–4:29 |
-| 13 | Reproducing the DeepAR paper | Khánh | 4:29–4:55 |
-| 14 | Why the Gaussian fails on Traffic | Khánh | 4:55–5:19 |
-| 15 | Conformal brings every model to 89–91% | Khánh | 5:19–5:43 |
-| 16 | Error follows the clock, not the horizon | Tân | 5:43–6:07 |
-| 17 | Deep vs non-deep: who wins, and why | Tân | 6:07–6:30 |
-| 18 | Calibration beyond 90% coverage | Tân | 6:30–6:53 |
-| 19 | Averaging the quantiles of several models | Tân | 6:53–7:14 |
-| 20 | Newer models and four test weeks | Khánh | 7:14–7:38 |
-| 21 | Extension: a synthetic level shift | Khánh | 7:38–8:04 |
-| 22 | Real shift and per-series coverage | Khánh | 8:04–8:28 |
-| 23 | What this means for energy planning | Tân | 8:28–8:50 |
-| 24 | The code: one pipeline, one command per step | Tân | 8:50–9:12 |
-| 25 | How we checked the code | Tân | 9:12–9:34 |
+| 2 | Forecasts must carry their uncertainty | Khánh | 0:13–0:42 |
+| 3 | Four families of methods, and why DeepAR | Khánh | 0:42–1:08 |
+| 4 | One shared pipeline for every model | Khánh | 1:08–1:31 |
+| 5 | What the data look like | Tân | 1:31–1:49 |
+| 6 | Two cycles: one day and one week | Tân | 1:49–2:12 |
+| 7 | Series sizes differ by orders of magnitude | Tân | 2:12–2:32 |
+| 8 | Pinball loss: how a model learns a quantile | Tân | 2:32–2:55 |
+| 9 | Three quantile baselines, one global model | Tân | 2:55–3:15 |
+| 10 | Scoring a probabilistic forecast | Tân | 3:15–3:38 |
+| 11 | DeepAR: one autoregressive network for all series | Khánh | 3:38–4:07 |
+| 12 | Conformal prediction: coverage from held-out errors | Khánh | 4:07–4:30 |
+| 13 | Reproducing the DeepAR paper | Khánh | 4:30–4:56 |
+| 14 | Why the Gaussian fails on Traffic | Khánh | 4:56–5:19 |
+| 15 | Conformal brings every model to 89–91% | Khánh | 5:19–5:42 |
+| 16 | Error follows the clock, not the horizon | Tân | 5:42–6:06 |
+| 17 | Deep vs non-deep: who wins, and why | Tân | 6:06–6:29 |
+| 18 | Calibration beyond 90% coverage | Tân | 6:29–6:52 |
+| 19 | Averaging the quantiles of several models | Tân | 6:52–7:13 |
+| 20 | Newer models and four test weeks | Khánh | 7:13–7:36 |
+| 21 | Extension: a synthetic level shift | Khánh | 7:36–8:02 |
+| 22 | Real shift and per-series coverage | Khánh | 8:02–8:25 |
+| 23 | What this means for energy planning | Tân | 8:25–8:47 |
+| 24 | The code: one pipeline, one command per step | Tân | 8:47–9:09 |
+| 25 | How we checked the code | Tân | 9:09–9:34 |
 | 26 | Conclusions | Khánh | 9:34–9:55 |
 | 27 | References | Khánh | 9:55–10:00 |
+
+## Before recording: the test demo on slide 25
+
+On slide 25 Tân runs the test suite live. The tests are on the branch `tan/foundation-tests`, so run them
+from a checkout of that branch. They need no data download and no GPU. On Windows with Smart App Control,
+the local Python cannot load pandas, so the tests run in Docker.
+
+1. Start Docker Desktop and wait until it says "Engine running".
+2. Open PowerShell in the repository folder (the checkout of `tan/foundation-tests`, the one that has a
+   `tests` folder with `test_*.py` files).
+3. Build the test image (one time only, about a minute):
+
+   ```powershell
+   "FROM python:3.12-slim`nRUN pip install --no-cache-dir numpy pandas PyYAML matplotlib pytest" | docker build -t t6-test -
+   ```
+
+4. Do a dry run, so the recording is fast. It must end with `40 passed`:
+
+   ```powershell
+   docker run --rm -v "${PWD}:/repo" -w /repo t6-test python -m pytest -q -p no:cacheprovider
+   ```
+
+5. Make it readable on video: run `cls`, enlarge the font (Ctrl + mouse wheel), then type the command
+   from step 4 again (or press the Up arrow) and **do not press Enter yet**. Keep this window next to
+   the slide show, ready to switch to with Alt + Tab.
+
+Without Docker, on a machine where pandas works: `pip install -e ".[test]"`, then `pytest -q`.
+To show the look-ahead tests by name instead, add `-v -k future` to the command.
+If a live switch is awkward, record the terminal as a separate 5-second clip and cut it in at (DEMO).
+
 
 ## 01 · Title slide
 
@@ -40,7 +70,7 @@ Hello, we are Group 6: I am Phan Văn Nguyên Khánh, and this is Nguyễn Nhậ
 
 ## 02 · Forecasts must carry their uncertainty
 
-**Khánh** · 0:13–0:39 · 0:26
+**Khánh** · 0:13–0:42 · 0:29
 
 A decision such as how much energy to buy for tomorrow needs the forecast's uncertainty, not a single number. So for every series we predict the full distribution of the next 24 hours: here, a median with 80 and 90 percent bands.
 
@@ -52,7 +82,7 @@ A decision such as how much energy to buy for tomorrow needs the forecast's unce
 
 ## 03 · Four families of methods, and why DeepAR
 
-**Khánh** · 0:39–1:05 · 0:26
+**Khánh** · 0:42–1:08 · 0:26
 
 Methods fall into four families. Classical models such as seasonal naive and ETS are simple and strong on seasonal data, but fit each series separately with Gaussian residual intervals. Quantile regression, linear or LightGBM, fits each quantile directly with no distributional assumption, but gives no joint distribution. Deep global models such as DeepAR train one network across all series and produce sample paths, but assume a likelihood. Conformal methods wrap any model with a coverage guarantee, but need exchangeable data.
 
@@ -62,7 +92,7 @@ Methods fall into four families. Classical models such as seasonal naive and ETS
 
 ## 04 · One shared pipeline for every model
 
-**Khánh** · 1:05–1:29 · 0:24
+**Khánh** · 1:08–1:31 · 0:23
 
 All models share one pipeline. Each dataset is split in time: training data, a 7-day tune week for early stopping, 14 calibration days for conformal prediction, and finally the paper's test week.
 
@@ -74,7 +104,7 @@ All models share one pipeline. Each dataset is split in time: training data, a 7
 
 ## 05 · What the data look like
 
-**Tân** · 1:29–1:47 · 0:18
+**Tân** · 1:31–1:49 · 0:18
 
 Thanks, Khánh. Before modelling, we looked at the data: the last two weeks of training for a small, a median and a large Electricity customer.
 
@@ -82,7 +112,7 @@ Thanks, Khánh. Before modelling, we looked at the data: the last two weeks of t
 
 ## 06 · Two cycles: one day and one week
 
-**Tân** · 1:47–2:10 · 0:23
+**Tân** · 1:49–2:12 · 0:23
 
 Averaged over all series, the autocorrelation peaks at 24 hours and again at 168 hours, one week.
 
@@ -92,7 +122,7 @@ Averaged over all series, the autocorrelation peaks at 24 hours and again at 168
 
 ## 07 · Series sizes differ by orders of magnitude
 
-**Tân** · 2:10–2:30 · 0:20
+**Tân** · 2:12–2:32 · 0:20
 
 Sizes are the second challenge.
 
@@ -102,7 +132,7 @@ Sizes are the second challenge.
 
 ## 08 · Pinball loss: how a model learns a quantile
 
-**Tân** · 2:30–2:53 · 0:23
+**Tân** · 2:32–2:55 · 0:23
 
 How does a model learn a quantile? With the pinball loss: a forecast that is too low costs tau per unit, one that is too high costs one minus tau.
 
@@ -110,7 +140,7 @@ How does a model learn a quantile? With the pinball loss: a forecast that is too
 
 ## 09 · Three quantile baselines, one global model
 
-**Tân** · 2:53–3:13 · 0:20
+**Tân** · 2:55–3:15 · 0:20
 
 Our three baselines use this loss. Each is one global model for all series, with 34 features known at the forecast origin, divided by the series scale.
 
@@ -120,7 +150,7 @@ Our three baselines use this loss. Each is one global model for all series, with
 
 ## 10 · Scoring a probabilistic forecast
 
-**Tân** · 3:13–3:36 · 0:23
+**Tân** · 3:15–3:38 · 0:23
 
 We score forecasts four ways. The rho-risk, the paper's metric, is a normalised pinball loss at one level; the CRPS averages it over all levels, so it scores the whole distribution.
 
@@ -130,7 +160,7 @@ We score forecasts four ways. The rho-risk, the paper's metric, is a normalised 
 
 ## 11 · DeepAR: one autoregressive network for all series
 
-**Khánh** · 3:36–4:05 · 0:29
+**Khánh** · 3:38–4:07 · 0:29
 
 Thanks, Tân. DeepAR writes the distribution of the future as a product of one-step likelihoods, whose parameters come from an LSTM state. In the conditioning range the network reads the observed values, and training maximises the likelihood of every step.
 
@@ -142,7 +172,7 @@ Thanks, Tân. DeepAR writes the distribution of the future as a product of one-s
 
 ## 12 · Conformal prediction: coverage from held-out errors
 
-**Khánh** · 4:05–4:29 · 0:24
+**Khánh** · 4:07–4:30 · 0:23
 
 Conformal prediction turns held-out errors into a guarantee: if the calibration scores are exchangeable with the test score, the interval contains the truth with probability at least one minus alpha. We divide the scores by the series scale and use one quantile per horizon.
 
@@ -152,7 +182,7 @@ Conformal prediction turns held-out errors into a guarantee: if the calibration 
 
 ## 13 · Reproducing the DeepAR paper
 
-**Khánh** · 4:29–4:55 · 0:26
+**Khánh** · 4:30–4:56 · 0:26
 
 These are the test-week results: rho-risk at the median and at the 90 percent quantile, and coverage of the 90 percent interval, averaged over three seeds.
 
@@ -164,7 +194,7 @@ These are the test-week results: rho-risk at the median and at the 90 percent qu
 
 ## 14 · Why the Gaussian fails on Traffic
 
-**Khánh** · 4:55–5:19 · 0:24
+**Khánh** · 4:56–5:19 · 0:23
 
 Why does the Gaussian fail? On this Traffic sensor, LightGBM's bands follow the data, while the Gaussian DeepAR's bands are much wider. Occupancy is bounded between 0 and 1 and has short, sharp rush-hour peaks; a Gaussian fitted by maximum likelihood can only explain those peaks by inflating sigma everywhere.
 
@@ -174,7 +204,7 @@ Why does the Gaussian fail? On this Traffic sensor, LightGBM's bands follow the 
 
 ## 15 · Conformal brings every model to 89–91%
 
-**Khánh** · 5:19–5:43 · 0:24
+**Khánh** · 5:19–5:42 · 0:23
 
 This plot shows Traffic coverage against interval width. Blue points are the raw models, orange after split conformal, green after CQR. The raw models over-cover, DeepAR most of all. After calibration every model sits near 90 percent; on both datasets the range is 89 to 91.
 
@@ -184,7 +214,7 @@ This plot shows Traffic coverage against interval width. Blue points are the raw
 
 ## 16 · Error follows the clock, not the horizon
 
-**Tân** · 5:43–6:07 · 0:24
+**Tân** · 5:42–6:06 · 0:24
 
 Thanks, Khánh. Let's look closer. Every forecast starts at the same hour, so the hour ahead is also the hour of the day.
 
@@ -194,7 +224,7 @@ Thanks, Khánh. Let's look closer. Every forecast starts at the same hour, so th
 
 ## 17 · Deep vs non-deep: who wins, and why
 
-**Tân** · 6:07–6:30 · 0:23
+**Tân** · 6:06–6:29 · 0:23
 
 Why is LightGBM so strong? It sees the key lags explicitly, and it is trained on the pinball loss, the metric itself.
 
@@ -204,7 +234,7 @@ Why is LightGBM so strong? It sees the key lags explicitly, and it is trained on
 
 ## 18 · Calibration beyond 90% coverage
 
-**Tân** · 6:30–6:53 · 0:23
+**Tân** · 6:29–6:52 · 0:23
 
 Ninety percent coverage is just one level. This plot checks all 19: the observed share below each quantile, minus the level; zero is perfect.
 
@@ -214,7 +244,7 @@ Ninety percent coverage is just one level. This plot checks all 19: the observed
 
 ## 19 · Averaging the quantiles of several models
 
-**Tân** · 6:53–7:14 · 0:21
+**Tân** · 6:52–7:13 · 0:21
 
 Can averaging do better? We averaged the quantiles of several models, level by level. DeepAR plus LightGBM lowers the Electricity CRPS to 0.044, and four models to 0.042.
 
@@ -224,7 +254,7 @@ Can averaging do better? We averaged the quantiles of several models, level by l
 
 ## 20 · Newer models and four test weeks
 
-**Khánh** · 7:14–7:38 · 0:24
+**Khánh** · 7:13–7:36 · 0:23
 
 Thanks, Tân. We also added newer models and repeated the evaluation over four test weeks: the paper's week and the three before it, retraining every model each time. The chart shows the mean CRPS. On Traffic, PatchTST is the best model trained on our data, with DeepAR Student-t close behind; on Electricity, PatchTST, LightGBM and DeepAR are within 0.003 of each other.
 
@@ -234,7 +264,7 @@ Thanks, Tân. We also added newer models and repeated the evaluation over four t
 
 ## 21 · Extension: a synthetic level shift
 
-**Khánh** · 7:38–8:04 · 0:26
+**Khánh** · 7:36–8:02 · 0:26
 
 In our extension we break exchangeability on purpose. We run a 21-day online stream with frozen models; from day 8, a random 30 percent of customers get 30 percent more load. The plot shows daily coverage on those customers.
 
@@ -246,7 +276,7 @@ In our extension we break exchangeability on purpose. We run a 21-day online str
 
 ## 22 · Real shift and per-series coverage
 
-**Khánh** · 8:04–8:28 · 0:24
+**Khánh** · 8:02–8:25 · 0:23
 
 Marginal coverage also hides individual series. On Traffic, with global CQR, 6 to 14 percent of sensors fall below 80 percent coverage; calibrating each series separately roughly halves that share for every model.
 
@@ -258,7 +288,7 @@ Marginal coverage also hides individual series. On Traffic, with global CQR, 6 t
 
 ## 23 · What this means for energy planning
 
-**Tân** · 8:28–8:50 · 0:22
+**Tân** · 8:25–8:47 · 0:22
 
 Thanks, Khánh. What does this mean for an energy company?
 
@@ -268,7 +298,7 @@ Thanks, Khánh. What does this mean for an energy company?
 
 ## 24 · The code: one pipeline, one command per step
 
-**Tân** · 8:50–9:12 · 0:22
+**Tân** · 8:47–9:09 · 0:22
 
 All of this runs from one small codebase: seven modules, from data loading and splits, through the models and conformal methods, to the metrics.
 
@@ -276,11 +306,22 @@ All of this runs from one small codebase: seven modules, from data loading and s
 
 ## 25 · How we checked the code
 
-**Tân** · 9:12–9:34 · 0:22
+**Tân** · 9:09–9:34 · 0:25
 
 How do we know the code is right? Forty automatic tests.
 
-(CLICK) They check that no feature looks into the future, catching even a one-hour leak; that the splits are chronological, with the scale from training data only; and that the metrics match known answers.
+> **(DEMO) — live test run, about 5 s.** Alt + Tab to the prepared terminal and press Enter on
+>
+> ```powershell
+> docker run --rm -v "${PWD}:/repo" -w /repo t6-test python -m pytest -q -p no:cacheprovider
+> ```
+>
+> Wait for `40 passed in …s`, say “Forty passed, in three seconds”, then Alt + Tab back to the slides and
+> continue with the next (CLICK). Setup: "Before recording" at the top of this file.
+
+Forty passed, in three seconds.
+
+(CLICK) They check that no feature looks into the future, even by one hour; that the splits are chronological; and that the metrics match known answers.
 
 (CLICK) GitHub Actions runs them on every push. Khánh will conclude.
 
