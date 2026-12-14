@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 6 presentation transcript</title>
+<meta name="claude:search" content="A phone-friendly reading copy of a ten-minute course presentation transcript on probabilistic forecasting with DeepAR and conformal prediction. Each slide has its own section with speaker, timing and spoken text, with animation cues highlighted. Readers can jump to any slide, filter by speaker and change the text size, like a teleprompter or script reader.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8edf0);--mute:light-dark(#555,#9fb0b9);--rule:light-dark(#d9e2e7,#24333b);--panel:light-dark(#e3ecf0,#18252c);--red:light-dark(#e3120b,#ff6b5e);--sl:light-dark(#2e6f8e,#7fc0de);--fs:19px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:112px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+header{background:var(--red);color:#fff;padding:20px 18px 18px}
+header h1{font:600 30px/1.08 "Source Serif 4",Georgia,serif;margin:0 auto;max-width:680px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:8px 12px 6px}
+.bar>div{max-width:680px;margin:0 auto}
+.nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.nav a{flex:none;min-width:40px;height:40px;display:grid;place-items:center;border-radius:20px;font:600 15px Inter,system-ui,sans-serif;text-decoration:none;color:#fff;padding:0 10px}
+.nav a.k{background:var(--sl)}.nav a.t{background:var(--red)}.nav a.p{background:var(--panel);color:var(--ink)}
+:root[data-theme=dark] .nav a.k,:root[data-theme=dark] .nav a.t{color:#10191e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nav a.k,:root:not([data-theme=light]) .nav a.t{color:#10191e}}
+.ctl{display:flex;gap:6px;align-items:center;font:14px Inter,system-ui,sans-serif}
+.ctl button{font:600 15px Inter,system-ui,sans-serif;min-height:36px;padding:0 12px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:8px}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctl .sp{flex:1}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+main{max-width:680px;margin:0 auto;padding:8px 18px 80px}
+.intro{font:16px/1.55 Inter,system-ui,sans-serif;color:var(--mute)}
+.intro p{margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:14px/1.35 Inter,system-ui,sans-serif;color:var(--ink)}
+th,td{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left;vertical-align:top}
+td:last-child,th:last-child{white-space:nowrap}
+.sl{border-top:1px solid var(--rule);padding:22px 0 8px}
+.sl h2{font:600 24px/1.15 "Source Serif 4",Georgia,serif;margin:0 0 6px}
+.sl .n{font:600 14px Inter,system-ui,sans-serif;vertical-align:4px;padding:3px 8px;border-radius:12px;color:#fff;background:var(--sl)}
+.sl.t .n{background:var(--red)}
+:root[data-theme=dark] .sl .n{color:#10191e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sl .n{color:#10191e}}
+.meta{font:15px Inter,system-ui,sans-serif;color:var(--mute);margin:0 0 12px}
+.sl.k .meta b{color:var(--sl)}.sl.t .meta b{color:var(--red)}
+.sl p{margin:0 0 16px}
+.ck{font:600 .72em Inter,system-ui,sans-serif;color:var(--sl);background:var(--panel);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.sl.t .ck{color:var(--red)}
+.prep{font:16px/1.55 Inter,system-ui,sans-serif}
+.prep h2{font-size:22px}
+blockquote{margin:0 0 16px;padding:10px 14px;background:var(--panel);border-radius:8px;font:15px/1.5 Inter,system-ui,sans-serif}
+blockquote p{margin:6px 0}
+pre{overflow-x:auto;background:var(--panel);padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.45}
+code{font:.85em ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+ul,ol{padding-left:1.3em}li{margin:4px 0}
+body.only-k .sl.t,body.only-t .sl.k,body.only-k .nav a.t,body.only-t .nav a.k{display:none}
+@media(min-width:900px){header h1{font-size:40px}}
+</style>
+</head>
+<body>
+<header><h1>Group 6 · Topic 6 — presentation transcript</h1></header>
+<div class="bar"><div>
+<nav class="nav" aria-label="Slides"><a href="#prep" class="p">Prep</a><a href="#s01" class="k">1</a><a href="#s02" class="k">2</a><a href="#s03" class="k">3</a><a href="#s04" class="k">4</a><a href="#s05" class="t">5</a><a href="#s06" class="t">6</a><a href="#s07" class="t">7</a><a href="#s08" class="t">8</a><a href="#s09" class="t">9</a><a href="#s10" class="t">10</a><a href="#s11" class="k">11</a><a href="#s12" class="k">12</a><a href="#s13" class="k">13</a><a href="#s14" class="k">14</a><a href="#s15" class="k">15</a><a href="#s16" class="t">16</a><a href="#s17" class="t">17</a><a href="#s18" class="t">18</a><a href="#s19" class="t">19</a><a href="#s20" class="k">20</a><a href="#s21" class="k">21</a><a href="#s22" class="k">22</a><a href="#s23" class="t">23</a><a href="#s24" class="t">24</a><a href="#s25" class="t">25</a><a href="#s26" class="k">26</a><a href="#s27" class="k">27</a></nav>
+<div class="ctl">
+<button id="fa" aria-pressed="true">All</button><button id="fk" aria-pressed="false">Khánh</button><button id="ft" aria-pressed="false">Tân</button>
+<span class="sp"></span>
+<button id="sm" aria-label="Smaller text">A−</button><button id="lg" aria-label="Larger text">A+</button>
+</div>
+</div></div>
+<main>
+<div class="intro"><p>Recorded video, 10:00 in total: Khánh 5:13 on 14 slides, Tân 4:47 on 13 slides. Generated from the speaker notes of <code>Slides/G6_Final_with_Tan.pptx</code> by <code>Slides/build_tan_slides.py</code>; edit the notes or the script, not this file. (CLICK) marks the next animation step. Khánh's times are suggested cuts of his draft scripts so that the whole talk fits in 10 minutes.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Slide</th>
+<th>Speaker</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Title slide</td>
+<td>Khánh</td>
+<td>0:00–0:13</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Forecasts must carry their uncertainty</td>
+<td>Khánh</td>
+<td>0:13–0:42</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Four families of methods, and why DeepAR</td>
+<td>Khánh</td>
+<td>0:42–1:08</td>
+</tr>
+<tr>
+<td>4</td>
+<td>One shared pipeline for every model</td>
+<td>Khánh</td>
+<td>1:08–1:31</td>
+</tr>
+<tr>
+<td>5</td>
+<td>What the data look like</td>
+<td>Tân</td>
+<td>1:31–1:49</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Two cycles: one day and one week</td>
+<td>Tân</td>
+<td>1:49–2:12</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Series sizes differ by orders of magnitude</td>
+<td>Tân</td>
+<td>2:12–2:32</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Pinball loss: how a model learns a quantile</td>
+<td>Tân</td>
+<td>2:32–2:55</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Three quantile baselines, one global model</td>
+<td>Tân</td>
+<td>2:55–3:15</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Scoring a probabilistic forecast</td>
+<td>Tân</td>
+<td>3:15–3:38</td>
+</tr>
+<tr>
+<td>11</td>
+<td>DeepAR: one autoregressive network for all series</td>
+<td>Khánh</td>
+<td>3:38–4:07</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Conformal prediction: coverage from held-out errors</td>
+<td>Khánh</td>
+<td>4:07–4:30</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Reproducing the DeepAR paper</td>
+<td>Khánh</td>
+<td>4:30–4:56</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Why the Gaussian fails on Traffic</td>
+<td>Khánh</td>
+<td>4:56–5:19</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Conformal brings every model to 89–91%</td>
+<td>Khánh</td>
+<td>5:19–5:42</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Error follows the clock, not the horizon</td>
+<td>Tân</td>
+<td>5:42–6:06</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Deep vs non-deep: who wins, and why</td>
+<td>Tân</td>
+<td>6:06–6:29</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Calibration beyond 90% coverage</td>
+<td>Tân</td>
+<td>6:29–6:52</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Averaging the quantiles of several models</td>
+<td>Tân</td>
+<td>6:52–7:13</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Newer models and four test weeks</td>
+<td>Khánh</td>
+<td>7:13–7:36</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Extension: a synthetic level shift</td>
+<td>Khánh</td>
+<td>7:36–8:02</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Real shift and per-series coverage</td>
+<td>Khánh</td>
+<td>8:02–8:25</td>
+</tr>
+<tr>
+<td>23</td>
+<td>What this means for energy planning</td>
+<td>Tân</td>
+<td>8:25–8:47</td>
+</tr>
+<tr>
+<td>24</td>
+<td>The code: one pipeline, one command per step</td>
+<td>Tân</td>
+<td>8:47–9:09</td>
+</tr>
+<tr>
+<td>25</td>
+<td>How we checked the code</td>
+<td>Tân</td>
+<td>9:09–9:34</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Conclusions</td>
+<td>Khánh</td>
+<td>9:34–9:55</td>
+</tr>
+<tr>
+<td>27</td>
+<td>References</td>
+<td>Khánh</td>
+<td>9:55–10:00</td>
+</tr>
+</tbody>
+</table></div></div>
+<section id="prep" class="sl prep"><h2>Before recording: the test demo on slide 25</h2><p>On slide 25 Tân runs the test suite live. The tests are on the branch <code>tan/foundation-tests</code>, so run them
+from a checkout of that branch. They need no data download and no GPU. On Windows with Smart App Control,
+the local Python cannot load pandas, so the tests run in Docker.</p>
+<ol>
+<li>Start Docker Desktop and wait until it says "Engine running".</li>
+<li>Open PowerShell in the repository folder (the checkout of <code>tan/foundation-tests</code>, the one that has a
+   <code>tests</code> folder with <code>test_*.py</code> files).</li>
+<li>Build the test image (one time only, about a minute):</li>
+</ol>
+<p><code>powershell
+   "FROM python:3.12-slim`nRUN pip install --no-cache-dir numpy pandas PyYAML matplotlib pytest" | docker build -t t6-test -</code></p>
+<ol>
+<li>Do a dry run, so the recording is fast. It must end with <code>40 passed</code>:</li>
+</ol>
+<p><code>powershell
+   docker run --rm -v "${PWD}:/repo" -w /repo t6-test python -m pytest -q -p no:cacheprovider</code></p>
+<ol>
+<li>Make it readable on video: run <code>cls</code>, enlarge the font (Ctrl + mouse wheel), then type the command
+   from step 4 again (or press the Up arrow) and <strong>do not press Enter yet</strong>. Keep this window next to
+   the slide show, ready to switch to with Alt + Tab.</li>
+</ol>
+<p>Without Docker, on a machine where pandas works: <code>pip install -e ".[test]"</code>, then <code>pytest -q</code>.
+To show the look-ahead tests by name instead, add <code>-v -k future</code> to the command.
+If a live switch is awkward, record the terminal as a separate 5-second clip and cut it in at (DEMO).</p></section>
+<section id="s01" class="sl k"><h2><span class="n">01</span> Title slide</h2><p class="meta"><b>Khánh</b> · 0:00–0:13 · 0:13</p><p>Hello, we are Group 6: I am Phan Văn Nguyên Khánh, and this is Nguyễn Nhật Tân. Our topic is probabilistic forecasting. We reproduce DeepAR on the Electricity and Traffic benchmarks, compare it with quantile-regression baselines, and add conformal calibration, including under distribution shift. Let me start with the problem.</p></section>
+<section id="s02" class="sl k"><h2><span class="n">02</span> Forecasts must carry their uncertainty</h2><p class="meta"><b>Khánh</b> · 0:13–0:42 · 0:29</p><p>A decision such as how much energy to buy for tomorrow needs the forecast's uncertainty, not a single number. So for every series we predict the full distribution of the next 24 hours: here, a median with 80 and 90 percent bands.</p>
+<p><span class="ck">(CLICK)</span> A good forecast is calibrated, so a 90 percent interval contains about 90 percent of outcomes, and sharp: as narrow as possible while staying calibrated.</p>
+<p><span class="ck">(CLICK)</span> We use two benchmarks: Electricity, the hourly load of 370 customers in Portugal in 2014,</p>
+<p><span class="ck">(CLICK)</span> and Traffic, the occupancy of 963 San Francisco freeway sensors in 2008, a rate between 0 and 1. Both are the GluonTS versions used in the DeepAR paper.</p></section>
+<section id="s03" class="sl k"><h2><span class="n">03</span> Four families of methods, and why DeepAR</h2><p class="meta"><b>Khánh</b> · 0:42–1:08 · 0:26</p><p>Methods fall into four families. Classical models such as seasonal naive and ETS are simple and strong on seasonal data, but fit each series separately with Gaussian residual intervals. Quantile regression, linear or LightGBM, fits each quantile directly with no distributional assumption, but gives no joint distribution. Deep global models such as DeepAR train one network across all series and produce sample paths, but assume a likelihood. Conformal methods wrap any model with a coverage guarantee, but need exchangeable data.</p>
+<p><span class="ck">(CLICK)</span> We chose DeepAR because our data are its setting: many related series on very different scales. It has published numbers on both benchmarks, and it gives sample paths.</p>
+<p><span class="ck">(CLICK)</span> Its intervals come from the assumed likelihood, so we add a conformal layer.</p></section>
+<section id="s04" class="sl k"><h2><span class="n">04</span> One shared pipeline for every model</h2><p class="meta"><b>Khánh</b> · 1:08–1:31 · 0:23</p><p>All models share one pipeline. Each dataset is split in time: training data, a 7-day tune week for early stopping, 14 calibration days for conformal prediction, and finally the paper's test week.</p>
+<p><span class="ck">(CLICK)</span> From each daily origin, every model outputs 19 quantiles for each of the next 24 hours, using only the past.</p>
+<p><span class="ck">(CLICK)</span> Optionally, conformal prediction recalibrates these intervals on the calibration days.</p>
+<p><span class="ck">(CLICK)</span> We then evaluate on the test week with the paper's rho-risk at 0.5 and 0.9, the CRPS, coverage and width. Everything runs with three seeds and the same small tuning budget for every model, on a 4 GB laptop GPU. Tân will now show what the data look like, and how we score the forecasts.</p></section>
+<section id="s05" class="sl t"><h2><span class="n">05</span> What the data look like</h2><p class="meta"><b>Tân</b> · 1:31–1:49 · 0:18</p><p>Thanks, Khánh. Before modelling, we looked at the data: the last two weeks of training for a small, a median and a large Electricity customer.</p>
+<p><span class="ck">(CLICK)</span> Traffic sensors look similar. Every series repeats each day, weekends are quieter, but levels and shapes differ a lot between series.</p></section>
+<section id="s06" class="sl t"><h2><span class="n">06</span> Two cycles: one day and one week</h2><p class="meta"><b>Tân</b> · 1:49–2:12 · 0:23</p><p>Averaged over all series, the autocorrelation peaks at 24 hours and again at 168 hours, one week.</p>
+<p><span class="ck">(CLICK)</span> On Electricity it is 0.86 and 0.84, on Traffic 0.72 and 0.71.</p>
+<p><span class="ck">(CLICK)</span> So every model gets these lags: the baselines see the same hour one, two, seven and fourteen days back, and DeepAR the values 24 and 168 hours back.</p></section>
+<section id="s07" class="sl t"><h2><span class="n">07</span> Series sizes differ by orders of magnitude</h2><p class="meta"><b>Tân</b> · 2:12–2:32 · 0:20</p><p>Sizes are the second challenge.</p>
+<p><span class="ck">(CLICK)</span> On Electricity, the 90th-percentile customer uses 32 times more than the 10th; on Traffic, only twice as much. Five percent of customers also start late.</p>
+<p><span class="ck">(CLICK)</span> So every model divides each series by its own scale, and DeepAR samples training windows in proportion to it.</p></section>
+<section id="s08" class="sl t"><h2><span class="n">08</span> Pinball loss: how a model learns a quantile</h2><p class="meta"><b>Tân</b> · 2:32–2:55 · 0:23</p><p>How does a model learn a quantile? With the pinball loss: a forecast that is too low costs tau per unit, one that is too high costs one minus tau.</p>
+<p><span class="ck">(CLICK)</span> Averaged over many outcomes, the loss is smallest exactly at the tau-quantile, the dots on the right. So training with it gives quantiles directly, with no assumed distribution.</p></section>
+<section id="s09" class="sl t"><h2><span class="n">09</span> Three quantile baselines, one global model</h2><p class="meta"><b>Tân</b> · 2:55–3:15 · 0:20</p><p>Our three baselines use this loss. Each is one global model for all series, with 34 features known at the forecast origin, divided by the series scale.</p>
+<p><span class="ck">(CLICK)</span> Seasonal naive copies yesterday; linear and LightGBM quantile regression learn all 19 quantiles.</p>
+<p><span class="ck">(CLICK)</span> LightGBM is the strongest baseline: the bar DeepAR has to beat.</p></section>
+<section id="s10" class="sl t"><h2><span class="n">10</span> Scoring a probabilistic forecast</h2><p class="meta"><b>Tân</b> · 3:15–3:38 · 0:23</p><p>We score forecasts four ways. The rho-risk, the paper's metric, is a normalised pinball loss at one level; the CRPS averages it over all levels, so it scores the whole distribution.</p>
+<p><span class="ck">(CLICK)</span> Coverage measures calibration, and width measures sharpness.</p>
+<p><span class="ck">(CLICK)</span> Our tests check these against known answers, such as the exact CRPS of a Gaussian. Khánh will now explain DeepAR.</p></section>
+<section id="s11" class="sl k"><h2><span class="n">11</span> DeepAR: one autoregressive network for all series</h2><p class="meta"><b>Khánh</b> · 3:38–4:07 · 0:29</p><p>Thanks, Tân. DeepAR writes the distribution of the future as a product of one-step likelihoods, whose parameters come from an LSTM state. In the conditioning range the network reads the observed values, and training maximises the likelihood of every step.</p>
+<p><span class="ck">(CLICK)</span> To forecast, it samples a value from the likelihood, feeds it back as the next input, and repeats for 24 hours. We draw 200 such paths and read off the quantiles and the CRPS.</p>
+<p><span class="ck">(CLICK)</span> One LSTM, three layers of 40 cells, is shared by all series, and we compare three likelihoods: Gaussian, Student-t and negative binomial.</p>
+<p><span class="ck">(CLICK)</span> Because scales differ by orders of magnitude, each window is divided by its own scale nu, and training windows are sampled in proportion to the series scale, as in the paper.</p></section>
+<section id="s12" class="sl k"><h2><span class="n">12</span> Conformal prediction: coverage from held-out errors</h2><p class="meta"><b>Khánh</b> · 4:07–4:30 · 0:23</p><p>Conformal prediction turns held-out errors into a guarantee: if the calibration scores are exchangeable with the test score, the interval contains the truth with probability at least one minus alpha. We divide the scores by the series scale and use one quantile per horizon.</p>
+<p><span class="ck">(CLICK)</span> Split conformal puts a band around the median; CQR widens or narrows the model's own interval. Both are calibrated once.</p>
+<p><span class="ck">(CLICK)</span> But time series are not exchangeable, so for our extension we add two online variants: ACI adjusts alpha every day from the observed misses, and a sliding window keeps only each series' last seven days of residuals.</p></section>
+<section id="s13" class="sl k"><h2><span class="n">13</span> Reproducing the DeepAR paper</h2><p class="meta"><b>Khánh</b> · 4:30–4:56 · 0:26</p><p>These are the test-week results: rho-risk at the median and at the 90 percent quantile, and coverage of the 90 percent interval, averaged over three seeds.</p>
+<p><span class="ck">(CLICK)</span> On Electricity, DeepAR reaches 0.062 and 0.032, against the paper's 0.07 and 0.03, so the result is reproduced. LightGBM is even slightly better here.</p>
+<p><span class="ck">(CLICK)</span> On Traffic the Gaussian DeepAR matches the median, but its rho 0.9 is 0.128 instead of 0.07, because its 90 percent intervals cover almost 97 percent of outcomes: they are far too wide.</p>
+<p><span class="ck">(CLICK)</span> With a Student-t likelihood, rho 0.9 falls to 0.088, the best Traffic result of all our models.</p></section>
+<section id="s14" class="sl k"><h2><span class="n">14</span> Why the Gaussian fails on Traffic</h2><p class="meta"><b>Khánh</b> · 4:56–5:19 · 0:23</p><p>Why does the Gaussian fail? On this Traffic sensor, LightGBM's bands follow the data, while the Gaussian DeepAR's bands are much wider. Occupancy is bounded between 0 and 1 and has short, sharp rush-hour peaks; a Gaussian fitted by maximum likelihood can only explain those peaks by inflating sigma everywhere.</p>
+<p><span class="ck">(CLICK)</span> A heavy-tailed Student-t absorbs the peaks and cuts the interval width by 57 percent.</p>
+<p><span class="ck">(CLICK)</span> The ablations agree: the likelihood matters most; scale-weighted sampling helps only on Electricity, where rho 0.5 rises from 0.062 to 0.068 without it; and more epochs, cells or data change rho 0.9 by at most 0.002. Next, conformal calibration.</p></section>
+<section id="s15" class="sl k"><h2><span class="n">15</span> Conformal brings every model to 89–91%</h2><p class="meta"><b>Khánh</b> · 5:19–5:42 · 0:23</p><p>This plot shows Traffic coverage against interval width. Blue points are the raw models, orange after split conformal, green after CQR. The raw models over-cover, DeepAR most of all. After calibration every model sits near 90 percent; on both datasets the range is 89 to 91.</p>
+<p><span class="ck">(CLICK)</span> For DeepAR on Traffic, coverage goes from 0.968 to 0.909, with intervals 40 percent narrower.</p>
+<p><span class="ck">(CLICK)</span> How much calibration data do we need? With one or three days, coverage drops to about 0.8, because the window misses the weekend. Seven days, one full weekly cycle, is the minimum; fourteen changes little. Tân will now take a closer look at these results.</p></section>
+<section id="s16" class="sl t"><h2><span class="n">16</span> Error follows the clock, not the horizon</h2><p class="meta"><b>Tân</b> · 5:42–6:06 · 0:24</p><p>Thanks, Khánh. Let's look closer. Every forecast starts at the same hour, so the hour ahead is also the hour of the day.</p>
+<p><span class="ck">(CLICK)</span> The error follows the daily cycle: on Traffic, the night and the morning rush are hardest.</p>
+<p><span class="ck">(CLICK)</span> The Student-t DeepAR is best at almost every Traffic hour, most clearly at rush hour, where its heavy tail absorbs the peaks.</p></section>
+<section id="s17" class="sl t"><h2><span class="n">17</span> Deep vs non-deep: who wins, and why</h2><p class="meta"><b>Tân</b> · 6:06–6:29 · 0:23</p><p>Why is LightGBM so strong? It sees the key lags explicitly, and it is trained on the pinball loss, the metric itself.</p>
+<p><span class="ck">(CLICK)</span> DeepAR wins on Traffic with Student-t, uses one small network instead of 19 models, and gives joint sample paths.</p>
+<p><span class="ck">(CLICK)</span> Its training is stable across seeds and takes two to five minutes on a laptop GPU.</p></section>
+<section id="s18" class="sl t"><h2><span class="n">18</span> Calibration beyond 90% coverage</h2><p class="meta"><b>Tân</b> · 6:29–6:52 · 0:23</p><p>Ninety percent coverage is just one level. This plot checks all 19: the observed share below each quantile, minus the level; zero is perfect.</p>
+<p><span class="ck">(CLICK)</span> The Gaussian DeepAR curves up and down: its quantiles are too spread, with an error of 0.031.</p>
+<p><span class="ck">(CLICK)</span> LightGBM, which fits each quantile directly, stays close to zero on both datasets: 0.013 and 0.014.</p></section>
+<section id="s19" class="sl t"><h2><span class="n">19</span> Averaging the quantiles of several models</h2><p class="meta"><b>Tân</b> · 6:52–7:13 · 0:21</p><p>Can averaging do better? We averaged the quantiles of several models, level by level. DeepAR plus LightGBM lowers the Electricity CRPS to 0.044, and four models to 0.042.</p>
+<p><span class="ck">(CLICK)</span> It also halves the share of customers below 80 percent coverage.</p>
+<p><span class="ck">(CLICK)</span> On Traffic, though, the average is too wide. Khánh continues with newer models.</p></section>
+<section id="s20" class="sl k"><h2><span class="n">20</span> Newer models and four test weeks</h2><p class="meta"><b>Khánh</b> · 7:13–7:36 · 0:23</p><p>Thanks, Tân. We also added newer models and repeated the evaluation over four test weeks: the paper's week and the three before it, retraining every model each time. The chart shows the mean CRPS. On Traffic, PatchTST is the best model trained on our data, with DeepAR Student-t close behind; on Electricity, PatchTST, LightGBM and DeepAR are within 0.003 of each other.</p>
+<p><span class="ck">(CLICK)</span> The pretrained Chronos-2 is best on average, but it saw these benchmarks during pretraining, so it is only a reference.</p>
+<p><span class="ck">(CLICK)</span> Across all four weeks, CQR keeps every model's coverage between 0.895 and 0.924. Now our extension.</p></section>
+<section id="s21" class="sl k"><h2><span class="n">21</span> Extension: a synthetic level shift</h2><p class="meta"><b>Khánh</b> · 7:36–8:02 · 0:26</p><p>In our extension we break exchangeability on purpose. We run a 21-day online stream with frozen models; from day 8, a random 30 percent of customers get 30 percent more load. The plot shows daily coverage on those customers.</p>
+<p><span class="ck">(CLICK)</span> Static CQR, calibrated before the shift, falls to 0.67 on them, and the overall average of 0.83 hides how badly they are served.</p>
+<p><span class="ck">(CLICK)</span> ACI alone recovers slowly, to 0.79, because it needs about a week of daily feedback.</p>
+<p><span class="ck">(CLICK)</span> Combining the 7-day residual window with ACI reaches 0.89 on the shifted customers, while the others stay at 0.89.</p></section>
+<section id="s22" class="sl k"><h2><span class="n">22</span> Real shift and per-series coverage</h2><p class="meta"><b>Khánh</b> · 8:02–8:25 · 0:23</p><p>Marginal coverage also hides individual series. On Traffic, with global CQR, 6 to 14 percent of sensors fall below 80 percent coverage; calibrating each series separately roughly halves that share for every model.</p>
+<p><span class="ck">(CLICK)</span> Finally, a real shift: models frozen for six weeks. Model ageing is fixed online: static CQR drifts to 0.86 to 0.88, while the window and ACI stay at 0.90.</p>
+<p><span class="ck">(CLICK)</span> But no online method can anticipate a holiday: on Memorial Day coverage falls to 0.66 to 0.71, and on every Monday to 0.73 to 0.79, because the lag-24 input is a Sunday.</p>
+<p><span class="ck">(CLICK)</span> The fix belongs in the model: a holiday feature. Tân will now discuss what this means in practice, and how we built and checked the code.</p></section>
+<section id="s23" class="sl t"><h2><span class="n">23</span> What this means for energy planning</h2><p class="meta"><b>Tân</b> · 8:25–8:47 · 0:22</p><p>Thanks, Khánh. What does this mean for an energy company?</p>
+<p><span class="ck">(CLICK)</span> It can reserve up to the 90 percent quantile and expect a shortfall in only one hour in ten, if the forecast stays calibrated.</p>
+<p><span class="ck">(CLICK)</span> Calibrating once is not enough: customers whose load rose kept 67 percent coverage, against 89 with online recalibration, which needs no retraining.</p></section>
+<section id="s24" class="sl t"><h2><span class="n">24</span> The code: one pipeline, one command per step</h2><p class="meta"><b>Tân</b> · 8:47–9:09 · 0:22</p><p>All of this runs from one small codebase: seven modules, from data loading and splits, through the models and conformal methods, to the metrics.</p>
+<p><span class="ck">(CLICK)</span> Each experiment has one config file and one command. Every run saves its metrics, training time, parameter count and hardware, and one script rebuilds all the tables and figures in the report.</p></section>
+<section id="s25" class="sl t"><h2><span class="n">25</span> How we checked the code</h2><p class="meta"><b>Tân</b> · 9:09–9:34 · 0:25</p><p>How do we know the code is right? Forty automatic tests.</p>
+<blockquote>
+<p><strong><span class="ck demo">(DEMO)</span> — live test run, about 5 s.</strong> Alt + Tab to the prepared terminal and press Enter on</p>
+<p><code>powershell
+docker run --rm -v "${PWD}:/repo" -w /repo t6-test python -m pytest -q -p no:cacheprovider</code></p>
+<p>Wait for <code>40 passed in …s</code>, say “Forty passed, in three seconds”, then Alt + Tab back to the slides and
+continue with the next <span class="ck">(CLICK)</span>. Setup: "Before recording" at the top of this file.</p>
+</blockquote>
+<p>Forty passed, in three seconds.</p>
+<p><span class="ck">(CLICK)</span> They check that no feature looks into the future, even by one hour; that the splits are chronological; and that the metrics match known answers.</p>
+<p><span class="ck">(CLICK)</span> GitHub Actions runs them on every push. Khánh will conclude.</p>
+<blockquote>
+<p><strong>What the 40 tests check</strong> (background, not read aloud). They run on a small synthetic
+panel (60 days, 3 series with daily and weekly cycles, sizes 1, 50 and 1000, one late start), so the right
+answers are known. They check that the code is correct, not how accurate the models are.</p>
+<ul>
+<li><strong>No look-ahead</strong> (10, <code>tests/test_features.py</code>): replace every value after the forecast origin with
+  noise; the features and the seasonal naive forecast must not change. A deliberately injected
+  one-hour leak makes 3 of them fail.</li>
+<li><strong>Honest splits</strong> (11, <code>tests/test_data.py</code>): train → tune 7 d → calib 14 d → test 7 d, in time order
+  with no gaps or overlap; origins stay inside their split; the scale uses training data only and skips
+  missing values; rolling folds move back exactly one week.</li>
+<li><strong>Metrics = known answers</strong> (16, <code>tests/test_metrics.py</code>): pinball loss by hand and minimised at the
+  true quantile; ρ0.5 = ND; both CRPS versions match the Gaussian closed form; a calibrated forecast
+  covers ~90%; sorting crossed quantiles never increases the loss.</li>
+<li><strong>EDA script</strong> (3, <code>tests/test_explore.py</code>): <code>scripts/explore_data.py</code> runs end to end, writes every
+  figure and the table, and its statistics are right on the synthetic data.</li>
+</ul>
+</blockquote></section>
+<section id="s26" class="sl k"><h2><span class="n">26</span> Conclusions</h2><p class="meta"><b>Khánh</b> · 9:34–9:55 · 0:21</p><p>Thanks, Tân. To conclude: DeepAR's Electricity results are reproduced, and on Traffic the likelihood is the key choice, with Student-t fixing the over-wide Gaussian intervals.</p>
+<p><span class="ck">(CLICK)</span> Conformal prediction reliably brings every model to about 90 percent coverage, and under shift a residual window plus ACI works best.</p>
+<p><span class="ck">(CLICK)</span> Our limitations: one seed for the extra test weeks, one holiday per dataset, and a pretrained model that saw the benchmarks. All code and results are in our repository, and our use of AI tools is declared in the report.</p></section>
+<section id="s27" class="sl k"><h2><span class="n">27</span> References</h2><p class="meta"><b>Khánh</b> · 9:55–10:00 · 0:05</p><p>These are our main references, each with a link. Thank you for watching.</p></section>
+</main>
+<script>
+{
+const r=document.documentElement,b=document.body;
+let st={fs:19,who:'a'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('tx6')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('tx6',JSON.stringify(st))}catch(e){}};
+const apply=()=>{
+  r.style.setProperty('--fs',st.fs+'px');
+  b.classList.toggle('only-k',st.who==='k');b.classList.toggle('only-t',st.who==='t');
+  for(const [id,w] of [['fa','a'],['fk','k'],['ft','t']])document.getElementById(id).setAttribute('aria-pressed',st.who===w);
+};
+for(const [id,w] of [['fa','a'],['fk','k'],['ft','t']])document.getElementById(id).onclick=()=>{st.who=w;apply();save()};
+document.getElementById('sm').onclick=()=>{st.fs=Math.max(15,st.fs-2);apply();save()};
+document.getElementById('lg').onclick=()=>{st.fs=Math.min(31,st.fs+2);apply();save()};
+apply();
+}
+</script>
+</body>
+</html>
