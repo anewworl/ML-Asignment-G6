@@ -1,0 +1,9 @@
+# Extra packages needed only by scripts/run_extra_models.py (Section 4 of the report):
+#   * statsforecast: AutoETS baseline (https://github.com/Nixtla/statsforecast)
+#   * chronos-forecasting: Chronos-2 foundation model, BaseChronosPipeline
+#     (https://github.com/amazon-science/chronos-forecasting); Chronos-2 needs version 2.0 or later
+# The main experiments (baselines, DeepAR, conformal, shift) need only requirements.txt.
+# TODO: replace the lower bounds with the exact versions from the desktop run (`pip freeze`).
+-r requirements.txt
+statsforecast>=2.0
+chronos-forecasting>=2.0

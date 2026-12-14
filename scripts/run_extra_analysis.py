@@ -13,15 +13,12 @@ figures/extra_*.png.
 * PIT / probabilistic calibration: Gneiting, Balabdaoui & Raftery (2007),
   https://doi.org/10.1111/j.1467-9868.2007.00587.x .
 """
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
 from summarize import FIG, MUTED, PAL, PAPER, TABLES, plt  # noqa: E402
 from t6 import LEVELS, conformal as cp, data  # noqa: E402
 from t6.experiment import FORECASTS, METRICS, load_forecasts, truth  # noqa: E402

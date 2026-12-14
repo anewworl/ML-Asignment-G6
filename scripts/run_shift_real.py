@@ -17,7 +17,6 @@ coverage per week of the stream (does static calibration decay as the frozen mod
 Usage: python scripts/run_shift_real.py   (needs the _w3 DeepAR checkpoints of scripts/run_rolling.sh)
 Writes results/metrics/<ds>/shift_real.csv, shift_real_weekly.csv, figures/shift_real.png
 """
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -25,8 +24,6 @@ import pandas as pd
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
 from run_shift import ALPHA, CKPT, linear_model, forecasts  # noqa: E402
 from summarize import FIG, MUTED, PAL, plt  # noqa: E402
 from t6 import conformal as cp, data  # noqa: E402
@@ -66,7 +63,7 @@ def run(name):
     stamp = ds.index[hours.ravel()].to_numpy().reshape(hours.shape)
     date = pd.DatetimeIndex(stamp.ravel()).normalize().to_numpy().reshape(hours.shape)
     holiday = date == np.datetime64(HOLIDAY[name])
-    weekday = (pd.DatetimeIndex(stamp.ravel()).dayofweek.to_numpy().reshape(hours.shape) < 5) & ~holiday
+    weekday = (pd.DatetimeIndex(stamp.ravel()).day_of_week.to_numpy().reshape(hours.shape) < 5) & ~holiday
     week = (hours - hours[0, 0]) // (7 * 24)
     models = {"deepar_main": ("deepar", deepar(ds, fold, "main", "gaussian")),
               "deepar_student_t": ("deepar", deepar(ds, fold, "student_t", "student_t")),

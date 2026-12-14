@@ -8,13 +8,10 @@ Usage: python scripts/run_conformal.py [--datasets electricity traffic]
 Writes results/metrics/<dataset>/conformal.csv and conformal_calib_size.csv
 """
 import argparse
-import sys
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from t6 import conformal as cp  # noqa: E402
 from t6 import data  # noqa: E402
 from t6.experiment import FORECASTS, METRICS, load_forecasts, truth  # noqa: E402
