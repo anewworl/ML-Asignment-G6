@@ -17,13 +17,10 @@ run_extra_analysis.py pick them up.
   this is "in-domain" rather than strictly zero-shot.
 """
 import argparse
-import sys
 import time
-from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from t6 import HORIZON, LEVELS, data  # noqa: E402
 from t6.experiment import FORECASTS, SPLITS, hardware, save_forecasts, save_metrics, truth  # noqa: E402
 from t6.metrics import evaluate  # noqa: E402

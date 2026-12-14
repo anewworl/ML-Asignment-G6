@@ -5,12 +5,9 @@ Writes forecasts for the tune / calib / test splits to results/forecasts/<datase
 and test metrics to results/metrics/<dataset>/<model>_s<seed>.json.
 """
 import argparse
-import sys
-from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from t6 import data  # noqa: E402
 from t6.baselines import (LightGBMQR, LinearQR, SeasonalNaive, Timer, flatten,  # noqa: E402
                           make_features, predict_grid, train_origins)

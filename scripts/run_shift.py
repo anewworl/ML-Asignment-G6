@@ -23,14 +23,12 @@ the sliding window of recent residuals, so the comparison isolates the calibrati
 Usage: python scripts/run_shift.py [--datasets electricity traffic] [--seeds 0 1 2]
 """
 import argparse
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from t6 import conformal as cp  # noqa: E402
 from t6 import data  # noqa: E402
 from t6.baselines import LinearQR, flatten, make_features, predict_grid, train_origins  # noqa: E402

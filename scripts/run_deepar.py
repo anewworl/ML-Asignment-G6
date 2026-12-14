@@ -8,12 +8,9 @@ Forecasts: results/forecasts/<dataset>/deepar_<exp>_s<seed>.npz
 Metrics:   results/metrics/<dataset>/deepar_<exp>_s<seed>.json
 """
 import argparse
-import sys
-from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from t6 import data  # noqa: E402
 from t6.deepar import DeepAR  # noqa: E402
 from t6.experiment import (METRICS, SPLITS, hardware, load_config, save_forecasts,  # noqa: E402
