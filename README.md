@@ -17,6 +17,17 @@ ACI / EnbPI under distribution shift.
 | 6. Extension (distribution shift) | `scripts/run_shift.py`, [results/tables/shift.md](results/tables/shift.md) |
 | Results and discussion | [docs/RESULTS.md](docs/RESULTS.md) |
 | Experiment log, protocol and search spaces | [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) |
+| Final presentation | [Slides/Final.pptx](Slides/Final.pptx), video below |
+
+## Presentation video
+
+[![Watch the presentation on YouTube](https://img.youtube.com/vi/bGSiwtTXDcU/maxresdefault.jpg)](https://youtu.be/bGSiwtTXDcU)
+
+YouTube: https://youtu.be/bGSiwtTXDcU · Google Drive backup:
+https://drive.google.com/file/d/1J-owE4soVuzCmM8WxwP64FJjWtDtRMta/view?usp=drive_link
+
+The video file itself (`Slides/presentation_clip.mp4`, 108 MB) is not in the repository because GitHub
+rejects files over 100 MB; use the links above.
 
 ## Data
 
