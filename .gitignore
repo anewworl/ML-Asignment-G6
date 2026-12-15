@@ -7,3 +7,6 @@ results/forecasts/
 results/checkpoints/
 *.egg-info/
 .pytest_cache/
+
+# Presentation video is over GitHub's 100 MB limit; see README for YouTube/Drive links
+Slides/*.mp4
